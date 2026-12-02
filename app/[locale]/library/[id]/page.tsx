@@ -12,7 +12,7 @@ import MemberContentGate from "../../../components/MemberContentGate";
 import ImageGallery from "../../../components/ImageGallery";
 import BackToPrevious from "../../../components/BackToPrevious";
 import { IconArrowRight, IconFile } from "../../../components/icons";
-import { getContent, getContentForMember, getLibraryContent, proseClass, resolveCaseSections, type ContentKind } from "../../../lib/content";
+import { getContent, getContentForMember, getUnitContent, proseClass, resolveCaseSections, type ContentKind } from "../../../lib/content";
 import { fill, getDictionary, type Dictionary } from "../../../lib/dictionaries";
 import { authoredTitleProps, isLocale, localePath, type Locale } from "../../../lib/i18n";
 import { contentCardArt } from "../../../lib/content-thumbnail";
@@ -22,6 +22,8 @@ import TranslatableContent from "../../../components/TranslatableContent";
 import { pageMetadata, seoDescription } from "../../../lib/seo";
 import JsonLd from "../../../components/JsonLd";
 import { medicalPageJsonLd } from "../../../lib/structured-data";
+import { getUnitTopicSlugs } from "../../../lib/topic-tree";
+import { unitOfTopicSlugs } from "../../../lib/units";
 
 const staffPortraits = new Map(TEAM_GROUPS.flatMap((group) => group.members.map((member) => [member.name, member.portrait])));
 
@@ -41,9 +43,11 @@ function RelatedSkeleton({ t }: { t: Dictionary["library"] }) {
 }
 
 /** Streamed separately from the case itself so the article never waits on it. */
-async function RelatedContent({ locale, contentId, topicSlug, kind }: { locale: Locale; contentId: string; topicSlug: string; kind: ContentKind }) {
+async function RelatedContent({ locale, contentId, topicSlug, topicSlugs, kind }: { locale: Locale; contentId: string; topicSlug: string; topicSlugs: string[]; kind: ContentKind }) {
   const dict = getDictionary(locale);
-  const allContent = await getLibraryContent();
+  // Related items come from the case's own unit only, so a Breast case never
+  // suggests a thyroid case just because both are case articles.
+  const allContent = await getUnitContent(unitOfTopicSlugs(topicSlugs, await getUnitTopicSlugs()));
   const related = allContent.filter((item) => item.id !== contentId && (item.topicSlug === topicSlug || item.kind === kind)).slice(0, 3);
   if (!related.length) return <div className="related-grid" />;
 
@@ -201,7 +205,7 @@ export default async function ContentPage({ params }: { params: Promise<{ locale
             The reader gets the article as soon as it is ready; the rail fills
             in behind placeholder cards a moment later. */}
         <Suspense fallback={<RelatedSkeleton t={dict.library} />}>
-          <RelatedContent locale={active} contentId={content.id} topicSlug={content.topicSlug} kind={content.kind} />
+          <RelatedContent locale={active} contentId={content.id} topicSlug={content.topicSlug} topicSlugs={content.topics.map(({ slug }) => slug)} kind={content.kind} />
         </Suspense>
       </section>
     </main>

@@ -114,6 +114,50 @@
   --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.5);
 }
 
+/* ============================================================
+   Units — added 2026-12-02
+   Head & Neck is the hub and keeps the teal above. Breast and Pilonidal
+   Sinus are units of the same journal: a unit's pages set data-unit on
+   their content and change the interactive ink only. Signal colours and
+   copper stay identical everywhere (tests/unit-tokens.test.mjs enforces
+   both that and AA contrast). The dark rules repeat the selector so they
+   win on the same element whether data-unit sits below <html> or on it.
+   ============================================================ */
+
+[data-unit="breast"] {
+  --primary: #8a2d5c;
+  --primary-strong: #6c2248;
+  --primary-soft: #f6e6ee;
+  --primary-ring: rgba(138, 45, 92, 0.3);
+  --unit-ink: var(--primary);
+}
+
+:is([data-theme="dark"] [data-unit="breast"], [data-theme="dark"][data-unit="breast"]) {
+  --primary: #e08cb4;
+  --primary-strong: #edb0cd;
+  --primary-soft: rgba(224, 140, 180, 0.16);
+  --primary-ring: rgba(224, 140, 180, 0.4);
+  --on-primary: #2a0f1d;
+  --unit-ink: var(--primary);
+}
+
+[data-unit="pilonidal"] {
+  --primary: #3b5578;
+  --primary-strong: #2c4060;
+  --primary-soft: #e6ebf3;
+  --primary-ring: rgba(59, 85, 120, 0.3);
+  --unit-ink: var(--primary);
+}
+
+:is([data-theme="dark"] [data-unit="pilonidal"], [data-theme="dark"][data-unit="pilonidal"]) {
+  --primary: #8fb0d8;
+  --primary-strong: #b2c9e6;
+  --primary-soft: rgba(143, 176, 216, 0.16);
+  --primary-ring: rgba(143, 176, 216, 0.4);
+  --on-primary: #101a2a;
+  --unit-ink: var(--primary);
+}
+
 @theme inline {
   --color-background: var(--bg);
   --color-foreground: var(--text);
@@ -560,6 +604,45 @@ input {
 }
 
 .header-location:hover { text-decoration: underline; }
+
+/* Unit tabs: the team's three units, on the utility bar every page shares.
+   The current unit is underlined; on shared pages none is. */
+.header-units { display: flex; align-items: center; gap: clamp(.75rem, 2vw, 1.5rem); }
+.header-units a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--utility-ink);
+  font-size: var(--step--1);
+  text-decoration: none;
+  text-underline-offset: .35em;
+  text-decoration-thickness: 2px;
+}
+.header-units a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+/* .site-header scope: outranks `.site-header nav a[aria-current]`, whose teal
+   would vanish on the deep teal bar. */
+.site-header .header-units a[aria-current] { color: var(--utility-ink); font-weight: 650; text-decoration: underline; text-decoration-color: var(--utility-hover); }
+.header-units a:focus-visible { outline-color: var(--utility-hover); }
+
+.mobile-nav-units {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  padding-block: .25rem .75rem;
+  margin-block-end: .25rem;
+  border-block-end: 1px solid var(--line);
+}
+.mobile-nav-units a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .45rem .95rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.site-header .mobile-nav-units a[aria-current] { border-color: var(--primary); background: var(--primary); color: var(--on-primary); }
 .header-utility :is(.theme-toggle, .language-trigger) { min-height: 44px; }
 .header-utility :is(.btn, .language-trigger) { color: var(--utility-ink); }
 .header-utility :is(.btn, .language-trigger):hover,
@@ -3177,7 +3260,8 @@ html:has(.image-lightbox)::before { display: none; }
   :root { --header-h: 102px; }
 
   .header-cta,
-  .header-location {
+  .header-location,
+  .header-units {
     display: none;
   }
 
@@ -4390,6 +4474,17 @@ html:has(.image-lightbox)::before { display: none; }
 .news-chips button:hover { border-color:color-mix(in srgb,var(--primary) 34%,var(--line)); color:var(--text); }
 .news-chips button.is-active { border-color:var(--primary); background:var(--primary); color:var(--on-primary); }
 .news-chips button:focus-visible { outline:3px solid var(--primary-ring); outline-offset:2px; }
+
+/* Unit chips: the news chips' shape, but each unit's chip carries data-unit, so
+   its --primary is that unit's ink and the active fill says which unit it is. */
+.unit-chips { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:1.5rem; }
+.unit-chips + .research-filters { margin-top:1.25rem; }
+.unit-chips button { display:inline-flex; align-items:center; gap:.5rem; min-height:44px; padding:.45rem 1rem; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--text-muted); font:650 .85rem var(--font-body-stack); cursor:pointer; transition:background .18s ease,border-color .18s ease,color .18s ease; }
+.unit-chips button:hover { border-color:color-mix(in srgb,var(--primary) 34%,var(--line)); color:var(--text); }
+.unit-chips button.is-active { border-color:var(--primary); background:var(--primary); color:var(--on-primary); }
+.unit-chips button:focus-visible { outline:3px solid var(--primary-ring); outline-offset:2px; }
+.unit-chip-count { font-variant-numeric:tabular-nums; font-weight:500; opacity:.75; }
+@media (prefers-reduced-motion: reduce) { .unit-chips button { transition:none; } }
 
 /* Lead story: one wide card, its photograph beside the copy. */
 .news-lead { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:clamp(1.25rem,3.5vw,2.75rem); align-items:center; overflow:hidden; padding:0; border:1px solid var(--line); border-radius:var(--radius-lg); background:var(--surface); box-shadow:var(--shadow-sm); color:var(--text); transition:box-shadow .22s ease,border-color .22s ease,transform .22s ease; }

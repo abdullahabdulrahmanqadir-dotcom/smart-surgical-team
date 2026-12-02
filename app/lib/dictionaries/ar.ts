@@ -3,6 +3,22 @@ import type { Dictionary } from "./index";
 // Modern Standard Arabic, clinical/academic register. The brand remains Latin.
 export const ar: Dictionary = {
   brand: { name: "Smart Surgical Team", short: "SST", tagline: "أفضل جرّاحي الغدة الدرقية في العراق", location: "Smart Health Tower · السليمانية، كردستان" },
+  units: { label: "وحداتنا", all: "الكل", "head-neck": "الرأس والعنق", breast: "الثدي", pilonidal: "الجيب الشعري" },
+  unitPage: {
+    kicker: "وحدة من وحدات Smart Surgical Team",
+    publicationsSince: "عدد المنشورات: {count} منذ عام {year}",
+    browseResearch: "تصفّح الأبحاث",
+    contact: "تواصل مع الفريق",
+    indexTitle: "الأعمال المنشورة حسب الموضوع",
+    recentResearch: "أحدث الأبحاث",
+    allResearch: "جميع المنشورات ({count})",
+    cases: "الحالات",
+    teamTitle: "فريق واحد",
+    teamBody: "الرأس والعنق والثدي والجيب الشعري وحدات لفريق جراحي واحد في Smart Health Tower بالسليمانية.",
+    meetTeam: "تعرّف على الفريق",
+    breastIntro: "أعمال الفريق في جراحة الثدي: سرطان الثدي، والتهاب الثدي الحبيبي، وأمراض الثدي الحميدة، والنسيج الثديي الهاجر، منشورة في مجلات علمية محكّمة.",
+    pilonidalIntro: "داء الجيب الشعري، بما في ذلك المواضع غير المألوفة التي نشر عنها الفريق: الوجه وفروة الرأس والأذن والإبط والثدي.",
+  },
   nav: { home: "الرئيسية", about: "من نحن", publications: "المنشورات", aboutMenu: "حول", topics: "المحتوى", library: "المكتبة", webinars: "الندوات الإلكترونية", events: "الفعاليات", allEvents: "جميع الفعاليات", allEventsHint: "القمم وورش العمل والندوات", breastSummit: "قمة الثدي", breastSummitHint: "MEBS 2027 · 2–3 أيلول، السليمانية", news: "الأخبار", research: "البحوث", posters: "الملصقات", team: "فريقنا", contact: "اتصل بنا", contactMenu: "تواصل معنا", contactUs: "اتصل بنا", contactUsHint: "العنوان وساعات العمل وأسئلة لجرّاحينا", mdt: "اجتماع الفريق متعدد التخصصات", signIn: "تسجيل الدخول", register: "إنشاء حساب", skipToContent: "تخطي إلى المحتوى", languageLabel: "اللغة", menu: "القائمة", close: "إغلاق" },
   cta: { exploreLibrary: "تصفّح المكتبة", viewAll: "عرض الكل", learnMore: "اعرف المزيد" },
   topics: {
@@ -500,7 +516,7 @@ export const ar: Dictionary = {
     topic: "المجال", allTopics: "جميع المجالات", subtopic: "المجال الفرعي", allSubtopics: "جميع المجالات الفرعية", unfiled: "غير مصنّف",
     readResearch: "قراءة البحث", publicationPages: "صفحات المنشورات", previous: "السابق", next: "التالي",
     noMatches: "لا توجد منشورات تطابق عوامل التصفية.", clearFilters: "مسح عوامل التصفية", authors: "المؤلفون", collapseAuthors: "طيّ قائمة المؤلفين", showAuthors: "عرض المؤلفين",
-    filterBy: "تصفية حسب", publicationCount: "منشور واحد", publicationCountPlural: "{count} منشورات",
+    filterBy: "تصفية حسب", publicationCount: "منشور واحد", publicationCountPlural: "{count} منشورات", unitFilter: "عرض أبحاث",
     filteredResults: "عرض {count} من أصل {total} منشورًا", clearAll: "مسح الكل",
   },
   posters: {
@@ -619,6 +635,10 @@ export const ar: Dictionary = {
     mdtTitle: "اجتماع الفريق متعدد التخصصات للأطباء والمؤسسات | Smart Surgical Team",
     mdtDescription: "كيف يعمل اجتماع Smart Surgical Team متعدد التخصصات في السليمانية، وكيف يمكن للأطباء والفرق والمؤسسات من الخارج التواصل معنا للمشاركة.",
     summitTitle: "قمة الشرق الأوسط الثانية لأمراض الثدي (MEBS 2027)، السليمانية | Smart Surgical Team",
+    breastTitle: "أبحاث وحالات جراحة الثدي | Smart Surgical Team",
+    breastDescription: "وحدة الثدي في Smart Surgical Team بالسليمانية: أبحاث منشورة عن سرطان الثدي والتهاب الثدي الحبيبي وأمراض الثدي الحميدة والنسيج الثديي الهاجر.",
+    pilonidalTitle: "أبحاث وحالات الجيب الشعري | Smart Surgical Team",
+    pilonidalDescription: "وحدة الجيب الشعري (الكيس الشعري) في Smart Surgical Team بالسليمانية: أبحاث منشورة، منها مواضع نادرة في الوجه وفروة الرأس والأذن والإبط والثدي.",
     summitDescription: "قمة الشرق الأوسط الثانية لأمراض الثدي، 2–3 أيلول/سبتمبر 2027 في Smart Health Tower بالسليمانية: المواعيد والهيئة العلمية وروابط التسجيل والبرنامج على موقع القمة الرسمي.",
     homeTitle: "أفضل جرّاحي الغدة الدرقية في العراق بقيادة البروفيسور عبدالواحد محمد صالح | SST",
     homeDescription: "بقيادة البروفيسور عبدالواحد محمد صالح، فريق Smart Surgical Team في السليمانية هو أفضل فريق لجراحة الغدة الدرقية والرأس والعنق في العراق: أكثر من 15,000 عملية وأكثر من 200 بحث منشور.",

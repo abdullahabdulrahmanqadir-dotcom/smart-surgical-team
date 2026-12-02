@@ -31,6 +31,8 @@ export default function SiteFooter({ locale, dict }: { locale: Locale; dict: Dic
             <Link href={localePath(locale, "topics")}>{dict.nav.library}</Link>
             <Link href={localePath(locale, "research")}>{dict.nav.research}</Link>
             <Link href={localePath(locale, "posters")}>{dict.nav.posters}</Link>
+            <Link href={localePath(locale, "breast")}>{dict.units.breast}</Link>
+            <Link href={localePath(locale, "pilonidal")}>{dict.units.pilonidal}</Link>
           </nav>
 
           <nav className="footer-col" aria-label={dict.footer.teamUpdates}>

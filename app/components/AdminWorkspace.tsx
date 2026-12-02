@@ -6,6 +6,8 @@ import { getSupabaseBrowserClient } from "../../lib/supabase/browser";
 import AdminInbox, { type InboxTab } from "./AdminInbox";
 import { IconArrowRight, IconCheck, IconFile, IconGlobe, IconLayers, IconMail, IconPlus, IconSearch } from "./icons";
 import { countryCodeOptions, countryName } from "../lib/countries";
+import { getTopicGroup, unitForTopicSlug } from "../lib/topics";
+import { UNIT_IDS, UNITS } from "../lib/units";
 
 // The sections the sidebar offers. Contributors and People & roles were retired
 // from the workspace: roles are changed directly in Supabase, and the two topic
@@ -1128,6 +1130,11 @@ function TopicPicker({ topics, value, onChange, taxonomy }: { topics: RecordItem
   const [majorId, setMajorId] = useState<string>(String(inferredMajor ?? majors[0]?.id ?? ""));
   const subTopics = topics.filter((topic) => topic.parent_id != null && String(topic.parent_id) === majorId);
   const selectedSubIds = value.filter((id) => subTopics.some((topic) => String(topic.id) === id));
+  // Grouped by unit so an editor filing a Breast or Pilonidal case sees which
+  // unit's pages will list it. Units with no major topic yet are left out.
+  const majorsByUnit = UNIT_IDS
+    .map((unit) => [unit, majors.filter((major) => unitForTopicSlug(String(major.slug)) === unit)] as const)
+    .filter(([, unitMajors]) => unitMajors.length > 0);
 
   // The picker shows a major topic from the moment it opens, so an item saved
   // without touching it must actually be filed there a otherwise it belongs to
@@ -1144,7 +1151,7 @@ function TopicPicker({ topics, value, onChange, taxonomy }: { topics: RecordItem
   }
 
   return <section className="admin-topic-picker">
-    <label className="admin-label">Major topic<select value={majorId} onChange={(event) => changeMajor(event.target.value)}>{majors.map((major) => <option value={String(major.id)} key={String(major.id)}>{String(major.name)}</option>)}</select><small>Choose the one major topic this belongs to.</small></label>
+    <label className="admin-label">Major topic<select value={majorId} onChange={(event) => changeMajor(event.target.value)}>{majorsByUnit.map(([unit, unitMajors]) => <optgroup label={UNITS[unit].adminLabel} key={unit}>{unitMajors.map((major) => <option value={String(major.id)} key={String(major.id)}>{String(major.name)}{getTopicGroup(String(major.slug))?.visible === false ? " (not public yet)" : ""}</option>)}</optgroup>)}</select><small>Choose the one major topic this belongs to. Its unit decides which unit&apos;s pages list it.</small></label>
     {majorId && <div className="admin-subtopic-list">
       <span className="admin-label-text">Subtopics in this major topic</span>
       {subTopics.length > 0

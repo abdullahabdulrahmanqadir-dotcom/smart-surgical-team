@@ -23,6 +23,6 @@ export default async function ResearchPage({ params }: { params: Promise<{ local
   const dict = getDictionary(active);
   const [publications, topics] = await Promise.all([getResearches(), getResearchTopics()]);
   return <><a className="skip-link" href="#main-content">{dict.nav.skipToContent}</a><SiteHeader locale={active} dict={dict}/><ScrollMotion/><main id="main-content">
-    <ResearchExplorer publications={publications} topics={topics} locale={active} t={dict.research}/>
+    <ResearchExplorer publications={publications} topics={topics} locale={active} t={dict.research} unitNames={dict.units}/>
   </main><SiteFooter locale={active} dict={dict}/></>;
 }

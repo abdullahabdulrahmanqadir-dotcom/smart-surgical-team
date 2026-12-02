@@ -11,7 +11,7 @@ import { LOCALES, isLocale, localePath, type Locale } from "../../lib/i18n";
 import { getDictionary } from "../../lib/dictionaries";
 import { localizeTopicGroups } from "../../lib/topics";
 import { getPublicTopicTree } from "../../lib/topic-tree";
-import { getLibraryContent } from "../../lib/content";
+import { getUnitContent } from "../../lib/content";
 import { pageMetadata } from "../../lib/seo";
 
 export function generateStaticParams() {
@@ -40,7 +40,7 @@ export default async function TopicsPage({ params }: { params: Promise<{ locale:
   // display none of it. Each topic is now fetched when the reader opens it.
   const dict = getDictionary(active);
   const groups = localizeTopicGroups(await getPublicTopicTree(), dict.taxonomy);
-  const latestCase = (await getLibraryContent())[0];
+  const latestCase = (await getUnitContent("head-neck"))[0];
 
   return (
     <>
