@@ -664,3 +664,19 @@ interview covers it separately: the unit must not become a recolour of Breast.
   Specialists, pure research staff and nurses are tagged to no unit (shown under every filter).
 - **Still to do before shipping:** local visual check (desktop, phone, dark, RTL), full `npm test`,
   PR. Then: full names, credentials and photos for the people shown with first names only.
+
+### 2026-12-02 12:41 UTC: team page and unit navigation live (PR #18, PR #19; main `13b20ed`)
+
+- **Team page:** 39 people from the owner's list (17 photos, 22 silhouettes), unit chips and card
+  tags. Hardi M. Zahir and Imad S. Sedeeq shown again per the list.
+- **Unit navigation:** homepage doors with paper counts (69 / 41 / 10), a Units dropdown first in
+  the main menu (top-bar tabs removed, location link restored), a unit masthead on Breast and
+  Pilonidal pages and cases, unit links on Breast and Pilonidal papers. Copy rule from the owner:
+  no slogan headings, no comma-list descriptions.
+- **Verified live:** all main routes 200 in en and ar; doors, menu, masthead, staff chips and
+  paper links present. Not verified: the masthead on a unit case page (no such case published).
+- **CPU:** 7 × 1102 between 12:30 and 12:43 UTC: 4 before any merge (background rate) and 3 that
+  line up with a deploy-wait loop using unique query strings. Watch deploys with
+  `wrangler deployments list` instead.
+- **Still open:** unit images (owner's pick), full names and photos for first-name-only staff,
+  the name assumptions in PR #18, Arabic review, `0030_collaborators`, a quiet CPU re-measure.

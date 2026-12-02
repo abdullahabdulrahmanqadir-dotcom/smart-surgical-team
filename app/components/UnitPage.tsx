@@ -4,12 +4,18 @@ import SiteFooter from "./SiteFooter";
 import SiteHeader from "./SiteHeader";
 import TitleMotion from "./TitleMotion";
 import UnitMasthead from "./UnitMasthead";
+import UnitResearch, { type UnitPaper } from "./UnitResearch";
+import TeamSilhouette from "./TeamSilhouette";
+import CardArt from "./CardArt";
 import { IconArrowRight } from "./icons";
 import { fill, getDictionary } from "../lib/dictionaries";
 import { authoredTitleProps, localePath, type Locale } from "../lib/i18n";
 import { getResearches } from "../lib/research";
 import { getUnitContent } from "../lib/content";
 import { pageMetadata } from "../lib/seo";
+import { getLocalizedTeamGroups, type TeamGroupKey } from "../lib/team";
+import { TOPIC_GROUPS } from "../lib/topics";
+import { SUMMIT, summitPhase } from "../lib/breast-summit";
 import { unitForResearchTopicSlug, type UnitId } from "../lib/units";
 import "../[locale]/home-editorial.css";
 import "./unit-page.css";
@@ -17,8 +23,9 @@ import "./unit-page.css";
 /** The two non-hub units. Head & Neck's own pages are the homepage, /topics and /library. */
 export type UnitPageId = Exclude<UnitId, "head-neck">;
 
-const RECENT_RESEARCH = 6;
-const RECENT_CASES = 6;
+const ALBUMS = 6;
+const SAMPLE_ALBUMS = 3;
+const SURGEON_GROUPS = new Set<TeamGroupKey>(["leadership", "head-neck-surgeons", "breast-surgeons"]);
 
 export function unitPageMetadata(locale: Locale, unit: UnitPageId): Metadata {
   const seo = getDictionary(locale).seo;
@@ -28,10 +35,14 @@ export function unitPageMetadata(locale: Locale, unit: UnitPageId): Metadata {
 }
 
 /**
- * A unit's landing page: what the unit works on, proven by its own published
- * record. Every number is counted from the rows, nothing is typed in. The page
- * renders a fixed handful of entries and links on for the rest, so its cost
- * stays flat as the unit publishes more.
+ * A unit's page: its surgeons, its research (one list, filtered by subject),
+ * its case albums, and how to reach its clinic. Every number is counted from
+ * the records. The page renders a fixed handful of entries and links on for
+ * the rest, so its cost stays flat as the unit publishes more.
+ *
+ * Until the unit publishes a case, the albums section shows clearly labelled
+ * sample albums (owner's decision, 2026-12-02): typographic covers, no
+ * photographs, no links, and gone as soon as a real case exists.
  *
  * `data-unit` on <main> switches the interactive ink to the unit's own
  * (globals.css, "Units"); the header and footer stay the shared hub chrome.
@@ -39,82 +50,125 @@ export function unitPageMetadata(locale: Locale, unit: UnitPageId): Metadata {
 export default async function UnitPage({ locale, unit }: { locale: Locale; unit: UnitPageId }) {
   const dict = getDictionary(locale);
   const t = dict.unitPage;
+  const unitName = dict.units[unit];
   const [research, cases] = await Promise.all([getResearches(), getUnitContent(unit)]);
-  const papers = research.filter((paper) => unitForResearchTopicSlug(paper.topic?.slug) === unit);
+
+  const papers: UnitPaper[] = research
+    .filter((paper) => unitForResearchTopicSlug(paper.topic?.slug) === unit)
+    .map((paper) => ({ id: paper.id, title: paper.title, journal: paper.journal, year: paper.year, date: paper.date, subject: paper.subtopic?.name ?? paper.topic?.name ?? null }));
   const firstYear = papers.reduce((earliest, paper) => (paper.year && paper.year < earliest ? paper.year : earliest), papers[0]?.year ?? "");
   const yearFormat = new Intl.NumberFormat(locale, { useGrouping: false });
   const countFormat = new Intl.NumberFormat(locale);
 
-  // The unit's index: each research subtopic with how many papers sit in it,
-  // largest first. Subtopic names stay in English in every locale, like the
-  // research filters (they are admin-editable; see localizeTopicGroups).
-  const subjects = [...papers.reduce((tally, paper) => {
-    const name = paper.subtopic?.name ?? paper.topic?.name;
-    if (name) tally.set(name, (tally.get(name) ?? 0) + 1);
-    return tally;
-  }, new Map<string, number>())].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  // The unit's people, from the shared roster.
+  const groups = getLocalizedTeamGroups(dict.team);
+  const inUnit = groups.flatMap((group) => group.members.map((member) => ({ member, surgeon: SURGEON_GROUPS.has(group.key) })))
+    .filter(({ member }) => member.units.includes(unit));
+  const surgeons = inUnit.filter(({ surgeon }) => surgeon).map(({ member }) => member);
+  const otherStaff = inUnit.length - surgeons.length;
 
-  const researchHref = `${localePath(locale, "research")}#${unit}`;
+  // Sample albums are named after the unit's own case subtopics.
+  const sampleSubjects = (TOPIC_GROUPS.find((group) => group.unit === unit)?.subTopics ?? []).slice(0, SAMPLE_ALBUMS).map((topic) => topic.name);
+
+  const teamHref = `${localePath(locale, "about")}#${unit}`;
+  const archiveHref = `${localePath(locale, "research")}#${unit}`;
   const intro = unit === "breast" ? t.breastIntro : t.pilonidalIntro;
+  const showSummit = unit === "breast" && summitPhase() !== "past";
+  const summitDates = new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Baghdad" })
+    .formatRange(new Date(`${SUMMIT.startDate}T12:00:00+03:00`), new Date(`${SUMMIT.endDate}T12:00:00+03:00`));
 
   return <>
     <a className="skip-link" href="#main-content">{dict.nav.skipToContent}</a>
     <SiteHeader locale={locale} dict={dict} />
+    <UnitMasthead locale={locale} unit={unit} dict={dict} current="overview" />
     <main id="main-content" className="editorial-home unit-page" data-unit={unit}>
-      <UnitMasthead locale={locale} unit={unit} dict={dict} current="overview" />
       <section className="editorial-wrap editorial-hero unit-hero" aria-labelledby="unit-title">
         <div>
-          <TitleMotion as="h1" id="unit-title" text={dict.units[unit]} variant="write" immediate delayMs={60} cursor />
+          <TitleMotion as="h1" id="unit-title" text={unitName} variant="write" immediate delayMs={60} cursor />
           <p className="editorial-intro">{intro}</p>
           {papers.length > 0 && firstYear && <p className="unit-record">{fill(t.publicationsSince, { count: countFormat.format(papers.length), year: yearFormat.format(Number(firstYear)) })}</p>}
           <div className="editorial-actions">
-            {papers.length > 0 && <Link className="btn btn-primary" href={researchHref}>{t.browseResearch}<IconArrowRight size={17} /></Link>}
-            <Link className="btn btn-outline" href={localePath(locale, "contact")}>{t.contact}</Link>
+            <Link className="btn btn-primary" href={localePath(locale, "ask")}>{fill(t.askTeam, { unit: unitName })}<IconArrowRight size={17} /></Link>
+            <a className="btn btn-outline" href="#clinic">{t.clinicAndHours}</a>
           </div>
         </div>
-        {subjects.length > 0 && <aside className="unit-index" aria-labelledby="unit-index-title">
-          <h2 id="unit-index-title">{t.indexTitle}</h2>
-          <ol>
-            {subjects.map(([name, count]) => <li key={name}>
-              <span lang="en" dir="ltr">{name}</span>
-              <span className="unit-index-count">{countFormat.format(count)}</span>
+
+        {surgeons.length > 0 && <aside className="unit-surgeons" aria-labelledby="unit-surgeons-title">
+          <h2 id="unit-surgeons-title">{t.surgeons}</h2>
+          {/* The head of the unit has a row of their own; the other surgeons follow as one even row. */}
+          <ul className="unit-surgeon-lead">
+            {surgeons.slice(0, 1).map((member) => <li key={member.name}>
+              <div className="unit-surgeon-photo">{member.portrait
+                ? <img src={member.portrait} alt="" decoding="async" />
+                : <TeamSilhouette label={dict.team.noPhoto} />}</div>
+              <div><p {...authoredTitleProps(member.name)}>{member.name}</p><span>{member.role}</span></div>
             </li>)}
-          </ol>
+          </ul>
+          {surgeons.length > 1 && <ul className="unit-surgeon-row" style={{ "--surgeons": Math.min(surgeons.length - 1, 4) } as React.CSSProperties}>
+            {surgeons.slice(1).map((member) => <li key={member.name}>
+              <div className="unit-surgeon-photo">{member.portrait
+                ? <img src={member.portrait} alt="" loading="lazy" decoding="async" />
+                : <TeamSilhouette label={dict.team.noPhoto} />}</div>
+              <p {...authoredTitleProps(member.name)}>{member.name}</p>
+              <span>{member.role}</span>
+            </li>)}
+          </ul>}
+          <p className="unit-surgeons-more">
+            {otherStaff > 0 && <>{fill(t.withStaff, { count: countFormat.format(otherStaff) })} · </>}
+            <Link href={teamHref}>{fill(t.meetTeam, { unit: unitName })}</Link>
+          </p>
         </aside>}
       </section>
 
-      <div className={`editorial-wrap editorial-band ${cases.length ? "editorial-columns" : "unit-single"}`}>
-        {papers.length > 0 && <section aria-labelledby="unit-research-title">
-          <div className="editorial-heading">
-            <TitleMotion as="h2" id="unit-research-title" text={t.recentResearch} variant="focus" />
-          </div>
-          <ul className="editorial-publications">
-            {papers.slice(0, RECENT_RESEARCH).map((paper) => <li key={paper.id} className="editorial-citation">
-              <h3><Link href={localePath(locale, `research/${paper.id}`)} {...authoredTitleProps(paper.title)}>{paper.title}</Link></h3>
-              <p><bdi>{paper.journal}</bdi>{paper.year && <> · <time dateTime={paper.date || paper.year}>{yearFormat.format(Number(paper.year))}</time></>}</p>
+      {papers.length > 0 && <UnitResearch papers={papers} locale={locale} t={t} archiveHref={archiveHref} />}
+
+      <section className="editorial-wrap editorial-band unit-albums" aria-labelledby="unit-albums-title">
+        <div className="editorial-heading">
+          <h2 id="unit-albums-title">{t.albums}</h2>
+        </div>
+        {cases.length > 0
+          ? <ul className="unit-album-grid">
+            {cases.slice(0, ALBUMS).map((item) => <li key={item.id}>
+              <Link className="unit-album" href={localePath(locale, `library/${item.slug}`)}>
+                <div className="unit-album-cover"><CardArt item={item} labels={{ before: dict.media.beforeLabel, after: dict.media.afterLabel }} /></div>
+                <strong {...authoredTitleProps(item.title)}>{item.title}</strong>
+                {item.topic && <span>{item.topic}</span>}
+              </Link>
             </li>)}
           </ul>
-          <Link className="text-link" href={researchHref}>{fill(t.allResearch, { count: countFormat.format(papers.length) })}<IconArrowRight size={16} /></Link>
-        </section>}
+          : <>
+            <p className="unit-sample-note">{t.sampleNote}</p>
+            <ul className="unit-album-grid">
+              {sampleSubjects.map((subject) => <li key={subject}>
+                <div className="unit-album is-sample">
+                  <div className="unit-album-cover unit-album-sample-cover" aria-hidden="true"><span lang="en" dir="ltr">{subject}</span></div>
+                  <em className="unit-sample-badge">{t.sampleBadge}</em>
+                  <span>{t.samplePhotos}</span>
+                </div>
+              </li>)}
+            </ul>
+          </>}
+      </section>
 
-        {cases.length > 0 && <section aria-labelledby="unit-cases-title">
-          <div className="editorial-heading">
-            <TitleMotion as="h2" id="unit-cases-title" text={t.cases} variant="focus" />
-          </div>
-          <ul className="editorial-publications">
-            {cases.slice(0, RECENT_CASES).map((item) => <li key={item.id} className="editorial-citation">
-              <h3><Link href={localePath(locale, `library/${item.slug}`)} {...authoredTitleProps(item.title)}>{item.title}</Link></h3>
-              {item.topic && <p><bdi>{item.topic}</bdi></p>}
-            </li>)}
-          </ul>
-        </section>}
-      </div>
-
-      <section className="editorial-wrap editorial-band unit-team" aria-labelledby="unit-team-title">
-        <TitleMotion as="h2" id="unit-team-title" text={t.teamTitle} variant="focus" />
-        <Link className="text-link" href={`${localePath(locale, "about")}#${unit}`}>{fill(t.meetTeam, { unit: dict.units[unit] })}<IconArrowRight size={16} /></Link>
+      <section className={`editorial-wrap editorial-band unit-visit${showSummit ? "" : " is-single"}`} aria-label={t.clinic}>
+        {showSummit && <Link className="unit-summit" href={localePath(locale, "breast-summit")}>
+          <span className="unit-visit-label">{t.summitLabel}</span>
+          <strong>{dict.summit.title}</strong>
+          <span>{summitDates} · Smart Health Tower</span>
+        </Link>}
+        <div className="unit-clinic" id="clinic">
+          <span className="unit-visit-label">{t.clinic}</span>
+          <strong>{dict.footer.hours}</strong>
+          <span>{dict.footer.address}</span>
+          <p>
+            <Link className="text-link" href={localePath(locale, "ask")}>{t.askQuestion}<IconArrowRight size={16} /></Link>
+            <Link className="text-link" href={localePath(locale, "contact")}>{t.contactDirections}<IconArrowRight size={16} /></Link>
+          </p>
+        </div>
       </section>
     </main>
     <SiteFooter locale={locale} dict={dict} />
   </>;
 }
+
+

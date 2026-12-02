@@ -60,7 +60,6 @@ export const TEAM_GROUPS: TeamGroup[] = [
       { name: "Dr. Nawshirwan", credentials: "", role: "Head & Neck & Thyroid Surgery", roleKey: "roleHeadNeckSurgery", units: HN },
       { name: "Dr. Mohammed Beg", credentials: "", role: "Head & Neck & Thyroid Surgery", roleKey: "roleHeadNeckSurgery", portrait: "/staff/mohammed-beg.avif", units: HN },
       { name: "Dr. Mohammed Sattar", credentials: "", role: "Head & Neck & Thyroid Surgery", roleKey: "roleHeadNeckSurgery", portrait: "/staff/mohammed-sattar.avif", units: HN },
-      { name: "Dr. Emad Sadraldeen", credentials: "", role: "Head & Neck & Thyroid Surgery", roleKey: "roleHeadNeckSurgery", portrait: "/staff/emad-sadraldeen.avif", units: HN },
     ],
   },
   {

@@ -138,7 +138,6 @@ test("renders the public staff directory with its local portraits", async () => 
     ["Hardi M. Zahir", "/staff/hardi-m-zahir.avif"],
     ["Dr. Mohammed Beg", "/staff/mohammed-beg.avif"],
     ["Dr. Mohammed Sattar", "/staff/mohammed-sattar.avif"],
-    ["Dr. Emad Sadraldeen", "/staff/emad-sadraldeen.avif"],
     ["Mr. Mohammed", "/staff/mohammed-nursing.avif"],
   ]) {
     assert.ok(html.includes(name), `${name} should appear in the staff directory`);
