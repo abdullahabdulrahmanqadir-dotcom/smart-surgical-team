@@ -69,3 +69,14 @@ export function unitOfTopicSlugs(slugs: readonly string[], unitSlugs: UnitTopicS
 export function unitForResearchTopicSlug(slug: string | null | undefined): UnitId {
   return (slug && Object.hasOwn(RESEARCH_TOPIC_UNITS, slug) && RESEARCH_TOPIC_UNITS[slug]) || "head-neck";
 }
+
+/**
+ * Splits a list into one group per unit, hub first, keeping each item's place
+ * in the input (pages sort before grouping). Units with nothing in them are
+ * left out, so a page never shows an empty unit section.
+ */
+export function groupByUnit<T>(items: readonly T[], researchTopicSlugOf: (item: T) => string | null | undefined): { unit: UnitId; items: T[] }[] {
+  const byUnit = new Map<UnitId, T[]>(UNIT_IDS.map((unit) => [unit, []]));
+  for (const item of items) byUnit.get(unitForResearchTopicSlug(researchTopicSlugOf(item)))!.push(item);
+  return UNIT_IDS.map((unit) => ({ unit, items: byUnit.get(unit)! })).filter((group) => group.items.length > 0);
+}

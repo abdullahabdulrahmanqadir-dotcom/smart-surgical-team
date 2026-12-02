@@ -117,3 +117,28 @@ test("a case belongs to the unit of its topics; anything else stays in the hub",
   // Filed under two units (the admin warns about this): the first unit in site order wins.
   assert.equal(unitOfTopicSlugs(["pilonidal-sinus", "breast"], unitSlugs), "breast");
 });
+
+const { groupByUnit } = await import("../app/lib/units.ts");
+
+test("publications group by the unit of their top-level research topic, hub first", () => {
+  const papers = [
+    { id: 1, topic: { slug: "breast" } },
+    { id: 2, topic: { slug: "thyroid" } },
+    { id: 3, topic: null },
+    { id: 4, topic: { slug: "pilonidal" } },
+    { id: 5, topic: { slug: "salivary" } },
+    { id: 6, topic: { slug: "breast" } },
+  ];
+  const groups = groupByUnit(papers, (paper) => paper.topic?.slug);
+  assert.deepEqual(groups.map((group) => group.unit), ["head-neck", "breast", "pilonidal"]);
+  // Order inside a unit is the input order (the page already sorts newest first).
+  assert.deepEqual(groups[0].items.map((paper) => paper.id), [2, 3, 5]);
+  assert.deepEqual(groups[1].items.map((paper) => paper.id), [1, 6]);
+  assert.deepEqual(groups[2].items.map((paper) => paper.id), [4]);
+});
+
+test("a unit with nothing filed under it is left out rather than shown empty", () => {
+  const groups = groupByUnit([{ topic: { slug: "thyroid" } }, { topic: { slug: "breast" } }], (paper) => paper.topic?.slug);
+  assert.deepEqual(groups.map((group) => group.unit), ["head-neck", "breast"]);
+  assert.deepEqual(groupByUnit([], () => undefined), []);
+});
