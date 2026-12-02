@@ -55,22 +55,22 @@ export const TEAM_GROUPS: TeamGroup[] = [
       { name: "Yadgar A. Saeed", credentials: "F.I.B.M.S. (General Surgery)", role: "Head & Neck & Thyroid Surgery", portrait: "/staff/Yadgar A. Saeed.avif", units: HN },
       { name: "Aso S. Muhialdeen", credentials: "F.K.B.M.S. (General Surgery)", role: "Head & Neck & Thyroid Surgery", portrait: "/staff/Aso S. Muhialdeen.avif", units: HN },
       { name: "Karzan M. Salih", credentials: "F.I.B.M.S. (General Surgery)", role: "Head & Neck & Thyroid Surgery", portrait: "/staff/Karzan M. Salih.avif", units: HN },
-      { name: "Hardi M. Zahir", credentials: "F.I.B.M.S. (General Surgery)", role: "Head & Neck & Thyroid Surgery", portrait: "/staff/Hardi M. Zahir.avif", units: HN },
+      { name: "Hardi M. Zahir", credentials: "F.I.B.M.S. (General Surgery)", role: "Head & Neck & Thyroid Surgery", portrait: "/staff/hardi-m-zahir.avif", units: HN },
       { name: "Imad S. Sedeeq", credentials: "F.I.B.M.S. (General Surgery)", role: "Head & Neck & Thyroid Surgery", portrait: "/staff/Imad S. Sedeeq.avif", units: HN },
       { name: "Dr. Nawshirwan", credentials: "", role: "Head & Neck & Thyroid Surgery", roleKey: "roleHeadNeckSurgery", units: HN },
-      { name: "Dr. Mohammed Beg", credentials: "", role: "Head & Neck & Thyroid Surgery", roleKey: "roleHeadNeckSurgery", units: HN },
-      { name: "Dr. Mohammed Sattar", credentials: "", role: "Head & Neck & Thyroid Surgery", roleKey: "roleHeadNeckSurgery", units: HN },
-      { name: "Dr. Emad Sadraldeen", credentials: "", role: "Head & Neck & Thyroid Surgery", roleKey: "roleHeadNeckSurgery", units: HN },
+      { name: "Dr. Mohammed Beg", credentials: "", role: "Head & Neck & Thyroid Surgery", roleKey: "roleHeadNeckSurgery", portrait: "/staff/mohammed-beg.avif", units: HN },
+      { name: "Dr. Mohammed Sattar", credentials: "", role: "Head & Neck & Thyroid Surgery", roleKey: "roleHeadNeckSurgery", portrait: "/staff/mohammed-sattar.avif", units: HN },
+      { name: "Dr. Emad Sadraldeen", credentials: "", role: "Head & Neck & Thyroid Surgery", roleKey: "roleHeadNeckSurgery", portrait: "/staff/emad-sadraldeen.avif", units: HN },
     ],
   },
   {
     key: "breast-surgeons",
     title: "Breast Surgeons",
     members: [
-      { name: "Dr. Rebaz Omer Muhammed", credentials: "", role: "Breast and Head & Neck Surgery", roleKey: "roleBreastHeadNeckSurgery", units: ["breast", "head-neck"] },
-      { name: "Dr. Hiwa Omer Ahmed", credentials: "", role: "Breast and Head & Neck Surgery", roleKey: "roleBreastHeadNeckSurgery", units: ["breast", "head-neck"] },
-      { name: "Dr. Halkawt", credentials: "", role: "Breast Surgery", roleKey: "roleBreastSurgery", units: BREAST },
-      { name: "Dr. Shaban", credentials: "", role: "Breast Surgery", roleKey: "roleBreastSurgery", units: BREAST },
+      { name: "Dr. Rebaz Omer Muhammed", credentials: "", role: "Breast and Head & Neck Surgery", roleKey: "roleBreastHeadNeckSurgery", portrait: "/staff/rebaz-omer-muhammed.avif", units: ["breast", "head-neck"] },
+      { name: "Dr. Hiwa Omer Ahmed", credentials: "", role: "Breast and Head & Neck Surgery", roleKey: "roleBreastHeadNeckSurgery", portrait: "/staff/hiwa-omer-ahmed.avif", units: ["breast", "head-neck"] },
+      { name: "Dr. Halkawt", credentials: "", role: "Breast Surgery", roleKey: "roleBreastSurgery", portrait: "/staff/halkawt.avif", units: BREAST },
+      { name: "Dr. Shaban", credentials: "", role: "Breast Surgery", roleKey: "roleBreastSurgery", portrait: "/staff/shaban.avif", units: BREAST },
     ],
   },
   {
@@ -109,25 +109,30 @@ export const TEAM_GROUPS: TeamGroup[] = [
       { name: "Dr. Harzal", credentials: "", role: "Research Team · Breast Clinic", roleKey: "roleResearchBreastClinic", units: BREAST },
       { name: "Dr. Banu", credentials: "", role: "Research Team · Breast Clinic", roleKey: "roleResearchBreastClinic", units: BREAST },
       { name: "Dr. Sima", credentials: "", role: "Research Team · Breast Clinic", roleKey: "roleResearchBreastClinic", units: BREAST },
-      { name: "Dr. Daru", credentials: "", role: "Research Team · Head & Neck Clinic", roleKey: "roleResearchHeadNeckClinic", units: HN },
-      { name: "Dr. Hawzhan", credentials: "", role: "Research Team · Head & Neck Clinic", roleKey: "roleResearchHeadNeckClinic", units: HN },
-      { name: "Dr. Mohammed", credentials: "", role: "Research Team", roleKey: "roleResearch", units: SHARED },
-      { name: "Dr. Twana", credentials: "", role: "Research Team", roleKey: "roleResearch", units: SHARED },
-      { name: "Dr. Sarkrda", credentials: "", role: "Research Team", roleKey: "roleResearch", units: SHARED },
+      { name: "Dr. Daru", credentials: "", role: "Research Team · Head & Neck Clinic", roleKey: "roleResearchHeadNeckClinic", portrait: "/staff/daru.avif", units: HN },
+      { name: "Dr. Hawzhan", credentials: "", role: "Research Team · Head & Neck Clinic", roleKey: "roleResearchHeadNeckClinic", portrait: "/staff/hawzhan.avif", units: HN },
+      { name: "Dr. Mohammed", credentials: "", role: "Research Team", roleKey: "roleResearch", portrait: "/staff/mohammed-research.avif", units: SHARED },
+      { name: "Dr. Twana", credentials: "", role: "Research Team", roleKey: "roleResearch", portrait: "/staff/twana.avif", units: SHARED },
+      { name: "Dr. Sarkrda", credentials: "", role: "Research Team", roleKey: "roleResearch", portrait: "/staff/sarkrda.avif", units: SHARED },
     ],
   },
   {
     key: "nursing",
     title: "Nursing",
     members: [
-      { name: "Mr. Mohammed", credentials: "", role: "Nursing", roleKey: "roleNursing", units: SHARED },
+      { name: "Mr. Mohammed", credentials: "", role: "Nursing", roleKey: "roleNursing", portrait: "/staff/mohammed-nursing.avif", units: SHARED },
       { name: "Ms. Shajwan", credentials: "", role: "Nursing", roleKey: "roleNursing", units: SHARED },
     ],
   },
 ];
 
-/** Members with an approved portrait: the only ones matched to paper authors or described as Person entities. */
-export const PORTRAIT_MEMBERS = TEAM_GROUPS.flatMap((group) => group.members).filter((member): member is TeamMember & { portrait: string } => Boolean(member.portrait));
+/** Author matching and Person entities require both an approved portrait and a full name. */
+export function hasPortraitAndFullName(member: TeamMember): member is TeamMember & { portrait: string } {
+  const name = member.name.replace(/^(?:Prof|Dr|Mr|Ms)\.\s+/, "");
+  return Boolean(member.portrait) && /\S+\s+\S/.test(name);
+}
+
+export const PORTRAIT_MEMBERS = TEAM_GROUPS.flatMap((group) => group.members).filter(hasPortraitAndFullName);
 
 /** The three faces the homepage shows: the head of the team, then surgeons with portraits. */
 export function featuredTeamMembers(groups: TeamGroup[]): TeamMember[] {

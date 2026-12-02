@@ -15,7 +15,7 @@ import type { Dictionary } from "./dictionaries";
 import { LOCALE_META, localePath, type Locale } from "./i18n";
 import type { Publication } from "./research";
 import { staffMemberFor } from "./research";
-import { TEAM_GROUPS, type TeamGroupKey, type TeamMember } from "./team";
+import { hasPortraitAndFullName, TEAM_GROUPS, type TeamGroupKey, type TeamMember } from "./team";
 import type { ContentRecord } from "./content-types";
 import type { NewsItem } from "./news-data";
 import type { TeamEvent } from "./event-data";
@@ -92,7 +92,7 @@ export function personId(member: Pick<TeamMember, "name">) {
 function entityMembers() {
   return TEAM_GROUPS.filter((group) => ENTITY_GROUPS.has(group.key))
     .flatMap((group) => group.members.map((member) => ({ member, surgical: SURGICAL_GROUPS.has(group.key) })))
-    .filter(({ member }) => !member.hidden && Boolean(member.portrait));
+    .filter(({ member }) => !member.hidden && hasPortraitAndFullName(member));
 }
 
 function isEntityMember(member: TeamMember | undefined): member is TeamMember {

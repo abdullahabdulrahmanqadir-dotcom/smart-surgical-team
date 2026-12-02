@@ -126,6 +126,20 @@ test("renders the public staff directory with its local portraits", async () => 
     ["Shko H. Hassan", "/staff/Shko H. Hassan.avif"],
     ["Mohammed L. Ahmad", "/staff/Mohammed L. Ahmad.avif"],
     ["Abdullah O. Hassan", "/staff/Abdullah O. Hassan.avif"],
+    ["Dr. Daru", "/staff/daru.avif"],
+    ["Dr. Mohammed", "/staff/mohammed-research.avif"],
+    ["Dr. Hawzhan", "/staff/hawzhan.avif"],
+    ["Dr. Twana", "/staff/twana.avif"],
+    ["Dr. Sarkrda", "/staff/sarkrda.avif"],
+    ["Dr. Rebaz Omer Muhammed", "/staff/rebaz-omer-muhammed.avif"],
+    ["Dr. Hiwa Omer Ahmed", "/staff/hiwa-omer-ahmed.avif"],
+    ["Dr. Halkawt", "/staff/halkawt.avif"],
+    ["Dr. Shaban", "/staff/shaban.avif"],
+    ["Hardi M. Zahir", "/staff/hardi-m-zahir.avif"],
+    ["Dr. Mohammed Beg", "/staff/mohammed-beg.avif"],
+    ["Dr. Mohammed Sattar", "/staff/mohammed-sattar.avif"],
+    ["Dr. Emad Sadraldeen", "/staff/emad-sadraldeen.avif"],
+    ["Mr. Mohammed", "/staff/mohammed-nursing.avif"],
   ]) {
     assert.ok(html.includes(name), `${name} should appear in the staff directory`);
     assert.ok(html.includes(portrait), `${name} should use their local portrait`);
@@ -143,7 +157,7 @@ test("renders the public staff directory with its local portraits", async () => 
   }
 
   // Members without an approved photo show a silhouette, not a broken image.
-  assert.ok(html.includes("Dr. Halkawt"), "roster members without a photo should still be listed");
+  assert.ok(html.includes("Dr. Nawshirwan"), "roster members without a photo should still be listed");
   assert.match(html, /class="team-silhouette"/);
 });
 
