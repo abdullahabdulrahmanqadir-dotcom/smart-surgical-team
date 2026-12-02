@@ -3,17 +3,6 @@
    the homepage does not. Every accent is var(--unit-ink), which the unit's
    data-unit on <main> resolves to its own ink in both themes. */
 
-.unit-kicker {
-  margin-block-end: .9rem;
-  color: var(--unit-ink);
-  font-size: var(--step--2);
-  font-weight: 750;
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-}
-
-[dir="rtl"] .unit-kicker { text-transform: none; }
-
 /* The unit's record, set as a ruled note rather than a badge. */
 .unit-record {
   margin-block-start: 1rem;
@@ -66,12 +55,6 @@
 
 .unit-team {
   border-block-start: 1px solid var(--line);
-}
-
-.unit-team p {
-  max-inline-size: 60ch;
-  margin-block: .6rem .4rem;
-  color: var(--text-muted);
 }
 
 @media (max-width: 740px) {

@@ -16,6 +16,7 @@ import { getResearchById, staffMemberFor } from "../../../lib/research";
 import { profileForMember } from "../../../lib/team-profiles";
 import JsonLd from "../../../components/JsonLd";
 import { scholarlyArticleJsonLd } from "../../../lib/structured-data";
+import { UNITS, unitForResearchTopicSlug } from "../../../lib/units";
 
 function readableDate(value: string, locale: Locale, t: Dictionary["research"]) {
   const date = new Date(`${value}T00:00:00`);
@@ -77,18 +78,21 @@ export default async function ResearchDetailPage({ params }: { params: Promise<{
   // so there is no uploaded cover image to lead the gallery with.
   const researchImages = (paper.media ?? []).map((item, index) => ({ id: `figure-${index}`, publicUrl: item.publicUrl, altText: item.altText, caption: item.caption }));
 
+  // A Breast or Pilonidal paper links back to its unit.
+  const paperUnit = unitForResearchTopicSlug(paper.topic?.slug);
+
   return <>
     <a className="skip-link" href="#main-content">{dict.nav.skipToContent}</a>
     <JsonLd data={scholarlyArticleJsonLd(active, paper)} />
     <SiteHeader locale={active} dict={dict}/>
     <ScrollMotion />
-    <main id="main-content" className="research-detail-page">
+    <main id="main-content" className="research-detail-page" data-unit={paperUnit !== "head-neck" ? paperUnit : undefined}>
       <nav className="research-breadcrumb" aria-label={dict.research.breadcrumb}><Link href={localePath(active, "research")}>{dict.research.research}</Link><span>/</span><b {...authoredTitleProps(paper.title)}>{paper.title}</b></nav>
       {/* Plain heading, not a cover panel. The generated cover earns its place
           in the grid, where it distinguishes one card from the next; on the
           paper's own page there is nothing to distinguish it from, and setting
           the title inside artwork only pushed the abstract further down. */}
-      <header className="research-detail-hero"><div className="research-detail-heading" {...authoredTitleProps(paper.title)}><span className="section-kicker">{[paper.topic?.name, paper.subtopic?.name].filter(Boolean).join(" · ") || dict.research.unfiled} · {paper.year}</span><h1>{paper.title}</h1></div></header>
+      <header className="research-detail-hero"><div className="research-detail-heading" {...authoredTitleProps(paper.title)}>{paperUnit !== "head-neck" && <Link className="unit-marker" href={localePath(active, UNITS[paperUnit].path)}>{fill(dict.units.unitOf, { unit: dict.units[paperUnit] })}</Link>}<span className="section-kicker">{[paper.topic?.name, paper.subtopic?.name].filter(Boolean).join(" · ") || dict.research.unfiled} · {paper.year}</span><h1>{paper.title}</h1></div></header>
       <div className="research-detail-grid">
         <article className="research-detail-main"><ResearchContributors contributors={contributors} t={dict.research}/><section className="research-abstract-section" aria-labelledby="abstract-title"><h2 id="abstract-title">{dict.research.abstract}</h2><TranslatableContent
           locale={active}

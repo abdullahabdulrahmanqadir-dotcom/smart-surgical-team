@@ -2,10 +2,9 @@
 export const en = {
   brand: { name: "Smart Surgical Team", short: "SST", tagline: "Iraq's Best Thyroid Surgeons", location: "Smart Health Tower · Sulaymaniyah, Kurdistan" },
   // Head & Neck is the hub; Breast and Pilonidal Sinus are units of the same team (app/lib/units.ts).
-  units: { label: "Our units", all: "All", "head-neck": "Head & Neck", breast: "Breast", pilonidal: "Pilonidal Sinus" },
+  units: { label: "Our units", menu: "Units", all: "All", "head-neck": "Head & Neck", breast: "Breast", pilonidal: "Pilonidal Sinus", papers: "{count} papers", paper: "1 paper", hub: "Main unit", unitOf: "{unit} unit", overview: "Overview", research: "Research", team: "Team", open: "Open {unit}" },
   // The Breast and Pilonidal Sinus unit pages. Every figure on them is counted from the published records.
   unitPage: {
-    kicker: "A unit of Smart Surgical Team",
     publicationsSince: "{count} publications since {year}",
     browseResearch: "Browse the research",
     contact: "Contact the team",
@@ -13,11 +12,10 @@ export const en = {
     recentResearch: "Recent research",
     allResearch: "All {count} publications",
     cases: "Cases",
-    teamTitle: "One team",
-    teamBody: "Head & Neck, Breast and Pilonidal Sinus are units of one surgical team at Smart Health Tower, Sulaymaniyah.",
-    meetTeam: "Meet the team",
-    breastIntro: "The team's breast work: breast cancer, granulomatous mastitis, benign breast disease and ectopic breast tissue, published in peer-reviewed journals.",
-    pilonidalIntro: "Pilonidal sinus disease, including the unusual sites the team has published on: the face, scalp, ear, axilla and breast.",
+    teamTitle: "Team",
+    meetTeam: "Meet the {unit} team",
+    breastIntro: "Breast surgery and research by Smart Surgical Team at Smart Health Tower, Sulaymaniyah.",
+    pilonidalIntro: "Pilonidal sinus surgery and research by Smart Surgical Team at Smart Health Tower, Sulaymaniyah.",
   },
   nav: { home: "Home", about: "About us", publications: "Publications", aboutMenu: "About", topics: "Content", library: "Library", webinars: "Webinars", events: "Events", allEvents: "All events", allEventsHint: "Summits, workshops and webinars", breastSummit: "Breast Summit", breastSummitHint: "MEBS 2027 · 2–3 Sep, Sulaymaniyah", news: "News", research: "Research", posters: "Posters", team: "Our Team", contact: "Contact", contactMenu: "Contact", contactUs: "Contact us", contactUsHint: "Address, hours and questions for our surgeons", mdt: "MDT meeting", signIn: "Sign in", register: "Register", skipToContent: "Skip to content", languageLabel: "Language", menu: "Menu", close: "Close" },
   cta: { exploreLibrary: "Explore the Library", viewAll: "View all", learnMore: "Learn more" },

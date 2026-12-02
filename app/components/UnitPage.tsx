@@ -3,6 +3,7 @@ import Link from "next/link";
 import SiteFooter from "./SiteFooter";
 import SiteHeader from "./SiteHeader";
 import TitleMotion from "./TitleMotion";
+import UnitMasthead from "./UnitMasthead";
 import { IconArrowRight } from "./icons";
 import { fill, getDictionary } from "../lib/dictionaries";
 import { authoredTitleProps, localePath, type Locale } from "../lib/i18n";
@@ -60,9 +61,9 @@ export default async function UnitPage({ locale, unit }: { locale: Locale; unit:
     <a className="skip-link" href="#main-content">{dict.nav.skipToContent}</a>
     <SiteHeader locale={locale} dict={dict} />
     <main id="main-content" className="editorial-home unit-page" data-unit={unit}>
+      <UnitMasthead locale={locale} unit={unit} dict={dict} current="overview" />
       <section className="editorial-wrap editorial-hero unit-hero" aria-labelledby="unit-title">
         <div>
-          <p className="unit-kicker">{t.kicker}</p>
           <TitleMotion as="h1" id="unit-title" text={dict.units[unit]} variant="write" immediate delayMs={60} cursor />
           <p className="editorial-intro">{intro}</p>
           {papers.length > 0 && firstYear && <p className="unit-record">{fill(t.publicationsSince, { count: countFormat.format(papers.length), year: yearFormat.format(Number(firstYear)) })}</p>}
@@ -112,8 +113,7 @@ export default async function UnitPage({ locale, unit }: { locale: Locale; unit:
 
       <section className="editorial-wrap editorial-band unit-team" aria-labelledby="unit-team-title">
         <TitleMotion as="h2" id="unit-team-title" text={t.teamTitle} variant="focus" />
-        <p>{t.teamBody}</p>
-        <Link className="text-link" href={localePath(locale, "about")}>{t.meetTeam}<IconArrowRight size={16} /></Link>
+        <Link className="text-link" href={`${localePath(locale, "about")}#${unit}`}>{fill(t.meetTeam, { unit: dict.units[unit] })}<IconArrowRight size={16} /></Link>
       </section>
     </main>
     <SiteFooter locale={locale} dict={dict} />
