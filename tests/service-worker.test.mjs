@@ -62,3 +62,15 @@ test("the edge cache and the device cache agree on what a public document is", (
     assert.ok(publicDocumentRule(source).includes(section), `PUBLIC_DOCUMENT should cover ${section}`);
   }
 });
+
+test("the unit landing pages are public documents, exactly as written", () => {
+  // A substring check is not enough here: "breast" is already inside
+  // "breast-summit". Match real paths against the rule itself.
+  const rule = new RegExp(publicDocumentRule(source).slice(1, -1));
+  for (const path of ["/en/breast", "/ar/breast", "/en/breast/", "/en/pilonidal", "/ar/pilonidal", "/en/breast-summit"]) {
+    assert.ok(rule.test(path), `${path} should be cached`);
+  }
+  for (const path of ["/en/breast/anything", "/en/pilonidal/x", "/en/breasts", "/en/pilonidal-sinus", "/fr/breast"]) {
+    assert.ok(!rule.test(path), `${path} should not be cached`);
+  }
+});

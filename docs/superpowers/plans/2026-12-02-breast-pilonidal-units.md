@@ -23,8 +23,9 @@ data cache, service worker, Node test runner.
   before the next phase starts.
 - No query strings for filters or state on public pages. Query strings bypass the page cache, so
   every such visit is a full render. Use `#hash` fragments, read on the client.
-- Never bump `PAGE_CACHE_VERSION` in `worker/page-cache.ts`. Bump `VERSION` in `public/sw.js` only
-  when its rule changes.
+- Never bump `PAGE_CACHE_VERSION` in `worker/page-cache.ts`, nor `VERSION` in `public/sw.js` for a
+  widened rule: a bump discards every visitor's stored pages and images, and adding a section only
+  creates new entries (Breast Summit was added the same way).
 - Never add `generateStaticParams()` to a content page (content pages stay Worker-rendered so Admin
   publishes appear without a deploy; AGENTS.md).
 - Supabase CLI: run `npx supabase projects list` first, every time. It must list
@@ -507,8 +508,9 @@ const cachedUnitCards = unstable_cache(fetchUnitCards, ["published-unit-cards"],
 **Files:** Modify `worker/page-cache.ts`, `public/sw.js`, `tests/service-worker.test.mjs`
 
 - [ ] Add `breast` and `pilonidal` to the section list in the test (it must fail first).
-- [ ] Add `breast|pilonidal` to `PUBLIC_DOCUMENT` in **both** files, identical literals; bump
-      `VERSION` in `public/sw.js`. Do **not** bump `PAGE_CACHE_VERSION`.
+- [x] Add `breast|pilonidal` to `PUBLIC_DOCUMENT` in **both** files, identical literals. No version
+      bump in either file. The test matches real paths, because a substring check passes for
+      `breast` already (it is inside `breast-summit`).
 - [ ] Run tests, commit.
 
 ### Task 1.6: Migration 0031 and admin topic picker grouped by unit
