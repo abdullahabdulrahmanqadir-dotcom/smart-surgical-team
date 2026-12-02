@@ -36,6 +36,9 @@ export const RESEARCH_PALETTES = {
   olive: { base: "#232c1c", glow: "#5b6847", edge: "#e9eddf" },
   honey: { base: "#332415", glow: "#b08c47", edge: "#f7ead9" },
   rose: { base: "#3d1430", glow: "#a8336e", edge: "#f9e3ee" },
+  // The Pilonidal Sinus unit's ink (#3b5578) as a cover field. Deliberately
+  // bluer and deeper than `slate`, which already carries Parathyroid.
+  indigo: { base: "#141c2e", glow: "#3b5578", edge: "#dfe6f2" },
 } satisfies Record<string, Palette>;
 
 export type PaletteName = keyof typeof RESEARCH_PALETTES;
@@ -51,6 +54,7 @@ export const PALETTE_LABELS: Record<PaletteName, string> = {
   olive: "Olive",
   honey: "Honey",
   rose: "Rose",
+  indigo: "Indigo",
 };
 
 export function isPaletteName(value: unknown): value is PaletteName {

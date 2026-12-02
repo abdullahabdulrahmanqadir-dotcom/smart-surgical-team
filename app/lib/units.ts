@@ -1,0 +1,51 @@
+/**
+ * Smart Surgical Team's units.
+ *
+ * Head & Neck is the hub: the homepage, /topics and /library are its pages.
+ * Breast and Pilonidal Sinus are units of the same team, each with its own ink
+ * and its own cases, sharing one staff page and one research page with the hub.
+ *
+ * A case has no unit column. It belongs to the unit of the topic group it is
+ * filed under (`TopicGroup.unit` in ./topics), and a publication to the unit of
+ * its top-level research topic (below). Keeping the unit on the taxonomy rather
+ * than on every row means an editor never has to set it, and can never set it
+ * to disagree with the topics.
+ *
+ * No server, Supabase or Worker imports: client components and the Node test
+ * runner both use this module directly.
+ */
+import type { PaletteName } from "./research-palettes";
+
+export type UnitId = "head-neck" | "breast" | "pilonidal";
+
+export type UnitConfig = {
+  id: UnitId;
+  /** Route segment under /{locale}; "" is the hub itself. */
+  path: string;
+  /** Cover palette for the unit's top-level research topic. */
+  researchPalette: PaletteName;
+};
+
+export const UNITS: Record<UnitId, UnitConfig> = {
+  "head-neck": { id: "head-neck", path: "", researchPalette: "teal" },
+  breast: { id: "breast", path: "breast", researchPalette: "rose" },
+  pilonidal: { id: "pilonidal", path: "pilonidal", researchPalette: "indigo" },
+};
+
+/** Hub first, then the units in the order they appear everywhere on the site. */
+export const UNIT_IDS: UnitId[] = ["head-neck", "breast", "pilonidal"];
+
+export function isUnitId(value: unknown): value is UnitId {
+  return typeof value === "string" && Object.hasOwn(UNITS, value);
+}
+
+/**
+ * Top-level research topics that belong to a unit other than the hub. Every
+ * other top-level topic (thyroid, parathyroid, salivary…) is Head & Neck, so a
+ * topic an admin adds later lands in the hub rather than in no unit at all.
+ */
+const RESEARCH_TOPIC_UNITS: Readonly<Record<string, UnitId>> = { breast: "breast", pilonidal: "pilonidal" };
+
+export function unitForResearchTopicSlug(slug: string | null | undefined): UnitId {
+  return (slug && Object.hasOwn(RESEARCH_TOPIC_UNITS, slug) && RESEARCH_TOPIC_UNITS[slug]) || "head-neck";
+}
