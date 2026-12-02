@@ -34,7 +34,8 @@ data cache, service worker, Node test runner.
 - Wrangler: `npx wrangler whoami` must show account `9239fb176e5496e967b95267c9989b53`
   (verified 2026-12-02).
 - Branch from `origin/main` (currently `fe16323`, which includes the Breast Summit page). The local
-  `fix/mdt-sent-card` checkout is behind it and holds uncommitted neck-plate work; do not touch it.
+  `fix/mdt-sent-card` checkout is behind it. (Its uncommitted neck-plate work was deleted at the
+  owner's request on 2026-12-02; the homepage keeps the thyroid plate.)
 - Copy: no em dashes in site copy (commit `8a027f6`). No invented numbers, outcomes or testimonials
   (PRODUCT.md). Arabic is first-class: every new string has an `ar` value, checked at `/ar` in RTL.
 - Tokens only: no literal hex, `font-size`, `letter-spacing` or `box-shadow` outside the token set
@@ -87,7 +88,7 @@ Phase 1 adjustments found while starting it:
 | D2 | Which staff belong to which units? | Owner supplies the list; one person may hold several units. | Phase 3 |
 | D3 | Minimum real cases before a unit goes public | 6 published cases per unit. | Phases 4 and 5 |
 | D4 | Unit colours | Breast: berry ink `#8a2d5c` (dark `#e08cb4`). Pilonidal: slate-indigo ink `#3b5578` (dark `#8fb0d8`). Both pass AA on ivory and on the dark ground, and stay clear of the error rose, the caution honey and the conversion copper (§4). Settled in the Phase 4 design interview. | Phase 1 (tokens can ship behind hidden units) |
-| D5 | Unit plates | One public-domain anatomical atlas plate per unit, from the same 1900s atlas tradition as the hub's Schultze neck plate. Licence verified on Wikimedia Commons before use. | Phases 4 and 5 |
+| D5 | Unit images | **Reopened 2026-12-02:** the owner rejected the Schultze 1905 neck plate on sight ("looks horrible") and it was removed; the homepage keeps the thyroid plate (`ThyroidPlate.tsx`, `thyroid-atlas-*.webp`). Each unit's image is chosen by the owner from shown options, judged against the thyroid plate, before anything is built. Licence verified before use. | Phase 3 |
 | D6 | How the header carries units | Unit tabs in the existing utility bar (`Head & Neck · Breast · Pilonidal Sinus`), current unit marked. Adds nothing to the 7-item primary nav. | Phase 6 |
 | D8 | Make cached visits actually cheap (Finding 1). **A caching change: needs the owner's explicit yes (AGENTS.md).** | Key the page cache by a *content version* that every Admin publish bumps, and raise the fresh window from 60 s to 15 min. Publishing becomes instant (today: up to a minute), and a page re-renders only after a publish or every 15 min instead of on almost every visit. Cost: one extra small R2 read per request. Edits made directly in the database, not through Admin, would take up to 15 min to show. Rollback: revert one PR. | Before Phase 1 (optional but recommended) |
 | D7 | PRODUCT.md still says "Head and neck only. Breast content is explicitly out of scope." | Rewrite Positioning to the hub-and-units model; keep the hub tagline. | Phase 0 |
@@ -240,7 +241,7 @@ and components are fixed. Only these change per unit:
 | Header, footer, brand lockup | ✓ | Current unit tab marked |
 | Interactive ink (`--primary` family) | | ✓ teal / berry / slate-indigo |
 | Soft wash (`--primary-soft`) | | ✓ derived from the ink |
-| Anatomical plate | Same atlas tradition and treatment | ✓ neck / breast / sacrococcygeal region |
+| Signature image | Treatment matched to the homepage thyroid plate | ✓ chosen per unit by the owner (D5) |
 | Research cover palette | | ✓ teal family / rose / new indigo |
 | Copper (conversion), olive / rose / honey (signals) | ✓ unchanged everywhere | |
 
@@ -262,8 +263,9 @@ the Summit stays an event brand of its own.
 **Anti-slop rules for every unit surface** (checked in each phase's finish review):
 
 - No gradient blobs, glows, glassmorphism, icon-tile grids or "why choose us" blocks.
-- No stock imagery and no generated imagery of patients or anatomy. The plate is a real, dated,
-  public-domain atlas figure with a credit link; cases use the team's own consented photographs.
+- No stock imagery and no generated imagery of patients or anatomy. A unit image is one the owner
+  picked from shown options (D5), with its source credited; cases use the team's own consented
+  photographs.
 - No invented numbers ("500+ breast operations") unless the owner supplies the source.
 - One signature moment per unit landing (the plate). Everything else is the journal's quiet grammar.
 - The difference between units must survive a greyscale check: if the pages only differ by hue, the
@@ -570,8 +572,9 @@ const cachedUnitCards = unstable_cache(fetchUnitCards, ["published-unit-cards"],
 - [ ] **Content gate (D3):** at least the agreed number of real, consented Breast cases published
       (still hidden) and filed under Breast topics.
 - [ ] **Design interview → shape brief → concept-seed → comps → owner approval** (process in §4).
-- [ ] **Task 4.1** Plate: source a public-domain breast anatomy plate from the same atlas tradition;
-      record title, figure, year and Commons URL; produce WebP at the hub plate's two widths.
+- [ ] **Task 4.1** Image: show the owner 3 candidate breast images, side by side with the homepage
+      thyroid plate at the same size, in light and dark mode; build only the chosen one. Record source
+      and licence; produce WebP at the thyroid plate's two widths (640, 1024).
 - [ ] **Task 4.2** `app/[locale]/breast/page.tsx` + `breast.css`: plate, the unit's topic groups,
       latest cases (fixed first page from `getUnitContent("breast")`, rest loaded on demand), links
       to `/research#breast`, `/about#breast` and the Breast Summit. `data-unit="breast"` on `<main>`.
