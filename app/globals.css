@@ -604,6 +604,45 @@ input {
 }
 
 .header-location:hover { text-decoration: underline; }
+
+/* Unit tabs: the team's three units, on the utility bar every page shares.
+   The current unit is underlined; on shared pages none is. */
+.header-units { display: flex; align-items: center; gap: clamp(.75rem, 2vw, 1.5rem); }
+.header-units a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--utility-ink);
+  font-size: var(--step--1);
+  text-decoration: none;
+  text-underline-offset: .35em;
+  text-decoration-thickness: 2px;
+}
+.header-units a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+/* .site-header scope: outranks `.site-header nav a[aria-current]`, whose teal
+   would vanish on the deep teal bar. */
+.site-header .header-units a[aria-current] { color: var(--utility-ink); font-weight: 650; text-decoration: underline; text-decoration-color: var(--utility-hover); }
+.header-units a:focus-visible { outline-color: var(--utility-hover); }
+
+.mobile-nav-units {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  padding-block: .25rem .75rem;
+  margin-block-end: .25rem;
+  border-block-end: 1px solid var(--line);
+}
+.mobile-nav-units a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .45rem .95rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.site-header .mobile-nav-units a[aria-current] { border-color: var(--primary); background: var(--primary); color: var(--on-primary); }
 .header-utility :is(.theme-toggle, .language-trigger) { min-height: 44px; }
 .header-utility :is(.btn, .language-trigger) { color: var(--utility-ink); }
 .header-utility :is(.btn, .language-trigger):hover,
@@ -3221,7 +3260,8 @@ html:has(.image-lightbox)::before { display: none; }
   :root { --header-h: 102px; }
 
   .header-cta,
-  .header-location {
+  .header-location,
+  .header-units {
     display: none;
   }
 

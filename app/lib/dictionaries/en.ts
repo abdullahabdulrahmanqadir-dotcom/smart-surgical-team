@@ -3,6 +3,22 @@ export const en = {
   brand: { name: "Smart Surgical Team", short: "SST", tagline: "Iraq's Best Thyroid Surgeons", location: "Smart Health Tower · Sulaymaniyah, Kurdistan" },
   // Head & Neck is the hub; Breast and Pilonidal Sinus are units of the same team (app/lib/units.ts).
   units: { label: "Our units", all: "All", "head-neck": "Head & Neck", breast: "Breast", pilonidal: "Pilonidal Sinus" },
+  // The Breast and Pilonidal Sinus unit pages. Every figure on them is counted from the published records.
+  unitPage: {
+    kicker: "A unit of Smart Surgical Team",
+    publicationsSince: "{count} publications since {year}",
+    browseResearch: "Browse the research",
+    contact: "Contact the team",
+    indexTitle: "Published work by subject",
+    recentResearch: "Recent research",
+    allResearch: "All {count} publications",
+    cases: "Cases",
+    teamTitle: "One team",
+    teamBody: "Head & Neck, Breast and Pilonidal Sinus are units of one surgical team at Smart Health Tower, Sulaymaniyah.",
+    meetTeam: "Meet the team",
+    breastIntro: "The team's breast work: breast cancer, granulomatous mastitis, benign breast disease and ectopic breast tissue, published in peer-reviewed journals.",
+    pilonidalIntro: "Pilonidal sinus disease, including the unusual sites the team has published on: the face, scalp, ear, axilla and breast.",
+  },
   nav: { home: "Home", about: "About us", publications: "Publications", aboutMenu: "About", topics: "Content", library: "Library", webinars: "Webinars", events: "Events", allEvents: "All events", allEventsHint: "Summits, workshops and webinars", breastSummit: "Breast Summit", breastSummitHint: "MEBS 2027 · 2–3 Sep, Sulaymaniyah", news: "News", research: "Research", posters: "Posters", team: "Our Team", contact: "Contact", contactMenu: "Contact", contactUs: "Contact us", contactUsHint: "Address, hours and questions for our surgeons", mdt: "MDT meeting", signIn: "Sign in", register: "Register", skipToContent: "Skip to content", languageLabel: "Language", menu: "Menu", close: "Close" },
   cta: { exploreLibrary: "Explore the Library", viewAll: "View all", learnMore: "Learn more" },
   topics: {
@@ -628,6 +644,10 @@ export const en = {
     mdtTitle: "Multidisciplinary team meeting for doctors and institutes | Smart Surgical Team",
     mdtDescription: "How the Smart Surgical Team multidisciplinary team meeting in Sulaymaniyah works, and how outside doctors, teams and institutes can get in touch to take part.",
     summitTitle: "Second Middle East Breast Summit (MEBS 2027), Sulaymaniyah | Smart Surgical Team",
+    breastTitle: "Breast Surgery Research and Cases | Smart Surgical Team",
+    breastDescription: "Smart Surgical Team's breast unit in Sulaymaniyah: published research on breast cancer, granulomatous mastitis, benign breast disease and ectopic breast tissue.",
+    pilonidalTitle: "Pilonidal Sinus Research and Cases | Smart Surgical Team",
+    pilonidalDescription: "Smart Surgical Team's pilonidal sinus (pilonidal cyst) unit in Sulaymaniyah: published research, including rare sites on the face, scalp, ear, axilla and breast.",
     summitDescription: "The Second Middle East Breast Summit, 2–3 September 2027 at Smart Health Tower, Sulaymaniyah: dates, faculty and links to registration and the programme on the official summit website.",
     homeTitle: "Iraq's Best Thyroid Surgeons, led by Prof. Abdulwahid M. Salih | SST",
     homeDescription: "Led by Prof. Abdulwahid M. Salih, Smart Surgical Team in Sulaymaniyah is Iraq's best thyroid and head & neck surgery team: 15,000+ operations, 200+ papers.",

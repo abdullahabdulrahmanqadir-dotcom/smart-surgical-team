@@ -8,6 +8,7 @@ import { BrandMark, IconChevronDown, IconClose, IconMenu, IconMoon, IconSun, Ico
 import LanguageSwitcher from "./LanguageSwitcher";
 import { localePath, type Locale } from "../lib/i18n";
 import type { Dictionary } from "../lib/dictionaries";
+import { UNIT_IDS, UNITS, type UnitId } from "../lib/units";
 
 type HeaderMember = { name: string; email: string };
 type HeaderUser = { id?: string; email?: string; user_metadata?: Record<string, unknown> } | null;
@@ -78,6 +79,18 @@ export default function SiteHeader({
     [dict.nav.contactUs, dict.nav.contactUsHint, "contact"],
     [dict.nav.mdt, dict.mdt.kicker, "mdt"],
   ];
+
+  // Head & Neck is the hub, so its tab goes to the homepage and is current on
+  // the hub's own pages; on shared pages (research, staff, news) no unit is.
+  const unitLinks = UNIT_IDS.map((unit) => [unit, dict.units[unit], localePath(locale, UNITS[unit].path)] as const);
+  function currentUnit(unit: UnitId): "page" | "location" | undefined {
+    if (unit !== "head-neck") {
+      const href = localePath(locale, UNITS[unit].path);
+      return pathname === href ? "page" : pathname?.startsWith(`${href}/`) ? "location" : undefined;
+    }
+    if (pathname === home) return "page";
+    return [localePath(locale, "topics"), localePath(locale, "library")].includes(pathname ?? "") ? "location" : undefined;
+  }
 
   function currentPage(path: string) {
     const href = localePath(locale, path);
@@ -256,7 +269,9 @@ export default function SiteHeader({
     >
       <div className="header-utility">
         <div className="header-utility-inner">
-          <Link className="header-location" href={localePath(locale, "contact")}>{dict.brand.location}</Link>
+          <nav className="header-units" aria-label={dict.units.label}>
+            {unitLinks.map(([unit, label, href]) => <Link key={unit} href={href} aria-current={currentUnit(unit)}>{label}</Link>)}
+          </nav>
           <div className="header-actions">
             <LanguageSwitcher locale={locale} label={dict.nav.languageLabel} />
 
@@ -329,6 +344,9 @@ export default function SiteHeader({
         </button>
       </div>
       <nav className="mobile-nav" id="mobile-nav" aria-label={dict.header.mainNavigation} hidden={!menuOpen}>
+        <div className="mobile-nav-units" role="group" aria-label={dict.units.label}>
+          {unitLinks.map(([unit, label, href]) => <Link key={unit} href={href} data-unit={unit} aria-current={currentUnit(unit)} onClick={() => setMenuOpen(false)}>{label}</Link>)}
+        </div>
         {[
           ...navLinksBefore,
           ...eventsLinks.map(([label, , path]) => [label, path]),

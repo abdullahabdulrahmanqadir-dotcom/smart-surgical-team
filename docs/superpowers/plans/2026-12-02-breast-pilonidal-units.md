@@ -56,6 +56,14 @@ The owner asked for fewer, larger phases. Three phases, each ending in a stop fo
 
 D8 (cache fix) is **not approved** and is not part of any phase until the owner says yes.
 
+**Owner decisions, 2026-12-02 (later):** D1 approved (move all 10 pilonidal papers, migration 0032).
+Research gets a unit switch on top (chips with counts). Staff gets chips + small unit tags (still
+needs D2, the staff list). Launch bar: **launch by 2026-12-03 with simple unit pages**, no minimum
+case count. So the first launch is: unit pages built from what is already real (each unit's
+published research, its subject index with counts, its cases if any, a link to the team), the
+research unit switch, unit tabs in the header utility bar (location link dropped from it; still in
+the Contact menu), and footer links. Unit images (D5) and staff chips follow after launch.
+
 Phase 1 adjustments found while starting it:
 - Migration number is **0031**: `0030_collaborators.sql` is already on main and is **not applied** to the
   database (`public.collaborators` does not exist). That is outside this plan; flagged to the owner.
