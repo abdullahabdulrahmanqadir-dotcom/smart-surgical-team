@@ -30,6 +30,7 @@ const groupTitles = {
   hyperthyroidism: "muhammadRole",
   hypothyroidism: "saeedRole",
   oncologist: "oncologistTitle",
+  radiologist: "arasRole",
   histopathologist: "ariRole",
   endocrinologist: "endocrinologistTitle",
   nursing: "nursingTitle",
@@ -159,7 +160,13 @@ const roster: RosterGroup[] = [
   },
   {
     key: "oncologist",
-    members: [{ name: "Dr. Rebaz H. Ali", roleKey: "oncologistTitle", units: SHARED }],
+    members: [{ name: "Dr. Rebaz H. Ali", roleKey: "oncologistTitle", portrait: "/staff/rebaz-h-ali.avif", units: SHARED }],
+  },
+  {
+    key: "radiologist",
+    members: [
+      { name: "Aras J. Qaradaxy", displayName: "Dr. Aras J. Qarakhy", credentialsKey: "arasCredentials", roleKey: "arasRole", portrait: "/staff/Aras J. Qaradaxy.avif", units: SHARED },
+    ],
   },
   {
     key: "histopathologist",
@@ -187,7 +194,6 @@ const roster: RosterGroup[] = [
 
 // Keep the portraits linked to existing publications and credited contributors.
 const additionalContributors: RosterMember[] = [
-  { name: "Aras J. Qaradaxy", credentialsKey: "arasCredentials", roleKey: "arasRole", portrait: "/staff/Aras J. Qaradaxy.avif", units: SHARED },
   { name: "Kaihan A. Najar", credentials: "M.B.Ch.B.", roleKey: "kaihanRole", portrait: "/staff/Kaihan A. Najar.avif", units: HN },
   { name: "Ahmad L. Ali", credentials: "M.B.Ch.B.", roleKey: "ahmadRole", portrait: "/staff/Ahmad L. Ali.avif", units: HN },
 ];

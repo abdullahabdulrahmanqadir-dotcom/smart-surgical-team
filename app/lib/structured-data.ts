@@ -58,7 +58,7 @@ const PERSON_PROFILES: Record<string, { alternateName?: string[]; description?: 
 // Groups described as Person entities, and which of them are surgeons. Only
 // members with a full name and an approved portrait are included: a first name
 // alone is not a person a search engine can identify.
-const ENTITY_GROUPS = new Set<TeamGroupKey>(["leadership", "head-neck-surgeons", "breast-surgeons", "breast-physician", "oncologist", "histopathologist", "endocrinologist"]);
+const ENTITY_GROUPS = new Set<TeamGroupKey>(["leadership", "head-neck-surgeons", "breast-surgeons", "breast-physician", "oncologist", "radiologist", "histopathologist", "endocrinologist"]);
 const SURGICAL_GROUPS = new Set<TeamGroupKey>(["leadership", "head-neck-surgeons", "breast-surgeons"]);
 
 const SURGICAL_KNOWS_ABOUT = [
