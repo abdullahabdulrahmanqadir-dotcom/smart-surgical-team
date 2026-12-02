@@ -69,7 +69,6 @@ export default async function UnitPage({ locale, unit }: { locale: Locale; unit:
           {papers.length > 0 && firstYear && <p className="unit-record">{fill(t.publicationsSince, { count: countFormat.format(papers.length), year: yearFormat.format(Number(firstYear)) })}</p>}
           <div className="editorial-actions">
             {papers.length > 0 && <Link className="btn btn-primary" href={researchHref}>{t.browseResearch}<IconArrowRight size={17} /></Link>}
-            {unit === "breast" && <Link className="btn btn-outline" href={localePath(locale, "breast-summit")}>{dict.nav.breastSummit}</Link>}
             <Link className="btn btn-outline" href={localePath(locale, "contact")}>{t.contact}</Link>
           </div>
         </div>
