@@ -62,3 +62,37 @@ test("white cover titles stay readable on every research palette", () => {
   }
   assert.ok(contrast("#ffffff", RESEARCH_PALETTES.indigo.glow) >= 4.5, "the unit palette should meet 4.5:1");
 });
+
+const { TOPIC_GROUPS, PUBLIC_TOPIC_GROUPS, FEATURED_TOPICS, topicGroupsForUnit, unitForTopicSlug } = await import("../app/lib/topics.ts");
+
+test("every topic group names a real unit, and the four original groups are head & neck", () => {
+  for (const group of TOPIC_GROUPS) assert.ok(isUnitId(group.unit), `${group.slug} has no unit`);
+  for (const slug of ["thyroid-parathyroid", "salivary-glands", "neck-lymphatic", "skin-soft-tissue"]) {
+    assert.equal(unitForTopicSlug(slug), "head-neck", slug);
+  }
+});
+
+test("the new units have topic groups that stay off the public site until launch", () => {
+  assert.ok(TOPIC_GROUPS.some((group) => group.unit === "breast"));
+  assert.ok(TOPIC_GROUPS.some((group) => group.unit === "pilonidal"));
+  assert.deepEqual(topicGroupsForUnit("breast"), []);
+  assert.deepEqual(topicGroupsForUnit("pilonidal"), []);
+  assert.ok(PUBLIC_TOPIC_GROUPS.every((group) => group.unit === "head-neck"));
+  assert.ok(FEATURED_TOPICS.every((group) => group.unit === "head-neck"));
+  assert.deepEqual(topicGroupsForUnit("head-neck").map((group) => group.slug), PUBLIC_TOPIC_GROUPS.map((group) => group.slug));
+});
+
+test("a subtopic resolves to its group's unit, and an unknown slug to the hub", () => {
+  const breast = TOPIC_GROUPS.find((group) => group.unit === "breast");
+  const pilonidal = TOPIC_GROUPS.find((group) => group.unit === "pilonidal");
+  assert.equal(unitForTopicSlug(breast.slug), "breast");
+  assert.equal(unitForTopicSlug(breast.subTopics[0].slug), "breast");
+  assert.equal(unitForTopicSlug(pilonidal.subTopics[0].slug), "pilonidal");
+  assert.equal(unitForTopicSlug("papillary-carcinoma"), "head-neck");
+  assert.equal(unitForTopicSlug("not-a-topic"), "head-neck");
+});
+
+test("topic slugs are unique across every unit", () => {
+  const slugs = TOPIC_GROUPS.flatMap((group) => [group.slug, ...group.subTopics.map((topic) => topic.slug)]);
+  assert.equal(new Set(slugs).size, slugs.length);
+});
