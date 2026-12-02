@@ -120,44 +120,69 @@ test("renders the public staff directory with its local portraits", async () => 
   const response = await fetchPath("/en/about");
   assert.equal(response.status, 200);
   const html = await response.text();
+  const sections = [...html.matchAll(/<section class="team-group team-group-[^"]+"[\s\S]*?<\/section>/g)].map(([section]) => section);
+  assert.deepEqual(sections.map((section) => [
+    section.match(/<h3[^>]*>([^<]+)<\/h3>/)?.[1],
+    [...section.matchAll(/<h4[^>]*>([^<]+)<\/h4>/g)].map(([, name]) => name),
+  ]), [
+    ["Head of the Head and Neck and Breast and PNS Surgeries", ["Prof. Dr. Abdulwahid M. Salih"]],
+    ["Research Team", [
+      "Dr. Abdullah A. Qadir", "Dr. Harzal H. Fatih", "Dr. Banu T. Mazin", "Dr. Sima Radha HamaKhurshid",
+      "Dr. Daroo A. Kareem", "Dr. Mohammed H. Rifaat", "Dr. Hawzhan Abubakr Abdalla", "Dr. Twana J. Ali", "Dr. Sarkrda Mohammed Jamal",
+    ]],
+    ["Breast Surgeons", ["Dr. Rebaz Omer Muhammed", "Dr. Hiwa Omer Ahmed", "Dr. Halkawt", "Dr. Shaban L. Tofiq"]],
+    ["Breast Physician", ["Dr. Sara N. Ahmed"]],
+    ["Breast Clinic Team", [
+      "Dr. Sara N. Ahmed", "Dr. Vanya Ibrahim Jwamer", "Dr. Shilan R. Qadir", "Dr. Harzal H. Fatih", "Dr. Sima Radha HamaKhurshid", "Dr. Banu T. Mazin",
+    ]],
+    ["Head and Neck Surgeons", [
+      "Dr. Rebaz Omer Muhammed", "Dr. Hiwa Omer Ahmed", "Dr. Aso", "Dr. Yadgar", "Dr. Karzan", "Dr. Hardi",
+      "Dr. Nawshirwan", "Dr. Mohammed Beg", "Dr. Mohammed Sattar", "Dr. Emad Sadraldeen",
+    ]],
+    ["Head and Neck Clinic Team", [
+      "Dr. Osama A. Ali", "Dr. Abdullah O. Hassan", "Dr. Shalaw A. Nasraldeen", "Dr. Shko H. Hassan", "Dr. Mohammed L. Ahmed",
+      "Dr. Abdullah A. Qadir", "Dr. Daroo A. Kareem", "Dr. Hawzhan Abubakr Abdalla",
+    ]],
+    ["Hyperthyroidism Clinic", ["Dr. Mohammed H. Ali"]],
+    ["Hypothyroidism Clinic", ["Dr. Saeed H. Ali"]],
+    ["Oncologist", ["Dr. Rebaz H. Ali"]],
+    ["Histopathologist", ["Dr. Ari M. Abdullah"]],
+    ["Endocrinologist", ["Dr. Shaho F. Ahmed"]],
+    ["Nurses", ["Mr. Mohammed Abdulkareem Hama Ali", "Ms. Shajwan Ibraim Sabir"]],
+  ]);
 
+  const cards = sections.flatMap((section) =>
+    [...section.matchAll(/<article class="team-profile"[\s\S]*?<\/article>/g)].map(([card]) => card));
   for (const [name, portrait] of [
-    ["Prof. Abdulwahid M. Salih", "/staff/Prof. Abdulwahid M. Salih.avif"],
-    ["Shko H. Hassan", "/staff/Shko H. Hassan.avif"],
-    ["Mohammed L. Ahmad", "/staff/Mohammed L. Ahmad.avif"],
-    ["Abdullah O. Hassan", "/staff/Abdullah O. Hassan.avif"],
-    ["Dr. Daru", "/staff/daru.avif"],
-    ["Dr. Mohammed", "/staff/mohammed-research.avif"],
-    ["Dr. Hawzhan", "/staff/hawzhan.avif"],
-    ["Dr. Twana", "/staff/twana.avif"],
-    ["Dr. Sarkrda", "/staff/sarkrda.avif"],
+    ["Prof. Dr. Abdulwahid M. Salih", "/staff/Prof. Abdulwahid M. Salih.avif"],
+    ["Dr. Shko H. Hassan", "/staff/Shko H. Hassan.avif"],
+    ["Dr. Mohammed L. Ahmed", "/staff/Mohammed L. Ahmad.avif"],
+    ["Dr. Abdullah O. Hassan", "/staff/Abdullah O. Hassan.avif"],
+    ["Dr. Daroo A. Kareem", "/staff/daru.avif"],
+    ["Dr. Mohammed H. Rifaat", "/staff/mohammed-research.avif"],
+    ["Dr. Hawzhan Abubakr Abdalla", "/staff/hawzhan.avif"],
+    ["Dr. Twana J. Ali", "/staff/twana.avif"],
+    ["Dr. Sarkrda Mohammed Jamal", "/staff/sarkrda.avif"],
     ["Dr. Rebaz Omer Muhammed", "/staff/rebaz-omer-muhammed.avif"],
     ["Dr. Hiwa Omer Ahmed", "/staff/hiwa-omer-ahmed.avif"],
     ["Dr. Halkawt", "/staff/halkawt.avif"],
-    ["Dr. Shaban", "/staff/shaban.avif"],
-    ["Hardi M. Zahir", "/staff/hardi-m-zahir.avif"],
+    ["Dr. Shaban L. Tofiq", "/staff/shaban.avif"],
+    ["Dr. Hardi", "/staff/hardi-m-zahir.avif"],
     ["Dr. Mohammed Beg", "/staff/mohammed-beg.avif"],
     ["Dr. Mohammed Sattar", "/staff/mohammed-sattar.avif"],
-    ["Mr. Mohammed", "/staff/mohammed-nursing.avif"],
+    ["Dr. Emad Sadraldeen", "/staff/Imad S. Sedeeq.avif"],
+    ["Mr. Mohammed Abdulkareem Hama Ali", "/staff/mohammed-nursing.avif"],
   ]) {
-    assert.ok(html.includes(name), `${name} should appear in the staff directory`);
-    assert.ok(html.includes(portrait), `${name} should use their local portrait`);
+    const memberCards = cards.filter((card) => card.includes(">" + name + "</h4>"));
+    assert.ok(memberCards.length, `${name} should appear in the staff directory`);
+    assert.ok(memberCards.every((card) => card.includes(portrait)), `${name} should use their local portrait`);
   }
 
-  // These people remain in TEAM_GROUPS for author matching, but were
-  // deliberately removed from the public About roster (2026-08-16). Hardi M.
-  // Zahir and Imad S. Sedeeq were hidden then too; the owner's 2026-12-02
-  // roster lists both as current Head & Neck surgeons, so they are shown again.
-  for (const name of ["Kaihan A. Najar", "Ahmad L. Ali"]) {
-    assert.ok(!html.includes(name), `${name} should remain hidden from the public directory`);
-  }
-  for (const name of ["Hardi M. Zahir", "Imad S. Sedeeq"]) {
-    assert.ok(html.includes(name), `${name} is on the 2026-12-02 roster and should be shown`);
-  }
-
-  // Members without an approved photo show a silhouette, not a broken image.
-  assert.ok(html.includes("Dr. Nawshirwan"), "roster members without a photo should still be listed");
-  assert.match(html, /class="team-silhouette"/);
+  assert.match(sections[0], /href="\/en\/about\/abdulwahid-m-salih"/);
+  assert.match(cards.find((card) => card.includes(">Dr. Nawshirwan</h4>")), /class="team-silhouette"/);
+  const graphs = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .flatMap(([, json]) => JSON.parse(json)["@graph"] ?? []);
+  assert.equal(graphs.filter((node) => node["@type"] === "Person" && node.name === "Rebaz Omer Muhammed").length, 1);
 });
 
 test("account deletion requires an authenticated session", async () => {

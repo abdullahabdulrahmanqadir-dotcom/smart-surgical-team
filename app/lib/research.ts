@@ -58,6 +58,14 @@ function nameKey(name: string) {
   return name.toLocaleLowerCase().replace(/\b(?:dr|prof|mr|ms)\.?\s*/g, "").replace(/[^a-z]+/g, " ").trim();
 }
 
+const STAFF_BY_NAME = new Map(STAFF.map((member) => [nameKey(member.name), member]));
+for (const member of STAFF) {
+  const displayKey = nameKey(member.displayName ?? "");
+  if (displayKey.includes(" ") && !STAFF_BY_NAME.has(displayKey)) {
+    STAFF_BY_NAME.set(displayKey, member);
+  }
+}
+
 function staffPortraitFor(name: string) {
   return staffMemberFor(name)?.portrait;
 }
@@ -67,7 +75,8 @@ function staffPortraitFor(name: string) {
 export function staffMemberFor(name: string) {
   const key = nameKey(name);
   const aliasedName = STAFF_NAME_ALIASES[key];
-  if (aliasedName) return STAFF.find((member) => member.name === aliasedName);
+  const exact = STAFF_BY_NAME.get(aliasedName ? nameKey(aliasedName) : key);
+  if (exact) return exact;
   const tokens = key.split(" ");
   const first = tokens[0];
   const last = tokens.at(-1);
@@ -75,7 +84,7 @@ export function staffMemberFor(name: string) {
     const memberTokens = nameKey(member.name).split(" ");
     const memberFirst = memberTokens[0];
     const memberLast = memberTokens.at(-1);
-    return (key === nameKey(member.name)) || (first === memberFirst && last === memberLast) || (first === memberFirst && last && memberLast && (last.startsWith(memberLast.slice(0, 4)) || memberLast.startsWith(last.slice(0, 4))));
+    return (first === memberFirst && last === memberLast) || (first === memberFirst && last && memberLast && (last.startsWith(memberLast.slice(0, 4)) || memberLast.startsWith(last.slice(0, 4))));
   });
 }
 

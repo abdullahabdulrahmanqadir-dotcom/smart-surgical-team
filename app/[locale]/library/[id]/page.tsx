@@ -17,7 +17,7 @@ import { fill, getDictionary, type Dictionary } from "../../../lib/dictionaries"
 import { authoredTitleProps, isLocale, localePath, type Locale } from "../../../lib/i18n";
 import { contentCardArt } from "../../../lib/content-thumbnail";
 import CardArt from "../../../components/CardArt";
-import { TEAM_GROUPS } from "../../../lib/team";
+import { STAFF_MEMBERS } from "../../../lib/team";
 import TranslatableContent from "../../../components/TranslatableContent";
 import { pageMetadata, seoDescription } from "../../../lib/seo";
 import JsonLd from "../../../components/JsonLd";
@@ -26,7 +26,7 @@ import { getUnitTopicSlugs } from "../../../lib/topic-tree";
 import { unitOfTopicSlugs } from "../../../lib/units";
 import UnitMasthead from "../../../components/UnitMasthead";
 
-const staffPortraits = new Map(TEAM_GROUPS.flatMap((group) => group.members.map((member) => [member.name, member.portrait])));
+const staffPortraits = new Map(STAFF_MEMBERS.map((member) => [member.name, member.portrait]));
 
 function RelatedSkeleton({ t }: { t: Dictionary["library"] }) {
   return (

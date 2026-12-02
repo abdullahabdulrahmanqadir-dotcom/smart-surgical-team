@@ -53,20 +53,21 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           <div className="team-profile-grid">
             {group.members.map((member) => {
               const profile = profileForMember(member.name);
+              const name = member.displayName ?? member.name;
               const content = <>
                 <div className="team-portrait">{member.portrait
-                  ? <img src={member.portrait} alt={fill(dict.about.portraitOf, { name: member.name })} />
+                  ? <img src={member.portrait} alt={fill(dict.about.portraitOf, { name })} />
                   : <TeamSilhouette label={dict.team.noPhoto} />}</div>
                 <div className="team-profile-copy">
                   <p className="team-role">{member.role}</p>
-                  <h4 {...authoredTitleProps(member.name)}>{member.name}</h4>
+                  <h4 {...authoredTitleProps(name)}>{name}</h4>
                   {member.credentials && <p className="team-credentials">{member.credentials}</p>}
                   {member.units.length > 0 && <ul className="team-units" aria-label={dict.units.label}>{member.units.map((unit) => <li key={unit} data-unit={unit}>{dict.units[unit]}</li>)}</ul>}
                 </div>
               </>;
 
               return <article className="team-profile" key={member.name} data-units={member.units.join(" ")}>
-                {profile ? <Link className="team-profile-card-link" href={localePath(active, `about/${profile.slug}`)} aria-label={member.name}>{content}</Link> : content}
+                {profile ? <Link className="team-profile-card-link" href={localePath(active, `about/${profile.slug}`)} aria-label={name}>{content}</Link> : content}
               </article>;
             })}
           </div>

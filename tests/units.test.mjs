@@ -143,26 +143,32 @@ test("a unit with nothing filed under it is left out rather than shown empty", (
   assert.deepEqual(groupByUnit([], () => undefined), []);
 });
 
-const { TEAM_GROUPS: ROSTER, PORTRAIT_MEMBERS, featuredTeamMembers } = await import("../app/lib/team.ts");
+const { TEAM_GROUPS: ROSTER, STAFF_MEMBERS, PORTRAIT_MEMBERS, featuredTeamMembers } = await import("../app/lib/team.ts");
 const { existsSync } = await import("node:fs");
 
-test("the roster lists each person once, with valid units and real portrait files", () => {
-  const members = ROSTER.flatMap((group) => group.members);
-  const names = members.map((member) => member.name);
-  assert.equal(new Set(names).size, names.length, "a person is listed twice");
-  for (const member of members) {
+test("the roster has valid units and real portraits for each listing", () => {
+  for (const group of ROSTER) {
+    const names = group.members.map((member) => member.name);
+    assert.equal(new Set(names).size, names.length, `a person is listed twice in ${group.key}`);
+  }
+  for (const member of ROSTER.flatMap((group) => group.members)) {
     assert.ok(Array.isArray(member.units), `${member.name} has no units array`);
     for (const unit of member.units) assert.ok(isUnitId(unit), `${member.name}: unknown unit ${unit}`);
     if (member.portrait) assert.ok(existsSync(new URL(`../public${member.portrait}`, import.meta.url)), `${member.name}: missing ${member.portrait}`);
   }
-  const head = members.find((member) => member.name === "Prof. Abdulwahid M. Salih");
+  const head = ROSTER[0].members[0];
   assert.deepEqual(head.units, ["head-neck", "breast", "pilonidal"]);
+  for (const [group, unit] of [["breast-surgeons", "breast"], ["head-neck-surgeons", "head-neck"]]) {
+    const surgeons = ROSTER.find(({ key }) => key === group).members;
+    assert.deepEqual(surgeons.slice(0, 2).map((member) => member.units), [[unit], [unit]]);
+  }
 });
 
 test("only portrait members are matched to authors, and the homepage still shows three faces", () => {
   assert.ok(PORTRAIT_MEMBERS.every((member) => member.portrait));
-  assert.ok(!PORTRAIT_MEMBERS.some((member) => member.name === "Dr. Mohammed"));
+  assert.equal(new Set(STAFF_MEMBERS.map((member) => member.name)).size, STAFF_MEMBERS.length);
+  assert.equal(PORTRAIT_MEMBERS.filter((member) => member.name === "Dr. Rebaz Omer Muhammed").length, 1);
+  assert.ok(PORTRAIT_MEMBERS.some((member) => member.name === "Dr. Mohammed H. Rifaat"));
   const featured = featuredTeamMembers(ROSTER);
-  assert.equal(featured.length, 3);
-  assert.equal(featured[0].name, "Prof. Abdulwahid M. Salih");
+  assert.deepEqual(featured.map((member) => member.name), ["Prof. Abdulwahid M. Salih", "Yadgar A. Saeed", "Aso S. Muhialdeen"]);
 });

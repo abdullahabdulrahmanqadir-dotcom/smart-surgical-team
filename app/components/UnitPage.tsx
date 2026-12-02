@@ -65,7 +65,8 @@ export default async function UnitPage({ locale, unit }: { locale: Locale; unit:
   const inUnit = groups.flatMap((group) => group.members.map((member) => ({ member, surgeon: SURGEON_GROUPS.has(group.key) })))
     .filter(({ member }) => member.units.includes(unit));
   const surgeons = inUnit.filter(({ surgeon }) => surgeon).map(({ member }) => member);
-  const otherStaff = inUnit.length - surgeons.length;
+  const otherStaff = new Set(inUnit.map(({ member }) => member.name)).size - surgeons.length;
+  const surgeonName = (member: typeof surgeons[number]) => member.displayName ?? member.name;
 
   // Sample albums are named after the unit's own case subtopics.
   const sampleSubjects = (TOPIC_GROUPS.find((group) => group.unit === unit)?.subTopics ?? []).slice(0, SAMPLE_ALBUMS).map((topic) => topic.name);
@@ -109,7 +110,7 @@ export default async function UnitPage({ locale, unit }: { locale: Locale; unit:
               <div className="unit-surgeon-photo">{member.portrait
                 ? <img src={member.portrait} alt="" decoding="async" />
                 : <TeamSilhouette label={dict.team.noPhoto} />}</div>
-              <div><p {...authoredTitleProps(member.name)}>{member.name}</p><span>{member.role}</span></div>
+              <div><p {...authoredTitleProps(surgeonName(member))}>{surgeonName(member)}</p><span>{member.role}</span></div>
             </li>)}
           </ul>
           {surgeons.length > 1 && <ul className="unit-surgeon-row" style={{ "--surgeons": Math.min(surgeons.length - 1, 4) } as React.CSSProperties}>
@@ -117,7 +118,7 @@ export default async function UnitPage({ locale, unit }: { locale: Locale; unit:
               <div className="unit-surgeon-photo">{member.portrait
                 ? <img src={member.portrait} alt="" loading="lazy" decoding="async" />
                 : <TeamSilhouette label={dict.team.noPhoto} />}</div>
-              <p {...authoredTitleProps(member.name)}>{member.name}</p>
+              <p {...authoredTitleProps(surgeonName(member))}>{surgeonName(member)}</p>
               <span>{member.role}</span>
             </li>)}
           </ul>}

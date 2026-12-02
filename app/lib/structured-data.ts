@@ -58,7 +58,7 @@ const PERSON_PROFILES: Record<string, { alternateName?: string[]; description?: 
 // Groups described as Person entities, and which of them are surgeons. Only
 // members with a full name and an approved portrait are included: a first name
 // alone is not a person a search engine can identify.
-const ENTITY_GROUPS = new Set<TeamGroupKey>(["leadership", "head-neck-surgeons", "breast-surgeons", "specialists"]);
+const ENTITY_GROUPS = new Set<TeamGroupKey>(["leadership", "head-neck-surgeons", "breast-surgeons", "breast-physician", "oncologist", "histopathologist", "endocrinologist"]);
 const SURGICAL_GROUPS = new Set<TeamGroupKey>(["leadership", "head-neck-surgeons", "breast-surgeons"]);
 
 const SURGICAL_KNOWS_ABOUT = [
@@ -90,9 +90,10 @@ export function personId(member: Pick<TeamMember, "name">) {
 }
 
 function entityMembers() {
-  return TEAM_GROUPS.filter((group) => ENTITY_GROUPS.has(group.key))
-    .flatMap((group) => group.members.map((member) => ({ member, surgical: SURGICAL_GROUPS.has(group.key) })))
-    .filter(({ member }) => !member.hidden && hasPortraitAndFullName(member));
+  const entries = TEAM_GROUPS.filter((group) => ENTITY_GROUPS.has(group.key))
+    .flatMap((group) => group.members.filter(hasPortraitAndFullName)
+      .map((member) => [member.name, { member, surgical: SURGICAL_GROUPS.has(group.key) }] as const));
+  return [...new Map(entries).values()];
 }
 
 function isEntityMember(member: TeamMember | undefined): member is TeamMember {
