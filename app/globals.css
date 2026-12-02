@@ -4435,6 +4435,17 @@ html:has(.image-lightbox)::before { display: none; }
 .news-chips button.is-active { border-color:var(--primary); background:var(--primary); color:var(--on-primary); }
 .news-chips button:focus-visible { outline:3px solid var(--primary-ring); outline-offset:2px; }
 
+/* Unit chips: the news chips' shape, but each unit's chip carries data-unit, so
+   its --primary is that unit's ink and the active fill says which unit it is. */
+.unit-chips { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:1.5rem; }
+.unit-chips + .research-filters { margin-top:1.25rem; }
+.unit-chips button { display:inline-flex; align-items:center; gap:.5rem; min-height:44px; padding:.45rem 1rem; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--text-muted); font:650 .85rem var(--font-body-stack); cursor:pointer; transition:background .18s ease,border-color .18s ease,color .18s ease; }
+.unit-chips button:hover { border-color:color-mix(in srgb,var(--primary) 34%,var(--line)); color:var(--text); }
+.unit-chips button.is-active { border-color:var(--primary); background:var(--primary); color:var(--on-primary); }
+.unit-chips button:focus-visible { outline:3px solid var(--primary-ring); outline-offset:2px; }
+.unit-chip-count { font-variant-numeric:tabular-nums; font-weight:500; opacity:.75; }
+@media (prefers-reduced-motion: reduce) { .unit-chips button { transition:none; } }
+
 /* Lead story: one wide card, its photograph beside the copy. */
 .news-lead { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:clamp(1.25rem,3.5vw,2.75rem); align-items:center; overflow:hidden; padding:0; border:1px solid var(--line); border-radius:var(--radius-lg); background:var(--surface); box-shadow:var(--shadow-sm); color:var(--text); transition:box-shadow .22s ease,border-color .22s ease,transform .22s ease; }
 .news-lead:hover { border-color:color-mix(in srgb,var(--primary) 32%,var(--line)); box-shadow:var(--shadow-lg); transform:translateY(-3px); }

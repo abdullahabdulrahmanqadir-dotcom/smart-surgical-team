@@ -3,6 +3,7 @@ import type { Dictionary } from "./index";
 // Modern Standard Arabic, clinical/academic register. The brand remains Latin.
 export const ar: Dictionary = {
   brand: { name: "Smart Surgical Team", short: "SST", tagline: "أفضل جرّاحي الغدة الدرقية في العراق", location: "Smart Health Tower · السليمانية، كردستان" },
+  units: { label: "وحداتنا", all: "الكل", "head-neck": "الرأس والعنق", breast: "الثدي", pilonidal: "الجيب الشعري" },
   nav: { home: "الرئيسية", about: "من نحن", publications: "المنشورات", aboutMenu: "حول", topics: "المحتوى", library: "المكتبة", webinars: "الندوات الإلكترونية", events: "الفعاليات", allEvents: "جميع الفعاليات", allEventsHint: "القمم وورش العمل والندوات", breastSummit: "قمة الثدي", breastSummitHint: "MEBS 2027 · 2–3 أيلول، السليمانية", news: "الأخبار", research: "البحوث", posters: "الملصقات", team: "فريقنا", contact: "اتصل بنا", contactMenu: "تواصل معنا", contactUs: "اتصل بنا", contactUsHint: "العنوان وساعات العمل وأسئلة لجرّاحينا", mdt: "اجتماع الفريق متعدد التخصصات", signIn: "تسجيل الدخول", register: "إنشاء حساب", skipToContent: "تخطي إلى المحتوى", languageLabel: "اللغة", menu: "القائمة", close: "إغلاق" },
   cta: { exploreLibrary: "تصفّح المكتبة", viewAll: "عرض الكل", learnMore: "اعرف المزيد" },
   topics: {
@@ -500,7 +501,7 @@ export const ar: Dictionary = {
     topic: "المجال", allTopics: "جميع المجالات", subtopic: "المجال الفرعي", allSubtopics: "جميع المجالات الفرعية", unfiled: "غير مصنّف",
     readResearch: "قراءة البحث", publicationPages: "صفحات المنشورات", previous: "السابق", next: "التالي",
     noMatches: "لا توجد منشورات تطابق عوامل التصفية.", clearFilters: "مسح عوامل التصفية", authors: "المؤلفون", collapseAuthors: "طيّ قائمة المؤلفين", showAuthors: "عرض المؤلفين",
-    filterBy: "تصفية حسب", publicationCount: "منشور واحد", publicationCountPlural: "{count} منشورات",
+    filterBy: "تصفية حسب", publicationCount: "منشور واحد", publicationCountPlural: "{count} منشورات", unitFilter: "عرض أبحاث",
     filteredResults: "عرض {count} من أصل {total} منشورًا", clearAll: "مسح الكل",
   },
   posters: {

@@ -1,6 +1,8 @@
 // English is the source of truth. Arabic falls back to English per-key.
 export const en = {
   brand: { name: "Smart Surgical Team", short: "SST", tagline: "Iraq's Best Thyroid Surgeons", location: "Smart Health Tower · Sulaymaniyah, Kurdistan" },
+  // Head & Neck is the hub; Breast and Pilonidal Sinus are units of the same team (app/lib/units.ts).
+  units: { label: "Our units", all: "All", "head-neck": "Head & Neck", breast: "Breast", pilonidal: "Pilonidal Sinus" },
   nav: { home: "Home", about: "About us", publications: "Publications", aboutMenu: "About", topics: "Content", library: "Library", webinars: "Webinars", events: "Events", allEvents: "All events", allEventsHint: "Summits, workshops and webinars", breastSummit: "Breast Summit", breastSummitHint: "MEBS 2027 · 2–3 Sep, Sulaymaniyah", news: "News", research: "Research", posters: "Posters", team: "Our Team", contact: "Contact", contactMenu: "Contact", contactUs: "Contact us", contactUsHint: "Address, hours and questions for our surgeons", mdt: "MDT meeting", signIn: "Sign in", register: "Register", skipToContent: "Skip to content", languageLabel: "Language", menu: "Menu", close: "Close" },
   cta: { exploreLibrary: "Explore the Library", viewAll: "View all", learnMore: "Learn more" },
   topics: {
@@ -507,7 +509,7 @@ export const en = {
     topic: "Topic", allTopics: "All topics", subtopic: "Subtopic", allSubtopics: "All subtopics", unfiled: "Unfiled",
     readResearch: "Read research", publicationPages: "Publication pages", previous: "Previous", next: "Next",
     noMatches: "No publications match those filters.", clearFilters: "Clear filters", authors: "Authors", collapseAuthors: "Collapse authors", showAuthors: "Show authors",
-    filterBy: "Filter by", publicationCount: "{count} publication", publicationCountPlural: "{count} publications",
+    filterBy: "Filter by", publicationCount: "{count} publication", publicationCountPlural: "{count} publications", unitFilter: "Show research from",
     filteredResults: "Showing {count} of {total} publications", clearAll: "Clear all",
   },
   posters: {
