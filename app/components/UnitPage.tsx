@@ -70,6 +70,14 @@ export default async function UnitPage({ locale, unit }: { locale: Locale; unit:
   // Sample albums are named after the unit's own case subtopics.
   const sampleSubjects = (TOPIC_GROUPS.find((group) => group.unit === unit)?.subTopics ?? []).slice(0, SAMPLE_ALBUMS).map((topic) => topic.name);
 
+  const albumCard = (item: (typeof cases)[number]) => <li key={item.id}>
+    <Link className="unit-album" href={localePath(locale, `library/${item.slug}`)}>
+      <div className="unit-album-cover"><CardArt item={item} labels={{ before: dict.media.beforeLabel, after: dict.media.afterLabel }} /></div>
+      <strong {...authoredTitleProps(item.title)}>{item.title}</strong>
+      {item.topic && <span>{item.topic}</span>}
+    </Link>
+  </li>;
+
   const teamHref = `${localePath(locale, "about")}#${unit}`;
   const archiveHref = `${localePath(locale, "research")}#${unit}`;
   const intro = unit === "breast" ? t.breastIntro : t.pilonidalIntro;
@@ -127,15 +135,16 @@ export default async function UnitPage({ locale, unit }: { locale: Locale; unit:
           <h2 id="unit-albums-title">{t.albums}</h2>
         </div>
         {cases.length > 0
-          ? <ul className="unit-album-grid">
-            {cases.slice(0, ALBUMS).map((item) => <li key={item.id}>
-              <Link className="unit-album" href={localePath(locale, `library/${item.slug}`)}>
-                <div className="unit-album-cover"><CardArt item={item} labels={{ before: dict.media.beforeLabel, after: dict.media.afterLabel }} /></div>
-                <strong {...authoredTitleProps(item.title)}>{item.title}</strong>
-                {item.topic && <span>{item.topic}</span>}
-              </Link>
-            </li>)}
-          </ul>
+          ? <>
+            <ul className="unit-album-grid">{cases.slice(0, ALBUMS).map(albumCard)}</ul>
+            {/* The rest open in place. A native <details> needs no script, and
+                this is the only list of the unit's cases, so none may be left
+                unreachable behind a fixed first page. */}
+            {cases.length > ALBUMS && <details className="unit-albums-more">
+              <summary className="text-link">{fill(t.showAll, { count: countFormat.format(cases.length) })}</summary>
+              <ul className="unit-album-grid">{cases.slice(ALBUMS).map(albumCard)}</ul>
+            </details>}
+          </>
           : <>
             <p className="unit-sample-note">{t.sampleNote}</p>
             <ul className="unit-album-grid">

@@ -227,3 +227,9 @@ a.unit-album:focus-visible { outline: 3px solid var(--primary-ring); outline-off
   a.unit-album, .unit-summit { transition: none; }
   a.unit-album:hover { transform: none; }
 }
+
+/* Albums beyond the first six open in place. */
+.unit-albums-more { margin-block-start: 1rem; }
+.unit-albums-more > summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--primary); font-weight: 650; cursor: pointer; list-style: none; }
+.unit-albums-more > summary::-webkit-details-marker { display: none; }
+.unit-albums-more[open] > summary { margin-block-end: 1rem; }
