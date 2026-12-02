@@ -139,8 +139,11 @@ and the site gets about 2 requests a minute across all pages, so almost every vi
 practice **nearly every page view is a full render**. This, not the units, is the largest CPU lever
 on the site. See decision D8.
 
-**Finding 2: `/en/library` is the heaviest page (99–135 ms)**, and the case page and topic pages load
-the same whole catalogue for their "related" and topic lists. Task 1.3 removes that.
+**Finding 2: `/en/library` is the heaviest page (99–135 ms).** It renders every card server-side.
+The catalogue it reads is 89 items / 243 KB of JSON, most of it `content_media` rows pulled only to
+pick a thumbnail. Parsing that is a few ms; rendering 89 cards is the bulk. Unit scoping (Task 1.3)
+is therefore for correctness, not CPU. The CPU levers are D8, a fixed first page of cards on
+`/library`, and a slimmer card select (follow-ups, each needing the owner's yes).
 
 **Finding 3: the probe itself is a load.** At 4 s spacing it exhausted the Worker's burst allowance
 after about 40 renders; 12 of its own requests got Error 1102 (11:00 UTC). Tail and GraphQL show no
@@ -160,8 +163,7 @@ Baseline raw data: `docs/project/cpu-baseline-2026-12-02.md` (Task 0.2).
    the `/en/topics/thyroid-parathyroid` baseline; themed case pages ≤ the case-page baseline.
 4. **Every new public route is cached:** `x-sst-page-cache` goes `MISS` → `HIT` on the second
    `Accept: text/html` request, in both locales.
-5. **Phase 1 must make things lighter:** the case page and topic page MISS CPU drop, because they
-   stop loading the whole catalogue (Task 1.3).
+5. **Phase 1 must not make things heavier** (bar 2 applies to every existing route).
 
 ---
 
@@ -443,7 +445,7 @@ test("a subtopic resolves to its group's unit", () => {
       material in Task 0.1; the Breast list starts from the research taxonomy in migration 0025.
 - [ ] Run tests, commit.
 
-### Task 1.3: Unit-scoped case queries (the CPU fix)
+### Task 1.3: Unit-scoped case listings (done 2026-12-02, approach changed)
 
 **Files:** Modify `app/lib/content.ts`, `app/[locale]/library/page.tsx`,
 `app/[locale]/library/[id]/page.tsx`, `app/[locale]/topics/[slug]/page.tsx`
@@ -451,7 +453,14 @@ test("a subtopic resolves to its group's unit", () => {
 **Consumes:** `topicGroupsForUnit`, `unitForTopicSlug`. **Produces:**
 `getUnitContent(unit: UnitId): Promise<ContentCard[]>`.
 
-- [ ] Add a per-unit fetch that filters in Supabase with an aliased inner embed, so the full
+**As built:** `getUnitContent(unit)` filters the existing cached catalogue with
+`unitOfTopicSlugs(card topic slugs, getUnitTopicSlugs())`. A Supabase inner-join filter was rejected:
+the live catalogue has 7 untagged items and 7 posters that `/library` lists today, and an inner join
+would silently drop them. Verified against the live data: all 89 published items resolve to the hub,
+so Phase 1 changes no listing. Hidden unit groups count, so a Breast case published before launch
+is already kept out of the hub library.
+
+- [x] ~~Add a per-unit fetch that filters in Supabase with an aliased inner embed,~~ so the full
       `content_topics` embed is still returned for display:
 
 ```ts

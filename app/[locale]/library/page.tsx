@@ -7,7 +7,7 @@ import TitleMotion from "../../components/TitleMotion";
 import CaseCard, { type LibraryItem } from "../../components/CaseCard";
 import CaseLibraryExplorer from "../../components/CaseLibraryExplorer";
 import { IconArrowRight } from "../../components/icons";
-import { getLibraryContent } from "../../lib/content";
+import { getUnitContent } from "../../lib/content";
 import { fill, getDictionary } from "../../lib/dictionaries";
 import { isLocale, localePath, type Locale } from "../../lib/i18n";
 import { pageMetadata } from "../../lib/seo";
@@ -34,7 +34,8 @@ export default async function LibraryIndexPage({ params }: { params: Promise<{ l
   const dict = getDictionary(active);
   const t = dict.libraryIndex;
 
-  const [cards, tree] = await Promise.all([getLibraryContent(), getPublicTopicTree()]);
+  // The Head & Neck library: Breast and Pilonidal cases are listed by their own units.
+  const [cards, tree] = await Promise.all([getUnitContent("head-neck"), getPublicTopicTree()]);
   const groups = localizeTopicGroups(tree, dict.taxonomy);
   const fallbackGroup = groups[0] ?? PUBLIC_TOPIC_GROUPS[0];
   const subTopicIndex = new Map(

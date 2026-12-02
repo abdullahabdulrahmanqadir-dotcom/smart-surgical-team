@@ -96,3 +96,24 @@ test("topic slugs are unique across every unit", () => {
   const slugs = TOPIC_GROUPS.flatMap((group) => [group.slug, ...group.subTopics.map((topic) => topic.slug)]);
   assert.equal(new Set(slugs).size, slugs.length);
 });
+
+const { unitOfTopicSlugs } = await import("../app/lib/units.ts");
+
+test("a case belongs to the unit of its topics; anything else stays in the hub", () => {
+  const unitSlugs = {
+    "head-neck": new Set(["thyroid-parathyroid", "goiter"]),
+    breast: new Set(["breast", "granulomatous-mastitis"]),
+    pilonidal: new Set(["pilonidal-sinus", "pilonidal-sacrococcygeal"]),
+  };
+  assert.equal(unitOfTopicSlugs(["goiter"], unitSlugs), "head-neck");
+  assert.equal(unitOfTopicSlugs(["granulomatous-mastitis"], unitSlugs), "breast");
+  assert.equal(unitOfTopicSlugs(["pilonidal-sacrococcygeal"], unitSlugs), "pilonidal");
+  // Untagged items and posters were always listed in the hub library; they stay there.
+  assert.equal(unitOfTopicSlugs([], unitSlugs), "head-neck");
+  assert.equal(unitOfTopicSlugs(["an-unknown-slug"], unitSlugs), "head-neck");
+  // A case filed under a hub topic and a unit topic belongs to the unit, so it
+  // is never listed in two units' pages.
+  assert.equal(unitOfTopicSlugs(["goiter", "breast"], unitSlugs), "breast");
+  // Filed under two units (the admin warns about this): the first unit in site order wins.
+  assert.equal(unitOfTopicSlugs(["pilonidal-sinus", "breast"], unitSlugs), "breast");
+});

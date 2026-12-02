@@ -3,6 +3,8 @@ import { getSupabaseServerClient } from "../../lib/supabase/server";
 import { noteDegradedRead } from "../../lib/render-health";
 import { CACHE_TAGS } from "./cache-tags";
 import type { CaseSection, ContentCard, ContentKind, ContentRecord } from "./content-types";
+import { getUnitTopicSlugs } from "./topic-tree";
+import { unitOfTopicSlugs, type UnitId } from "./units";
 
 /**
  * Server-side content reads.
@@ -329,6 +331,20 @@ async function safeCards(): Promise<ContentCard[]> {
 /** Published items are the single public source of truth. */
 export async function getLibraryContent(): Promise<ContentCard[]> {
   return safeCards();
+}
+
+/**
+ * Cards that belong to one unit (see `unitOfTopicSlugs`).
+ *
+ * Filters the same cached catalogue every other listing reads, rather than
+ * issuing a per-unit query: the catalogue is ~90 items, and a join filter in
+ * Supabase would drop the untagged items and posters the hub library has always
+ * listed. Revisit together with TOPIC_QUERY_SCALABILITY_HANDOFF.md if the
+ * catalogue grows by an order of magnitude.
+ */
+export async function getUnitContent(unit: UnitId): Promise<ContentCard[]> {
+  const [cards, unitSlugs] = await Promise.all([safeCards(), getUnitTopicSlugs()]);
+  return cards.filter((card) => unitOfTopicSlugs(card.topics.map(({ slug }) => slug), unitSlugs) === unit);
 }
 
 /** Cards for one topic group, resolved without shipping the whole catalogue. */

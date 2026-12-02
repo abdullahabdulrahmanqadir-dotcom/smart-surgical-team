@@ -2,7 +2,8 @@ import { unstable_cache } from "next/cache";
 import { getSupabaseServerClient } from "../../lib/supabase/server";
 import { noteDegradedRead } from "../../lib/render-health";
 import { CACHE_TAGS } from "./cache-tags";
-import { PUBLIC_TOPIC_GROUPS, type SubTopic, type TopicGroup } from "./topics";
+import { PUBLIC_TOPIC_GROUPS, TOPIC_GROUPS, type SubTopic, type TopicGroup } from "./topics";
+import type { UnitId, UnitTopicSlugs } from "./units";
 
 /**
  * The public topic tree, with its subtopics read from the database.
@@ -80,18 +81,37 @@ function merge(groups: TopicGroup[], rows: TopicRow[] | null): TopicGroup[] {
   });
 }
 
-/** Every visible group, subtopics included. */
-export async function getPublicTopicTree(): Promise<TopicGroup[]> {
-  let rows: TopicRow[] | null = null;
+async function readTopicRows(): Promise<TopicRow[] | null> {
   try {
-    rows = await cachedTopicRows();
+    return await cachedTopicRows();
   } catch (error) {
     console.error("Could not read the topic tree:", error);
-    // The merge below still yields the code-defined groups, so the page holds
+    // The merge still yields the code-defined groups, so the page holds
     // together — but without the admin's subtopics. See `lib/render-health.ts`.
     noteDegradedRead();
+    return null;
   }
-  return merge(PUBLIC_TOPIC_GROUPS, rows);
+}
+
+/** Every visible group, subtopics included. */
+export async function getPublicTopicTree(): Promise<TopicGroup[]> {
+  return merge(PUBLIC_TOPIC_GROUPS, await readTopicRows());
+}
+
+/**
+ * Every topic slug each unit owns, hidden groups and admin-added subtopics
+ * included.
+ *
+ * Hidden groups count on purpose: a Breast case published before the Breast
+ * unit launches must already be kept out of the Head & Neck library. Reads the
+ * same cached rows as the public tree, so it adds no query.
+ */
+export async function getUnitTopicSlugs(): Promise<UnitTopicSlugs> {
+  const slugs: Record<UnitId, Set<string>> = { "head-neck": new Set(), breast: new Set(), pilonidal: new Set() };
+  for (const group of merge(TOPIC_GROUPS, await readTopicRows())) {
+    for (const slug of topicSlugsFor(group)) slugs[group.unit].add(slug);
+  }
+  return slugs;
 }
 
 /** One group by slug, or undefined when the slug is not a public major topic. */

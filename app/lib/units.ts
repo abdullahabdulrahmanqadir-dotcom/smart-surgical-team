@@ -46,6 +46,24 @@ export function isUnitId(value: unknown): value is UnitId {
  */
 const RESEARCH_TOPIC_UNITS: Readonly<Record<string, UnitId>> = { breast: "breast", pilonidal: "pilonidal" };
 
+/** Every topic slug (groups and subtopics, database ones included) per unit. */
+export type UnitTopicSlugs = Record<UnitId, ReadonlySet<string>>;
+
+/**
+ * The unit a case belongs to, from the slugs of the topics it is filed under.
+ *
+ * Any topic of a non-hub unit claims the case for that unit, even alongside a
+ * hub topic, so a case is never listed by two units. Everything else, including
+ * untagged items and posters, stays in the hub, which is where the library
+ * listed them before units existed.
+ */
+export function unitOfTopicSlugs(slugs: readonly string[], unitSlugs: UnitTopicSlugs): UnitId {
+  for (const unit of UNIT_IDS) {
+    if (unit !== "head-neck" && slugs.some((slug) => unitSlugs[unit].has(slug))) return unit;
+  }
+  return "head-neck";
+}
+
 export function unitForResearchTopicSlug(slug: string | null | undefined): UnitId {
   return (slug && Object.hasOwn(RESEARCH_TOPIC_UNITS, slug) && RESEARCH_TOPIC_UNITS[slug]) || "head-neck";
 }
