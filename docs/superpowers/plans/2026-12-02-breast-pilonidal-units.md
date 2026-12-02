@@ -521,9 +521,10 @@ const cachedUnitCards = unstable_cache(fetchUnitCards, ["published-unit-cards"],
 - [ ] Migration: insert the Breast and Pilonidal case topics (`public.topics`), all
       `on conflict (slug) do nothing`, written in the style of 0025. (The Pilonidal research topic
       is Phase 2.)
-- [ ] Admin: the topic picker groups topics under unit headings, so an editor filing a breast case
-      cannot mistake its unit. A case whose topics span two units shows a warning before save.
-- [ ] **Apply only after Task 0.1's Supabase check passes**, with
+- [x] Admin: the major-topic menu groups topics under unit headings and marks hidden ones "(not
+      public yet)". No two-unit warning is needed: the picker already allows exactly one major topic.
+- [ ] **Apply only after this code is deployed** (on the old code, a case filed under the new topics
+      would be listed in the Head & Neck library) and after the `projects list` check, with
       `npx supabase db query --linked -f supabase/migrations/0031_unit_case_topics.sql` (never `db push`).
 
 ### Phase 1 gate
