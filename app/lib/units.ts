@@ -24,12 +24,14 @@ export type UnitConfig = {
   path: string;
   /** Cover palette for the unit's top-level research topic. */
   researchPalette: PaletteName;
+  /** The unit's name in the English-only Admin workspace. Public pages use the dictionaries. */
+  adminLabel: string;
 };
 
 export const UNITS: Record<UnitId, UnitConfig> = {
-  "head-neck": { id: "head-neck", path: "", researchPalette: "teal" },
-  breast: { id: "breast", path: "breast", researchPalette: "rose" },
-  pilonidal: { id: "pilonidal", path: "pilonidal", researchPalette: "indigo" },
+  "head-neck": { id: "head-neck", path: "", researchPalette: "teal", adminLabel: "Head & Neck" },
+  breast: { id: "breast", path: "breast", researchPalette: "rose", adminLabel: "Breast" },
+  pilonidal: { id: "pilonidal", path: "pilonidal", researchPalette: "indigo", adminLabel: "Pilonidal Sinus" },
 };
 
 /** Hub first, then the units in the order they appear everywhere on the site. */
