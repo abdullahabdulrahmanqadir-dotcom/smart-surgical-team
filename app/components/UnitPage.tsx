@@ -65,8 +65,11 @@ export default async function UnitPage({ locale, unit }: { locale: Locale; unit:
   const inUnit = groups.flatMap((group) => group.members.map((member) => ({ member, surgeon: SURGEON_GROUPS.has(group.key) })))
     .filter(({ member }) => member.units.includes(unit));
   const surgeons = inUnit.filter(({ surgeon }) => surgeon).map(({ member }) => member);
-  const otherStaff = new Set(inUnit.map(({ member }) => member.name)).size - surgeons.length;
-  const surgeonName = (member: typeof surgeons[number]) => member.displayName ?? member.name;
+  const surgeonNames = new Set(surgeons.map((member) => member.name));
+  const otherStaff = [...new Map(inUnit.filter(({ member }) => !surgeonNames.has(member.name))
+    .map(({ member }) => [member.name, member])).values()];
+  const clinicStaff = unit === "pilonidal" ? otherStaff : [];
+  const memberName = (member: typeof surgeons[number]) => member.displayName ?? member.name;
 
   // Sample albums are named after the unit's own case subtopics.
   const sampleSubjects = (TOPIC_GROUPS.find((group) => group.unit === unit)?.subTopics ?? []).slice(0, SAMPLE_ALBUMS).map((topic) => topic.name);
@@ -103,14 +106,14 @@ export default async function UnitPage({ locale, unit }: { locale: Locale; unit:
         </div>
 
         {surgeons.length > 0 && <aside className="unit-surgeons" aria-labelledby="unit-surgeons-title">
-          <h2 id="unit-surgeons-title">{t.surgeons}</h2>
+          <h2 id="unit-surgeons-title">{unit === "pilonidal" ? t.pilonidalTeam : t.surgeons}</h2>
           {/* The head of the unit has a row of their own; the other surgeons follow as one even row. */}
           <ul className="unit-surgeon-lead">
             {surgeons.slice(0, 1).map((member) => <li key={member.name}>
               <div className="unit-surgeon-photo">{member.portrait
                 ? <img src={member.portrait} alt="" decoding="async" />
                 : <TeamSilhouette label={dict.team.noPhoto} />}</div>
-              <div><p {...authoredTitleProps(surgeonName(member))}>{surgeonName(member)}</p><span>{member.role}</span></div>
+              <div><p {...authoredTitleProps(memberName(member))}>{memberName(member)}</p><span>{member.role}</span></div>
             </li>)}
           </ul>
           {surgeons.length > 1 && <ul className="unit-surgeon-row" style={{ "--surgeons": Math.min(surgeons.length - 1, 4) } as React.CSSProperties}>
@@ -118,12 +121,26 @@ export default async function UnitPage({ locale, unit }: { locale: Locale; unit:
               <div className="unit-surgeon-photo">{member.portrait
                 ? <img src={member.portrait} alt="" loading="lazy" decoding="async" />
                 : <TeamSilhouette label={dict.team.noPhoto} />}</div>
-              <p {...authoredTitleProps(surgeonName(member))}>{surgeonName(member)}</p>
+              <p {...authoredTitleProps(memberName(member))}>{memberName(member)}</p>
               <span>{member.role}</span>
             </li>)}
           </ul>}
+          {clinicStaff.length > 0 && <div className="unit-clinic-team">
+            <h3 id="unit-clinic-team-title">{t.clinicTeam}</h3>
+            <ul aria-labelledby="unit-clinic-team-title">
+              {clinicStaff.map((member) => <li key={member.name}>
+                <div className="unit-surgeon-photo">{member.portrait
+                  ? <img src={member.portrait} alt="" loading="lazy" decoding="async" />
+                  : <TeamSilhouette label={dict.team.noPhoto} />}</div>
+                <div>
+                  <p><bdi {...authoredTitleProps(memberName(member))}>{memberName(member)}</bdi></p>
+                  {member.credentials && <span><bdi>{member.credentials}</bdi></span>}
+                </div>
+              </li>)}
+            </ul>
+          </div>}
           <p className="unit-surgeons-more">
-            {otherStaff > 0 && <>{fill(t.withStaff, { count: countFormat.format(otherStaff) })} · </>}
+            {otherStaff.length > 0 && clinicStaff.length === 0 && <>{fill(t.withStaff, { count: countFormat.format(otherStaff.length) })} · </>}
             <Link href={teamHref}>{fill(t.meetTeam, { unit: unitName })}</Link>
           </p>
         </aside>}

@@ -42,6 +42,7 @@ type TeamGroup = { key: TeamGroupKey; title: string; intro?: string; members: Te
 
 const ALL_UNITS: UnitId[] = ["head-neck", "breast", "pilonidal"];
 const HN: UnitId[] = ["head-neck"];
+const HN_AND_PILONIDAL: UnitId[] = ["head-neck", "pilonidal"];
 const BREAST: UnitId[] = ["breast"];
 const SHARED: UnitId[] = [];
 
@@ -136,9 +137,9 @@ const roster: RosterGroup[] = [
   {
     key: "head-neck-clinic",
     members: [
-      { name: "Osama A. Ali", displayName: "Dr. Osama A. Ali", credentials: "S.H.O.", portrait: "/staff/Osama A. Ali.avif", ...headNeckClinic },
-      { name: "Abdullah O. Hassan", displayName: "Dr. Abdullah O. Hassan", credentials: "S.H.O.", portrait: "/staff/Abdullah O. Hassan.avif", ...headNeckClinic },
-      { name: "Shallaw A. Nasradin", displayName: "Dr. Shalaw A. Nasraldeen", credentials: "S.H.O.", portrait: "/staff/Shallaw A. Nasradin.avif", ...headNeckClinic },
+      { name: "Osama A. Ali", displayName: "Dr. Osama A. Ali", credentials: "S.H.O.", portrait: "/staff/Osama A. Ali.avif", ...headNeckClinic, units: HN_AND_PILONIDAL },
+      { name: "Abdullah O. Hassan", displayName: "Dr. Abdullah O. Hassan", credentials: "S.H.O.", portrait: "/staff/Abdullah O. Hassan.avif", ...headNeckClinic, units: HN_AND_PILONIDAL },
+      { name: "Shallaw A. Nasradin", displayName: "Dr. Shalaw A. Nasraldeen", credentials: "S.H.O.", portrait: "/staff/Shallaw A. Nasradin.avif", ...headNeckClinic, units: HN_AND_PILONIDAL },
       { name: "Shko H. Hassan", displayName: "Dr. Shko H. Hassan", credentials: "M.B.Ch.B.", portrait: "/staff/Shko H. Hassan.avif", ...headNeckClinic },
       { name: "Mohammed L. Ahmad", displayName: "Dr. Mohammed L. Ahmed", credentials: "M.B.Ch.B.", portrait: "/staff/Mohammed L. Ahmad.avif", ...headNeckClinic },
       { ...abdullah, ...headNeckClinic },

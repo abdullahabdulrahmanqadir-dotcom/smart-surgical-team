@@ -188,6 +188,44 @@ test("renders the public staff directory with its local portraits", async () => 
   assert.equal(graphs.filter((node) => node["@type"] === "Person" && node.name === "Rebaz Omer Muhammed").length, 1);
 });
 
+test("unit pages render a research subject dropdown and the Pilonidal clinic team", async (t) => {
+  const cacheHandler = getCacheHandler();
+  setCacheHandler(new NoOpCacheHandler());
+  t.after(() => setCacheHandler(cacheHandler));
+  for (const [name, value] of Object.entries({ SUPABASE_URL: "https://units.example.invalid", SUPABASE_SERVICE_ROLE_KEY: "test-key" })) {
+    const previous = process.env[name];
+    process.env[name] = value;
+    t.after(() => {
+      if (previous === undefined) delete process.env[name];
+      else process.env[name] = previous;
+    });
+  }
+  const rows = [
+    { id: 1, title: "Breast paper one", topic: { id: "breast", name: "Breast", slug: "breast" }, subtopic: { id: "benign", name: "Benign breast disease" } },
+    { id: 2, title: "Breast paper two", topic: { id: "breast", name: "Breast", slug: "breast" }, subtopic: { id: "breast-surgery", name: "Breast surgery" } },
+    { id: 3, title: "Pilonidal paper", topic: { id: "pilonidal", name: "Pilonidal sinus", slug: "pilonidal" }, subtopic: null },
+  ];
+  t.mock.method(globalThis, "fetch", (input) =>
+    Response.json(new URL(input).pathname === "/rest/v1/researches" ? rows : []),
+  );
+
+  for (const locale of ["en", "ar"]) {
+    for (const [unit, subjects] of [["breast", ["Benign breast disease", "Breast surgery"]], ["pilonidal", ["Pilonidal sinus"]]]) {
+      const response = await fetchPath("/" + locale + "/" + unit);
+      assert.equal(response.status, 200);
+      const html = (await response.text()).replace(/<script[\s\S]*?<\/script>/g, "");
+      const filter = html.match(/<select id="unit-research-subject"[^>]*>([\s\S]*?)<\/select>/)?.[1] ?? "";
+      assert.match(html, /<label for="unit-research-subject">/);
+      assert.deepEqual([...filter.matchAll(/<option value="([^"]+)"/g)].map((match) => match[1]), subjects);
+
+      const staff = html.match(/<ul aria-labelledby="unit-clinic-team-title">([\s\S]*?)<\/ul>/)?.[1] ?? "";
+      const names = [...staff.matchAll(/<p><bdi[^>]*>([^<]+)<\/bdi><\/p>/g)].map((match) => match[1]);
+      assert.deepEqual(names, unit === "pilonidal" ? ["Dr. Osama A. Ali", "Dr. Abdullah O. Hassan", "Dr. Shalaw A. Nasraldeen"] : []);
+      assert.ok(html.includes('href="/' + locale + '/research#' + unit + '"'));
+    }
+  }
+});
+
 test("account deletion requires an authenticated session", async () => {
   const response = await fetchPath("/api/profile", { "content-type": "application/json" }, { method: "DELETE" });
   assert.equal(response.status, 401);
