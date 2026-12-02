@@ -11,6 +11,9 @@ import type { Dictionary } from "../lib/dictionaries";
 import { UNIT_IDS, UNITS, type UnitId } from "../lib/units";
 
 type HeaderMember = { name: string; email: string };
+type MenuKey = "units" | "events" | "contact";
+/** A dropdown row: label, hint (may be empty), path, and the unit whose ink it carries. */
+type MenuLink = [string, string, string, UnitId?];
 type HeaderUser = { id?: string; email?: string; user_metadata?: Record<string, unknown> } | null;
 
 // Mirrors STAFF_ROLES in app/lib/admin-server.ts. The link is a convenience
@@ -42,8 +45,9 @@ export default function SiteHeader({
   dict: Dictionary;
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [openMenu, setOpenMenu] = useState<"events" | "contact" | null>(null);
+  const [openMenu, setOpenMenu] = useState<MenuKey | null>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
+  const unitsButton = useRef<HTMLButtonElement>(null);
   const eventsButton = useRef<HTMLButtonElement>(null);
   const contactButton = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
@@ -62,6 +66,15 @@ export default function SiteHeader({
     [dict.nav.research, "research"],
     [dict.nav.posters, "posters"],
   ];
+
+  // The units, first in the main menu. Head & Neck is the hub, so its row opens
+  // the hub's topic library, the same place its homepage door goes.
+  const unitMenuLinks: MenuLink[] = UNIT_IDS.map((unit) => [
+    dict.units[unit],
+    unit === "head-neck" ? dict.units.hub : "",
+    unit === "head-neck" ? "topics" : UNITS[unit].path,
+    unit,
+  ]);
 
   const eventsLinks: [string, string, string][] = [
     [dict.nav.allEvents, dict.nav.allEventsHint, "events"],
@@ -92,6 +105,10 @@ export default function SiteHeader({
     return [localePath(locale, "topics"), localePath(locale, "library")].includes(pathname ?? "") ? "location" : undefined;
   }
 
+  function menuButtonFor(key: MenuKey | null) {
+    return key === "units" ? unitsButton.current : key === "events" ? eventsButton.current : contactButton.current;
+  }
+
   function currentPage(path: string) {
     const href = localePath(locale, path);
     if (pathname === href) return "page";
@@ -107,7 +124,7 @@ export default function SiteHeader({
   useEffect(() => {
     if (!openMenu) return;
     const closeOnOutsideClick = (event: PointerEvent) => {
-      const button = openMenu === "events" ? eventsButton.current : contactButton.current;
+      const button = menuButtonFor(openMenu);
       const menu = button?.parentElement;
       if (menu && !menu.contains(event.target as Node)) setOpenMenu(null);
     };
@@ -201,10 +218,10 @@ export default function SiteHeader({
     buttonRef,
     dropdownClassName,
   }: {
-    key: "events" | "contact";
+    key: MenuKey;
     id: string;
     label: string;
-    links: [string, string, string][];
+    links: MenuLink[];
     buttonRef: RefObject<HTMLButtonElement | null>;
     dropdownClassName?: string;
   }) {
@@ -236,10 +253,10 @@ export default function SiteHeader({
           id={id}
           hidden={!isOpen}
         >
-          {links.map(([itemLabel, hint, path]) => (
-            <Link key={path} href={localePath(locale, path)} aria-current={currentPage(path)} onClick={() => setOpenMenu(null)}>
+          {links.map(([itemLabel, hint, path, unit]) => (
+            <Link key={path} href={localePath(locale, path)} data-unit={unit} aria-current={currentPage(path)} onClick={() => setOpenMenu(null)}>
               <span className="primary-nav-dropdown-label">{itemLabel}</span>
-              <span className="primary-nav-dropdown-hint">{hint}</span>
+              {hint && <span className="primary-nav-dropdown-hint">{hint}</span>}
             </Link>
           ))}
         </div>
@@ -256,7 +273,7 @@ export default function SiteHeader({
       onKeyDown={(event) => {
         if (event.key === "Escape" && openMenu) {
           event.preventDefault();
-          const button = openMenu === "events" ? eventsButton.current : contactButton.current;
+          const button = menuButtonFor(openMenu);
           setOpenMenu(null);
           button?.focus();
           return;
@@ -269,9 +286,7 @@ export default function SiteHeader({
     >
       <div className="header-utility">
         <div className="header-utility-inner">
-          <nav className="header-units" aria-label={dict.units.label}>
-            {unitLinks.map(([unit, label, href]) => <Link key={unit} href={href} aria-current={currentUnit(unit)}>{label}</Link>)}
-          </nav>
+          <Link className="header-location" href={localePath(locale, "contact")}>{dict.brand.location}</Link>
           <div className="header-actions">
             <LanguageSwitcher locale={locale} label={dict.nav.languageLabel} />
 
@@ -309,6 +324,14 @@ export default function SiteHeader({
         </Link>
 
         <nav className="primary-nav" aria-label={dict.header.mainNavigation}>
+          {renderDropdown({
+            key: "units",
+            id: "units-menu",
+            label: dict.units.menu,
+            links: unitMenuLinks,
+            buttonRef: unitsButton,
+            dropdownClassName: "primary-nav-units",
+          })}
           {navLinksBefore.map(([label, path]) => (
             <Link key={path} href={localePath(locale, path)} aria-current={currentPage(path)}>{label}</Link>
           ))}

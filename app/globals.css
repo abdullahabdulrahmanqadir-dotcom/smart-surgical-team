@@ -605,25 +605,6 @@ input {
 
 .header-location:hover { text-decoration: underline; }
 
-/* Unit tabs: the team's three units, on the utility bar every page shares.
-   The current unit is underlined; on shared pages none is. */
-.header-units { display: flex; align-items: center; gap: clamp(.75rem, 2vw, 1.5rem); }
-.header-units a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--utility-ink);
-  font-size: var(--step--1);
-  text-decoration: none;
-  text-underline-offset: .35em;
-  text-decoration-thickness: 2px;
-}
-.header-units a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
-/* .site-header scope: outranks `.site-header nav a[aria-current]`, whose teal
-   would vanish on the deep teal bar. */
-.site-header .header-units a[aria-current] { color: var(--utility-ink); font-weight: 650; text-decoration: underline; text-decoration-color: var(--utility-hover); }
-.header-units a:focus-visible { outline-color: var(--utility-hover); }
-
 .mobile-nav-units {
   display: flex;
   flex-wrap: wrap;
@@ -748,6 +729,12 @@ input {
 .primary-nav-dropdown-hint { color:var(--text-soft); font-size:.8rem; font-weight:450; line-height:1.35; }
 .primary-nav-contact a:hover .primary-nav-dropdown-label,.primary-nav-contact a:focus-visible .primary-nav-dropdown-label { color:var(--primary-strong); }
 .primary-nav-events { inset-inline-start: 0; inset-inline-end: auto; min-width: 16rem; }
+/* Units menu: each row carries its unit's data-unit, so --primary is that
+   unit's ink; the stripe and hover say which unit before the label is read. */
+.primary-nav-units { inset-inline-start: 0; inset-inline-end: auto; min-width: 15rem; }
+.primary-nav-units a { border-inline-start: 3px solid var(--primary); border-start-start-radius: 0; border-end-start-radius: 0; padding-inline-start: .85rem; }
+.primary-nav-units a + a { margin-block-start: .2rem; }
+.primary-nav-units a:hover .primary-nav-dropdown-label, .primary-nav-units a:focus-visible .primary-nav-dropdown-label { color: var(--primary-strong); }
 
 .header-actions {
   display: flex;
@@ -3267,8 +3254,7 @@ html:has(.image-lightbox)::before { display: none; }
   :root { --header-h: 102px; }
 
   .header-cta,
-  .header-location,
-  .header-units {
+  .header-location {
     display: none;
   }
 
@@ -4843,3 +4829,21 @@ html:has(.image-lightbox)::before { display: none; }
   .member-profile-highlights dl > div:nth-child(3) { border-inline-start: 0; }
   .member-profile-highlights dl > div:nth-child(n + 3) { border-top: 1px solid var(--line); }
 }
+
+/* Unit masthead (2026-12-02): the band under the header on a unit's own pages.
+   It carries data-unit, so --primary and --primary-soft are the unit's own. */
+.unit-masthead { border-block: 1px solid var(--line); border-block-start: 3px solid var(--primary); background: var(--primary-soft); }
+.unit-masthead-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1.5rem; max-width: var(--content); min-height: 3.5rem; margin-inline: auto; padding-inline: var(--gutter); }
+.unit-masthead-name { color: var(--primary); font-family: var(--editorial-display, var(--font-display)); font-size: var(--step-2); font-weight: 500; text-decoration: none; }
+.unit-masthead nav { display: flex; gap: clamp(.9rem, 2.4vw, 1.75rem); overflow-x: auto; scrollbar-width: none; }
+.unit-masthead nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text-muted); font-size: var(--step--1); font-weight: 600; white-space: nowrap; text-decoration: none; text-underline-offset: .4em; text-decoration-thickness: 2px; }
+.unit-masthead nav a:hover { color: var(--primary-strong); }
+.unit-masthead nav a[aria-current] { color: var(--primary); text-decoration: underline; }
+.unit-masthead a:focus-visible { outline: 3px solid var(--primary-ring); outline-offset: 2px; }
+@media (max-width: 620px) { .unit-masthead-inner { padding-block: .4rem; } }
+
+/* Unit marker on a case or paper that belongs to Breast or Pilonidal Sinus. */
+.unit-marker { display: inline-flex; align-items: center; gap: .4rem; padding: .2rem .65rem; border: 1px solid color-mix(in srgb, var(--primary) 35%, var(--line)); border-radius: 999px; background: var(--primary-soft); color: var(--primary); font-size: var(--step--1); font-weight: 650; text-decoration: none; }
+.unit-marker:hover { border-color: var(--primary); }
+.unit-marker:focus-visible { outline: 3px solid var(--primary-ring); outline-offset: 2px; }
+.research-detail-heading > .unit-marker { margin-block-end: .9rem; }

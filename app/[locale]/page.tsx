@@ -8,13 +8,15 @@ import IntroductionVideo from "../components/IntroductionVideo";
 import NewsBanner from "../components/NewsBanner";
 import { IconArrowRight } from "../components/icons";
 import { authoredTitleProps, isLocale, localePath, type Locale } from "../lib/i18n";
-import { getDictionary, type Dictionary } from "../lib/dictionaries";
+import { fill, getDictionary, type Dictionary } from "../lib/dictionaries";
 import { FEATURED_TOPICS } from "../lib/topics";
 import { getPublicEvents, eventDateRange, localizeFallbackEvent } from "../lib/events";
 import { featuredTeamMembers, getLocalizedTeamGroups } from "../lib/team";
 import { getNewsItems, localizedText, newsDate, newsItemShape } from "../lib/news";
 import { getResearches } from "../lib/research";
 import { profileForMember } from "../lib/team-profiles";
+
+import { UNIT_IDS, UNITS, unitForResearchTopicSlug, type UnitId } from "../lib/units";
 import "./home-editorial.css";
 
 async function UpcomingEvents({ locale, dict }: { locale: Locale; dict: Dictionary }) {
@@ -51,6 +53,15 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const latestNews = news.slice(0, 2);
   const featuredTeam = featuredTeamMembers(getLocalizedTeamGroups(dict.team));
   const founder = profileForMember(featuredTeam[0].name);
+  // Paper counts per unit, from the research list this page already loads, so
+  // the units band adds no query. Head & Neck's door opens the hub library.
+  const papersByUnit = new Map<UnitId, number>();
+  for (const paper of research) {
+    const unit = unitForResearchTopicSlug(paper.topic?.slug);
+    papersByUnit.set(unit, (papersByUnit.get(unit) ?? 0) + 1);
+  }
+  const unitNumber = new Intl.NumberFormat(active);
+  const unitHref = (unit: UnitId) => localePath(active, unit === "head-neck" ? "topics" : UNITS[unit].path);
 
   return (
     <>
@@ -73,6 +84,21 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           </div>
           <ThyroidPlate description={t.anatomyDescription} />
         </section>
+
+        <nav className="editorial-wrap editorial-units" aria-label={dict.units.label}>
+          <ul>
+            {UNIT_IDS.map((unit) => {
+              const papers = papersByUnit.get(unit) ?? 0;
+              return <li key={unit} data-unit={unit}>
+                <Link href={unitHref(unit)} aria-label={fill(dict.units.open, { unit: dict.units[unit] })}>
+                  <strong>{dict.units[unit]}</strong>
+                  {papers > 0 && <span>{papers === 1 ? dict.units.paper : fill(dict.units.papers, { count: unitNumber.format(papers) })}</span>}
+                  <IconArrowRight size={18} />
+                </Link>
+              </li>;
+            })}
+          </ul>
+        </nav>
 
         {pinnedNews && <div className="editorial-announcement">
           <NewsBanner locale={active} item={pinnedNews} t={dict.news} />

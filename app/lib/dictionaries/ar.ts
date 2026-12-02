@@ -3,9 +3,8 @@ import type { Dictionary } from "./index";
 // Modern Standard Arabic, clinical/academic register. The brand remains Latin.
 export const ar: Dictionary = {
   brand: { name: "Smart Surgical Team", short: "SST", tagline: "أفضل جرّاحي الغدة الدرقية في العراق", location: "Smart Health Tower · السليمانية، كردستان" },
-  units: { label: "وحداتنا", all: "الكل", "head-neck": "الرأس والعنق", breast: "الثدي", pilonidal: "الجيب الشعري" },
+  units: { label: "وحداتنا", menu: "الوحدات", all: "الكل", "head-neck": "الرأس والعنق", breast: "الثدي", pilonidal: "الجيب الشعري", papers: "عدد الأبحاث: {count}", paper: "بحث واحد", hub: "الوحدة الرئيسية", unitOf: "وحدة {unit}", overview: "نظرة عامة", research: "الأبحاث", team: "الفريق", open: "افتح وحدة {unit}" },
   unitPage: {
-    kicker: "وحدة من وحدات Smart Surgical Team",
     publicationsSince: "عدد المنشورات: {count} منذ عام {year}",
     browseResearch: "تصفّح الأبحاث",
     contact: "تواصل مع الفريق",
@@ -13,11 +12,10 @@ export const ar: Dictionary = {
     recentResearch: "أحدث الأبحاث",
     allResearch: "جميع المنشورات ({count})",
     cases: "الحالات",
-    teamTitle: "فريق واحد",
-    teamBody: "الرأس والعنق والثدي والجيب الشعري وحدات لفريق جراحي واحد في Smart Health Tower بالسليمانية.",
-    meetTeam: "تعرّف على الفريق",
-    breastIntro: "أعمال الفريق في جراحة الثدي: سرطان الثدي، والتهاب الثدي الحبيبي، وأمراض الثدي الحميدة، والنسيج الثديي الهاجر، منشورة في مجلات علمية محكّمة.",
-    pilonidalIntro: "داء الجيب الشعري، بما في ذلك المواضع غير المألوفة التي نشر عنها الفريق: الوجه وفروة الرأس والأذن والإبط والثدي.",
+    teamTitle: "الفريق",
+    meetTeam: "تعرّف على فريق {unit}",
+    breastIntro: "جراحة الثدي وأبحاثه في Smart Health Tower بالسليمانية.",
+    pilonidalIntro: "جراحة الجيب الشعري وأبحاثه في Smart Health Tower بالسليمانية.",
   },
   nav: { home: "الرئيسية", about: "من نحن", publications: "المنشورات", aboutMenu: "حول", topics: "المحتوى", library: "المكتبة", webinars: "الندوات الإلكترونية", events: "الفعاليات", allEvents: "جميع الفعاليات", allEventsHint: "القمم وورش العمل والندوات", breastSummit: "قمة الثدي", breastSummitHint: "MEBS 2027 · 2–3 أيلول، السليمانية", news: "الأخبار", research: "البحوث", posters: "الملصقات", team: "فريقنا", contact: "اتصل بنا", contactMenu: "تواصل معنا", contactUs: "اتصل بنا", contactUsHint: "العنوان وساعات العمل وأسئلة لجرّاحينا", mdt: "اجتماع الفريق متعدد التخصصات", signIn: "تسجيل الدخول", register: "إنشاء حساب", skipToContent: "تخطي إلى المحتوى", languageLabel: "اللغة", menu: "القائمة", close: "إغلاق" },
   cta: { exploreLibrary: "تصفّح المكتبة", viewAll: "عرض الكل", learnMore: "اعرف المزيد" },
