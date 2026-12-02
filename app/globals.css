@@ -114,6 +114,50 @@
   --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.5);
 }
 
+/* ============================================================
+   Units — added 2026-12-02
+   Head & Neck is the hub and keeps the teal above. Breast and Pilonidal
+   Sinus are units of the same journal: a unit's pages set data-unit on
+   their content and change the interactive ink only. Signal colours and
+   copper stay identical everywhere (tests/unit-tokens.test.mjs enforces
+   both that and AA contrast). The dark rules repeat the selector so they
+   win on the same element whether data-unit sits below <html> or on it.
+   ============================================================ */
+
+[data-unit="breast"] {
+  --primary: #8a2d5c;
+  --primary-strong: #6c2248;
+  --primary-soft: #f6e6ee;
+  --primary-ring: rgba(138, 45, 92, 0.3);
+  --unit-ink: var(--primary);
+}
+
+:is([data-theme="dark"] [data-unit="breast"], [data-theme="dark"][data-unit="breast"]) {
+  --primary: #e08cb4;
+  --primary-strong: #edb0cd;
+  --primary-soft: rgba(224, 140, 180, 0.16);
+  --primary-ring: rgba(224, 140, 180, 0.4);
+  --on-primary: #2a0f1d;
+  --unit-ink: var(--primary);
+}
+
+[data-unit="pilonidal"] {
+  --primary: #3b5578;
+  --primary-strong: #2c4060;
+  --primary-soft: #e6ebf3;
+  --primary-ring: rgba(59, 85, 120, 0.3);
+  --unit-ink: var(--primary);
+}
+
+:is([data-theme="dark"] [data-unit="pilonidal"], [data-theme="dark"][data-unit="pilonidal"]) {
+  --primary: #8fb0d8;
+  --primary-strong: #b2c9e6;
+  --primary-soft: rgba(143, 176, 216, 0.16);
+  --primary-ring: rgba(143, 176, 216, 0.4);
+  --on-primary: #101a2a;
+  --unit-ink: var(--primary);
+}
+
 @theme inline {
   --color-background: var(--bg);
   --color-foreground: var(--text);
