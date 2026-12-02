@@ -15,7 +15,7 @@ import type { Dictionary } from "./dictionaries";
 import { LOCALE_META, localePath, type Locale } from "./i18n";
 import type { Publication } from "./research";
 import { staffMemberFor } from "./research";
-import { TEAM_GROUPS, type TeamMember } from "./team";
+import { TEAM_GROUPS, type TeamGroupKey, type TeamMember } from "./team";
 import type { ContentRecord } from "./content-types";
 import type { NewsItem } from "./news-data";
 import type { TeamEvent } from "./event-data";
@@ -55,7 +55,11 @@ const PERSON_PROFILES: Record<string, { alternateName?: string[]; description?: 
 };
 
 /** Groups whose members are published as entities: the surgeons and the specialists. */
-const ENTITY_GROUPS = new Set(["Surgical Team", "Specialist Contributors"]);
+// Groups described as Person entities, and which of them are surgeons. Only
+// members with a full name and an approved portrait are included: a first name
+// alone is not a person a search engine can identify.
+const ENTITY_GROUPS = new Set<TeamGroupKey>(["leadership", "head-neck-surgeons", "breast-surgeons", "specialists"]);
+const SURGICAL_GROUPS = new Set<TeamGroupKey>(["leadership", "head-neck-surgeons", "breast-surgeons"]);
 
 const SURGICAL_KNOWS_ABOUT = [
   "Thyroid surgery",
@@ -86,9 +90,9 @@ export function personId(member: Pick<TeamMember, "name">) {
 }
 
 function entityMembers() {
-  return TEAM_GROUPS.filter((group) => ENTITY_GROUPS.has(group.title))
-    .flatMap((group) => group.members.map((member) => ({ member, surgical: group.title === "Surgical Team" })))
-    .filter(({ member }) => !member.hidden);
+  return TEAM_GROUPS.filter((group) => ENTITY_GROUPS.has(group.key))
+    .flatMap((group) => group.members.map((member) => ({ member, surgical: SURGICAL_GROUPS.has(group.key) })))
+    .filter(({ member }) => !member.hidden && Boolean(member.portrait));
 }
 
 function isEntityMember(member: TeamMember | undefined): member is TeamMember {
@@ -174,7 +178,7 @@ function personNode(locale: Locale, member: TeamMember, shown: TeamMember, surgi
     jobTitle: shown.role,
     hasOccupation: { "@type": "Occupation", name: surgical ? "Surgeon" : shown.role },
     hasCredential: shown.credentials.split(/\s·\s/).map((name) => ({ "@type": "EducationalOccupationalCredential", name })),
-    image: absoluteUrl(member.portrait),
+    ...(member.portrait ? { image: absoluteUrl(member.portrait) } : {}),
     // A member with a profile page is described by that page, not the roster.
     url: absoluteUrl(localePath(locale, page ? `about/${page.slug}` : "about")),
     worksFor: { "@id": ORGANIZATION_ID },

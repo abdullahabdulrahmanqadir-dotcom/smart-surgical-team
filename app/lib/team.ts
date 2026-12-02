@@ -1,69 +1,147 @@
 import type { Dictionary } from "./dictionaries";
+import type { UnitId } from "./units";
 
 export type TeamMember = {
   name: string;
   credentials: string;
   role: string;
-  portrait: string;
+  /** Approved individual portrait. Members without one show a silhouette. */
+  portrait?: string;
+  /**
+   * The units this person works in. Empty means the whole team (research,
+   * specialists, nursing): they appear under every unit filter.
+   */
+  units: UnitId[];
+  /** Dictionary key for the localized role of members added from the 2026-12-02 roster. */
+  roleKey?: TeamRoleKey;
   /** Kept in the roster (portraits, research author matching) but not rendered on the About page. */
   hidden?: boolean;
 };
 
+export type TeamGroupKey = "leadership" | "head-neck-surgeons" | "breast-surgeons" | "specialists" | "clinics" | "research" | "nursing";
+
 export type TeamGroup = {
+  key: TeamGroupKey;
   title: string;
   intro?: string;
   members: TeamMember[];
 };
 
-// Ordered to match the original SST site. Only members with an approved local
-// individual portrait are shown; no group photo or substitute image is used.
+export type TeamRoleKey =
+  | "roleHeadNeckSurgery" | "roleBreastSurgery" | "roleBreastHeadNeckSurgery" | "roleBreastMedicine" | "roleOncology"
+  | "roleBreastClinic" | "roleResearch" | "roleResearchBreastClinic" | "roleResearchHeadNeckClinic" | "roleNursing";
+
+const ALL_UNITS: UnitId[] = ["head-neck", "breast", "pilonidal"];
+const HN: UnitId[] = ["head-neck"];
+const BREAST: UnitId[] = ["breast"];
+const SHARED: UnitId[] = [];
+
+// The team as the owner listed it on 2026-12-02. Members with an approved
+// local portrait show it; everyone else shows a silhouette until a photo is
+// supplied (owner's decision, 2026-12-02). Names without a full form are shown
+// as given. People listed in two groups appear once, with both roles.
 export const TEAM_GROUPS: TeamGroup[] = [
   {
-    title: "Surgical Team",
+    key: "leadership",
+    title: "Leadership",
     members: [
-      { name: "Prof. Abdulwahid M. Salih", credentials: "M.D. (General Surgery)", role: "Head & Neck & Thyroid Surgery", portrait: "/staff/Prof. Abdulwahid M. Salih.avif" },
-      { name: "Yadgar A. Saeed", credentials: "F.I.B.M.S. (General Surgery)", role: "Head & Neck & Thyroid Surgery", portrait: "/staff/Yadgar A. Saeed.avif" },
-      { name: "Aso S. Muhialdeen", credentials: "F.K.B.M.S. (General Surgery)", role: "Head & Neck & Thyroid Surgery", portrait: "/staff/Aso S. Muhialdeen.avif" },
-      { name: "Hardi M. Zahir", credentials: "F.I.B.M.S. (General Surgery)", role: "Head & Neck & Thyroid Surgery", portrait: "/staff/Hardi M. Zahir.avif", hidden: true },
-      { name: "Karzan M. Salih", credentials: "F.I.B.M.S. (General Surgery)", role: "Head & Neck & Thyroid Surgery", portrait: "/staff/Karzan M. Salih.avif" },
-      { name: "Imad S. Sedeeq", credentials: "F.I.B.M.S. (General Surgery)", role: "Head & Neck & Thyroid Surgery", portrait: "/staff/Imad S. Sedeeq.avif", hidden: true },
+      { name: "Prof. Abdulwahid M. Salih", credentials: "M.D. (General Surgery)", role: "Head of Head & Neck, Breast and Pilonidal Sinus Surgery", portrait: "/staff/Prof. Abdulwahid M. Salih.avif", units: ALL_UNITS },
     ],
   },
   {
+    key: "head-neck-surgeons",
+    title: "Head & Neck Surgeons",
+    members: [
+      { name: "Yadgar A. Saeed", credentials: "F.I.B.M.S. (General Surgery)", role: "Head & Neck & Thyroid Surgery", portrait: "/staff/Yadgar A. Saeed.avif", units: HN },
+      { name: "Aso S. Muhialdeen", credentials: "F.K.B.M.S. (General Surgery)", role: "Head & Neck & Thyroid Surgery", portrait: "/staff/Aso S. Muhialdeen.avif", units: HN },
+      { name: "Karzan M. Salih", credentials: "F.I.B.M.S. (General Surgery)", role: "Head & Neck & Thyroid Surgery", portrait: "/staff/Karzan M. Salih.avif", units: HN },
+      { name: "Hardi M. Zahir", credentials: "F.I.B.M.S. (General Surgery)", role: "Head & Neck & Thyroid Surgery", portrait: "/staff/Hardi M. Zahir.avif", units: HN },
+      { name: "Imad S. Sedeeq", credentials: "F.I.B.M.S. (General Surgery)", role: "Head & Neck & Thyroid Surgery", portrait: "/staff/Imad S. Sedeeq.avif", units: HN },
+      { name: "Dr. Nawshirwan", credentials: "", role: "Head & Neck & Thyroid Surgery", roleKey: "roleHeadNeckSurgery", units: HN },
+      { name: "Dr. Mohammed Beg", credentials: "", role: "Head & Neck & Thyroid Surgery", roleKey: "roleHeadNeckSurgery", units: HN },
+      { name: "Dr. Mohammed Sattar", credentials: "", role: "Head & Neck & Thyroid Surgery", roleKey: "roleHeadNeckSurgery", units: HN },
+      { name: "Dr. Emad Sadraldeen", credentials: "", role: "Head & Neck & Thyroid Surgery", roleKey: "roleHeadNeckSurgery", units: HN },
+    ],
+  },
+  {
+    key: "breast-surgeons",
+    title: "Breast Surgeons",
+    members: [
+      { name: "Dr. Rebaz Omer Muhammed", credentials: "", role: "Breast and Head & Neck Surgery", roleKey: "roleBreastHeadNeckSurgery", units: ["breast", "head-neck"] },
+      { name: "Dr. Hiwa Omer Ahmed", credentials: "", role: "Breast and Head & Neck Surgery", roleKey: "roleBreastHeadNeckSurgery", units: ["breast", "head-neck"] },
+      { name: "Dr. Halkawt", credentials: "", role: "Breast Surgery", roleKey: "roleBreastSurgery", units: BREAST },
+      { name: "Dr. Shaban", credentials: "", role: "Breast Surgery", roleKey: "roleBreastSurgery", units: BREAST },
+    ],
+  },
+  {
+    key: "specialists",
     title: "Specialist Contributors",
-    intro: "Multidisciplinary expertise supporting surgical assessment, planning and follow-up.",
     members: [
-      { name: "Aras J. Qaradaxy", credentials: "M.B.Ch.B. · F.K.B.M.S.", role: "Radiologist", portrait: "/staff/Aras J. Qaradaxy.avif" },
-      { name: "Ari M. Abdullah", credentials: "K.B.M.S.-Path. · M.Sc. (Path.) · M.B.Ch.B.", role: "Pathologist", portrait: "/staff/Ari M. Abdullah,.avif" },
-      { name: "Shaho F. Ahmed", credentials: "M.B.Ch.B. · F.K.B.M.S. (Internal Medicine, Diabetes & Endocrinology)", role: "Endocrinologist", portrait: "/staff/Shaho F. Ahmed.avif" },
+      { name: "Dr. Sara", credentials: "", role: "Breast Medicine", roleKey: "roleBreastMedicine", units: BREAST },
+      { name: "Dr. Rebaz", credentials: "", role: "Oncology", roleKey: "roleOncology", units: SHARED },
+      { name: "Aras J. Qaradaxy", credentials: "M.B.Ch.B. · F.K.B.M.S.", role: "Radiologist", portrait: "/staff/Aras J. Qaradaxy.avif", units: SHARED },
+      { name: "Ari M. Abdullah", credentials: "K.B.M.S.-Path. · M.Sc. (Path.) · M.B.Ch.B.", role: "Pathologist", portrait: "/staff/Ari M. Abdullah,.avif", units: SHARED },
+      { name: "Shaho F. Ahmed", credentials: "M.B.Ch.B. · F.K.B.M.S. (Internal Medicine, Diabetes & Endocrinology)", role: "Endocrinologist", portrait: "/staff/Shaho F. Ahmed.avif", units: SHARED },
     ],
   },
   {
+    key: "clinics",
+    title: "Clinic Teams",
+    members: [
+      { name: "Osama A. Ali", credentials: "S.H.O.", role: "Head & Neck Clinic", portrait: "/staff/Osama A. Ali.avif", units: HN },
+      { name: "Abdullah O. Hassan", credentials: "S.H.O.", role: "Head & Neck Clinic", portrait: "/staff/Abdullah O. Hassan.avif", units: HN },
+      { name: "Shallaw A. Nasradin", credentials: "S.H.O.", role: "Head & Neck Clinic", portrait: "/staff/Shallaw A. Nasradin.avif", units: HN },
+      { name: "Shko H. Hassan", credentials: "M.B.Ch.B.", role: "Head & Neck Clinic", portrait: "/staff/Shko H. Hassan.avif", units: HN },
+      { name: "Mohammed L. Ahmad", credentials: "M.B.Ch.B.", role: "Head & Neck Clinic", portrait: "/staff/Mohammed L. Ahmad.avif", units: HN },
+      { name: "Muhammad H. Ali", credentials: "M.B.Ch.B.", role: "Hyperthyroidism Clinic", portrait: "/staff/Muhammad H. Ali.avif", units: HN },
+      { name: "Saeed H. Ali", credentials: "M.B.Ch.B.", role: "Hypothyroidism Clinic", portrait: "/staff/Saeed H. Ali.avif", units: HN },
+      { name: "Dr. Vania", credentials: "", role: "Breast Clinic", roleKey: "roleBreastClinic", units: BREAST },
+      { name: "Dr. Shilan", credentials: "", role: "Breast Clinic", roleKey: "roleBreastClinic", units: BREAST },
+      { name: "Kaihan A. Najar", credentials: "M.B.Ch.B.", role: "Doctor", portrait: "/staff/Kaihan A. Najar.avif", units: HN, hidden: true },
+      { name: "Ahmad L. Ali", credentials: "M.B.Ch.B.", role: "Doctor", portrait: "/staff/Ahmad L. Ali.avif", units: HN, hidden: true },
+    ],
+  },
+  {
+    key: "research",
     title: "Research Staff",
-    intro: "Supporting thoughtful clinical research, data analysis and scientific communication.",
     members: [
-      { name: "Abdullah A. Qadr", credentials: "M.B.Ch.B.", role: "Research Staff", portrait: "/staff/Abdullah A. Qadr.avif" },
+      { name: "Abdullah A. Qadr", credentials: "M.B.Ch.B.", role: "Research Team · Head & Neck Clinic", portrait: "/staff/Abdullah A. Qadr.avif", units: HN },
+      { name: "Dr. Harzal", credentials: "", role: "Research Team · Breast Clinic", roleKey: "roleResearchBreastClinic", units: BREAST },
+      { name: "Dr. Banu", credentials: "", role: "Research Team · Breast Clinic", roleKey: "roleResearchBreastClinic", units: BREAST },
+      { name: "Dr. Sima", credentials: "", role: "Research Team · Breast Clinic", roleKey: "roleResearchBreastClinic", units: BREAST },
+      { name: "Dr. Daru", credentials: "", role: "Research Team · Head & Neck Clinic", roleKey: "roleResearchHeadNeckClinic", units: HN },
+      { name: "Dr. Hawzhan", credentials: "", role: "Research Team · Head & Neck Clinic", roleKey: "roleResearchHeadNeckClinic", units: HN },
+      { name: "Dr. Mohammed", credentials: "", role: "Research Team", roleKey: "roleResearch", units: SHARED },
+      { name: "Dr. Twana", credentials: "", role: "Research Team", roleKey: "roleResearch", units: SHARED },
+      { name: "Dr. Sarkrda", credentials: "", role: "Research Team", roleKey: "roleResearch", units: SHARED },
     ],
   },
   {
-    title: "SST Doctors",
-    intro: "Clinical care and long-term support for people with thyroid and head and neck conditions.",
+    key: "nursing",
+    title: "Nursing",
     members: [
-      { name: "Shko H. Hassan", credentials: "M.B.Ch.B.", role: "Doctor", portrait: "/staff/Shko H. Hassan.avif" },
-      { name: "Saeed H. Ali", credentials: "M.B.Ch.B.", role: "Doctor", portrait: "/staff/Saeed H. Ali.avif" },
-      { name: "Muhammad H. Ali", credentials: "M.B.Ch.B.", role: "Doctor", portrait: "/staff/Muhammad H. Ali.avif" },
-      { name: "Osama A. Ali", credentials: "S.H.O.", role: "Doctor", portrait: "/staff/Osama A. Ali.avif" },
-      { name: "Shallaw A. Nasradin", credentials: "S.H.O.", role: "Doctor", portrait: "/staff/Shallaw A. Nasradin.avif" },
-      { name: "Kaihan A. Najar", credentials: "M.B.Ch.B.", role: "Doctor", portrait: "/staff/Kaihan A. Najar.avif", hidden: true },
-      { name: "Mohammed L. Ahmad", credentials: "M.B.Ch.B.", role: "Doctor", portrait: "/staff/Mohammed L. Ahmad.avif" },
-      { name: "Ahmad L. Ali", credentials: "M.B.Ch.B.", role: "Doctor", portrait: "/staff/Ahmad L. Ali.avif", hidden: true },
-      { name: "Abdullah O. Hassan", credentials: "S.H.O.", role: "Doctor", portrait: "/staff/Abdullah O. Hassan.avif" },
+      { name: "Mr. Mohammed", credentials: "", role: "Nursing", roleKey: "roleNursing", units: SHARED },
+      { name: "Ms. Shajwan", credentials: "", role: "Nursing", roleKey: "roleNursing", units: SHARED },
     ],
   },
 ];
 
+/** Members with an approved portrait: the only ones matched to paper authors or described as Person entities. */
+export const PORTRAIT_MEMBERS = TEAM_GROUPS.flatMap((group) => group.members).filter((member): member is TeamMember & { portrait: string } => Boolean(member.portrait));
+
+/** The three faces the homepage shows: the head of the team, then surgeons with portraits. */
+export function featuredTeamMembers(groups: TeamGroup[]): TeamMember[] {
+  return groups
+    .filter((group) => group.key === "leadership" || group.key === "head-neck-surgeons")
+    .flatMap((group) => group.members)
+    .filter((member) => member.portrait)
+    .slice(0, 3);
+}
+
 export function getLocalizedTeamGroups(t: Dictionary["team"]): TeamGroup[] {
   const copyFor = (name: string): Pick<TeamMember, "role" | "credentials"> => {
+    const listed = TEAM_GROUPS.flatMap((group) => group.members).find((candidate) => candidate.name === name);
+    if (listed?.roleKey) return { role: t[listed.roleKey], credentials: listed.credentials };
     switch (name) {
       case "Prof. Abdulwahid M. Salih": return { role: t.profAbdulwahidRole, credentials: t.profAbdulwahidCredentials };
       case "Yadgar A. Saeed": return { role: t.yadgarRole, credentials: t.yadgarCredentials };
@@ -90,15 +168,18 @@ export function getLocalizedTeamGroups(t: Dictionary["team"]): TeamGroup[] {
       }
     }
   };
-  const groupCopy = [
-    { title: t.surgicalTitle },
-    { title: t.specialistTitle, intro: t.specialistIntro },
-    { title: t.researchTitle, intro: t.researchIntro },
-    { title: t.doctorsTitle, intro: t.doctorsIntro },
-  ];
-  return TEAM_GROUPS.map((group, index) => ({
+  const groupCopy: Record<TeamGroupKey, { title: string; intro?: string }> = {
+    leadership: { title: t.leadershipTitle },
+    "head-neck-surgeons": { title: t.headNeckSurgeonsTitle },
+    "breast-surgeons": { title: t.breastSurgeonsTitle },
+    specialists: { title: t.specialistTitle, intro: t.specialistIntro },
+    clinics: { title: t.clinicsTitle, intro: t.clinicsIntro },
+    research: { title: t.researchTitle, intro: t.researchIntro },
+    nursing: { title: t.nursingTitle },
+  };
+  return TEAM_GROUPS.map((group) => ({
     ...group,
-    ...groupCopy[index],
+    ...groupCopy[group.key],
     members: group.members
       .filter((member) => !member.hidden)
       .map((member) => ({ ...member, ...copyFor(member.name) })),

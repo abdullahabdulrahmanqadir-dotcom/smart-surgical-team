@@ -12,6 +12,8 @@ import { pageMetadata } from "../../lib/seo";
 import JsonLd from "../../components/JsonLd";
 import { teamGraph } from "../../lib/structured-data";
 import { profileForMember } from "../../lib/team-profiles";
+import TeamSilhouette from "../../components/TeamSilhouette";
+import TeamUnitFilter from "../../components/TeamUnitFilter";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -45,17 +47,25 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 
       <section className="team-directory" id="team-directory" aria-labelledby="team-directory-heading">
         <h2 className="visually-hidden" id="team-directory-heading">{dict.about.teamDirectory}</h2>
-        {teamGroups.map((group, index) => <section className={`team-group team-group-${index + 1}`} key={group.title} aria-labelledby={`group-${index}`}>
+        <TeamUnitFilter targetId="team-directory" label={dict.team.filterLabel} names={dict.units} />
+        {teamGroups.map((group, index) => <section className={`team-group team-group-${group.key}`} key={group.key} aria-labelledby={`group-${index}`}>
           <div className="team-group-head"><div><h3 id={`group-${index}`} {...authoredTitleProps(group.title)}>{group.title}</h3>{group.intro && <p>{group.intro}</p>}</div></div>
           <div className="team-profile-grid">
             {group.members.map((member) => {
               const profile = profileForMember(member.name);
               const content = <>
-                <div className="team-portrait"><img src={member.portrait} alt={fill(dict.about.portraitOf, { name: member.name })} /></div>
-                <div className="team-profile-copy"><p className="team-role">{member.role}</p><h4 {...authoredTitleProps(member.name)}>{member.name}</h4><p className="team-credentials">{member.credentials}</p></div>
+                <div className="team-portrait">{member.portrait
+                  ? <img src={member.portrait} alt={fill(dict.about.portraitOf, { name: member.name })} />
+                  : <TeamSilhouette label={dict.team.noPhoto} />}</div>
+                <div className="team-profile-copy">
+                  <p className="team-role">{member.role}</p>
+                  <h4 {...authoredTitleProps(member.name)}>{member.name}</h4>
+                  {member.credentials && <p className="team-credentials">{member.credentials}</p>}
+                  {member.units.length > 0 && <ul className="team-units" aria-label={dict.units.label}>{member.units.map((unit) => <li key={unit} data-unit={unit}>{dict.units[unit]}</li>)}</ul>}
+                </div>
               </>;
 
-              return <article className="team-profile" key={member.name}>
+              return <article className="team-profile" key={member.name} data-units={member.units.join(" ")}>
                 {profile ? <Link className="team-profile-card-link" href={localePath(active, `about/${profile.slug}`)} aria-label={member.name}>{content}</Link> : content}
               </article>;
             })}

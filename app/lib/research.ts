@@ -3,7 +3,7 @@ import { CACHE_TAGS } from "./cache-tags";
 import { researchCoverPath } from "./research-cover";
 import { getSupabaseServerClient } from "../../lib/supabase/server";
 import { noteDegradedRead } from "../../lib/render-health";
-import { TEAM_GROUPS } from "./team";
+import { PORTRAIT_MEMBERS } from "./team";
 
 /**
  * Server-side research reads.
@@ -43,7 +43,10 @@ export type Publication = {
   media?: { publicUrl: string; altText?: string; caption?: string }[];
 };
 
-const STAFF = TEAM_GROUPS.flatMap((group) => group.members);
+// Only members with a full name and portrait are matched to paper authors: a
+// roster entry that is a first name alone ("Dr. Mohammed") would claim any
+// author who shares it.
+const STAFF = PORTRAIT_MEMBERS;
 const STAFF_NAME_ALIASES: Record<string, string> = {
   "aras jamal qadir": "Aras J. Qaradaxy",
   "aras j qaradakhy": "Aras J. Qaradaxy",
