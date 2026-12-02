@@ -64,3 +64,24 @@ window (tail + GraphQL, 11:00 UTC hour). Re-measure them with 15 s spacing.
   (`refreshInBackground`), so with a 60 s fresh window and ~2 requests a minute across the whole
   site, nearly every page view costs a full render.
 - `/en/library` is the heaviest page; the case and topic pages also load the whole catalogue.
+
+## After the units launch (PR #17, live 12:08 UTC; migrations 0031 and 0032 applied)
+
+Production, 12:10–12:15 UTC, 15 s apart. Render = a unique query string forcing a full render.
+
+| Route | Plain visit | Render 1 | Render 2 | Baseline renders |
+|---|---|---|---|---|
+| `/en/breast` (new) | 51 (STALE) | 38 | 64 | bar: ≤ topic page (54 / 45) |
+| `/ar/breast` (new) | 40 (STALE) | 52 | 40 | |
+| `/en/pilonidal` (new) | 0 (HIT) | 95 | 43 | |
+| `/en/research` | 85 (STALE) | 98 | 100 | 92 / 76 |
+| `/en/library` | 93 (STALE) | 154 | 117 | 99 / 119 |
+| `/en/topics/thyroid-parathyroid` | 53 (MISS) | 1102 | 1102 | 54 / 45 |
+
+- Two samples per route are inside the spread single renders show between isolates; `/en/library`
+  (+24% on the mean) and `/en/pilonidal` (one 95 ms cold render) need a quieter re-measure before
+  the bar can be called met or missed.
+- The last three requests hit the burst ceiling: the probe ran right after a deploy, while every
+  cached page was re-rendering for the new version. All three 1102s (GraphQL, 12:00 UTC hour) were
+  the probe's own; tail saw 45 real requests and no failures. Measure at least an hour after a
+  deploy next time.

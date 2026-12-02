@@ -11,7 +11,7 @@ import { authoredTitleProps, isLocale, localePath, type Locale } from "../lib/i1
 import { getDictionary, type Dictionary } from "../lib/dictionaries";
 import { FEATURED_TOPICS } from "../lib/topics";
 import { getPublicEvents, eventDateRange, localizeFallbackEvent } from "../lib/events";
-import { getLocalizedTeamGroups } from "../lib/team";
+import { featuredTeamMembers, getLocalizedTeamGroups } from "../lib/team";
 import { getNewsItems, localizedText, newsDate, newsItemShape } from "../lib/news";
 import { getResearches } from "../lib/research";
 import { profileForMember } from "../lib/team-profiles";
@@ -49,7 +49,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const publicationYear = new Intl.NumberFormat(active, { useGrouping: false });
   const pinnedNews = news.find((item) => item.pinned);
   const latestNews = news.slice(0, 2);
-  const featuredTeam = getLocalizedTeamGroups(dict.team)[0].members.slice(0, 3);
+  const featuredTeam = featuredTeamMembers(getLocalizedTeamGroups(dict.team));
   const founder = profileForMember(featuredTeam[0].name);
 
   return (

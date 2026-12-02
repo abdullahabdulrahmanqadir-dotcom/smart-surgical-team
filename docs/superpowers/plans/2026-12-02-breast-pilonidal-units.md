@@ -629,3 +629,38 @@ interview covers it separately: the unit must not become a recolour of Breast.
 - Moving case URLs under `/breast/...`.
 - The Cloudflare zone Browser Cache TTL change (owner declined 2026-11-24).
 - Upgrading to Workers Paid (the owner's choice; this plan does not depend on it).
+
+---
+
+## Status log
+
+### 2026-12-02: launched (PR #17, merged `1acf2db`, live 12:08 UTC)
+
+- **Live:** `/breast`, `/pilonidal` (en + ar) with each unit's research, subject index and cases;
+  research unit chips; unit tabs in the header utility bar and phone menu; footer and sitemap
+  links; unit inks; unit-scoped case listings; Admin topic menu grouped by unit.
+- **Database:** migrations 0031 (unit case topics) and 0032 (Pilonidal research topic, 10 papers
+  moved; rollback in `supabase/rollbacks/`) applied after the deploy and verified through the API:
+  research is now 69 Head & Neck, 41 Breast, 10 Pilonidal.
+- **CPU after launch:** new pages render in 38–95 ms, like topic pages; see
+  `docs/project/cpu-baseline-2026-12-02.md`. A probe right after the deploy hit the burst ceiling
+  (3 × 1102, all its own). Never probe within an hour of a deploy.
+- **Not yet:** unit images (D5), quiet CPU re-measure of `/library` and `/pilonidal`, Arabic review
+  of the new copy by the team, migration `0030_collaborators` (on main, never applied).
+
+### 2026-12-02 (later): staff by unit, in progress on `feature/staff-units` (committed, not pushed)
+
+- Roster rebuilt from the owner's list: Leadership, Head & Neck Surgeons, Breast Surgeons,
+  Specialist Contributors, Clinic Teams, Research Team, Nursing. Each person appears once, with
+  every role they hold, and a `units` list (empty = works across the whole team).
+- Members without an approved photo show a silhouette (owner's decision; replaces the old
+  "portrait or not shown" rule). Hardi M. Zahir and Imad S. Sedeeq are shown again (listed as
+  Head & Neck surgeons). Aras J. Qaradaxy kept although not on the list.
+- Staff page: unit chips (state in `#breast` etc.), small unit tags on cards. Only portrait members
+  are matched to paper authors or emitted as schema.org Person entities.
+- **Assumptions to confirm with the owner:** "Seema"/"Sima" and "Daroo"/"Daru" are one person each
+  (shown as Sima, Daru); "Dr. Emad" is the existing Imad S. Sedeeq and "Dr. Emad Sadraldeen" a
+  second person; Dr. Rebaz (oncologist) is a different person from Dr. Rebaz Omer Muhammed.
+  Specialists, pure research staff and nurses are tagged to no unit (shown under every filter).
+- **Still to do before shipping:** local visual check (desktop, phone, dark, RTL), full `npm test`,
+  PR. Then: full names, credentials and photos for the people shown with first names only.

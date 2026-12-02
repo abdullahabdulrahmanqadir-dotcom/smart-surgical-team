@@ -12,7 +12,7 @@ import { authoredTitleProps, isLocale, localePath, type Locale } from "../../../
 import { getResearches, staffMemberFor } from "../../../lib/research";
 import { pageMetadata } from "../../../lib/seo";
 import { profilePageJsonLd } from "../../../lib/structured-data";
-import { TEAM_GROUPS, getLocalizedTeamGroups } from "../../../lib/team";
+import { PORTRAIT_MEMBERS, getLocalizedTeamGroups } from "../../../lib/team";
 import { getTeamProfile } from "../../../lib/team-profiles";
 
 type Params = { locale: string; slug: string };
@@ -22,7 +22,7 @@ type Params = { locale: string; slug: string };
 
 function resolve(locale: Locale, slug: string) {
   const profile = getTeamProfile(slug);
-  const member = profile && TEAM_GROUPS.flatMap((group) => group.members).find((candidate) => candidate.name === profile.memberName);
+  const member = profile && PORTRAIT_MEMBERS.find((candidate) => candidate.name === profile.memberName);
   if (!profile || !member) return null;
   const dict = getDictionary(locale);
   // The roster copy the About page shows, for role and credentials in this locale.

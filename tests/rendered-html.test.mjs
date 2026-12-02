@@ -132,10 +132,19 @@ test("renders the public staff directory with its local portraits", async () => 
   }
 
   // These people remain in TEAM_GROUPS for author matching, but were
-  // deliberately removed from the public About roster.
-  for (const name of ["Hardi M. Zahir", "Imad S. Sedeeq", "Kaihan A. Najar", "Ahmad L. Ali"]) {
+  // deliberately removed from the public About roster (2026-08-16). Hardi M.
+  // Zahir and Imad S. Sedeeq were hidden then too; the owner's 2026-12-02
+  // roster lists both as current Head & Neck surgeons, so they are shown again.
+  for (const name of ["Kaihan A. Najar", "Ahmad L. Ali"]) {
     assert.ok(!html.includes(name), `${name} should remain hidden from the public directory`);
   }
+  for (const name of ["Hardi M. Zahir", "Imad S. Sedeeq"]) {
+    assert.ok(html.includes(name), `${name} is on the 2026-12-02 roster and should be shown`);
+  }
+
+  // Members without an approved photo show a silhouette, not a broken image.
+  assert.ok(html.includes("Dr. Halkawt"), "roster members without a photo should still be listed");
+  assert.match(html, /class="team-silhouette"/);
 });
 
 test("account deletion requires an authenticated session", async () => {
