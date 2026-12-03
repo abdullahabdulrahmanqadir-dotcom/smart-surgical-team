@@ -451,6 +451,26 @@ test("unpublished topic groups are not reachable on the public site", async () =
   assert.equal(response.status, 404);
 });
 
+test("the home events column never shows an empty calendar while the Breast Summit is ahead", async () => {
+  // The seeded events are all past, so this exercises the summit stand-in.
+  for (const locale of ["en", "ar"]) {
+    const html = await (await fetchPath(`/${locale}`)).text();
+    // Matched on the markup, not the text: every page still serialises the
+    // whole dictionary into its RSC payload, empty-state string included.
+    assert.doesNotMatch(html, /class="editorial-empty"/);
+    const events = html.match(/<ul class="editorial-update-list editorial-event-list">[\s\S]*?<\/ul>/)?.[0] ?? "";
+    assert.match(events, new RegExp(`href="/${locale}/breast-summit"`));
+    assert.match(events, locale === "ar" ? /قمة الشرق الأوسط الثانية لأمراض الثدي/ : /Second Middle East Breast Summit/);
+    assert.match(events, /Smart Health Tower/);
+  }
+});
+
+test("the home stats line keeps its three facts", async () => {
+  const html = await (await fetchPath("/en")).text();
+  const row = html.match(/<ul class="editorial-credentials">[\s\S]*?<\/ul>/)?.[0] ?? "";
+  for (const fact of [/15,000\+ operations/, /200\+ published papers/, /Host of the Middle East Thyroid Summit/]) assert.match(row, fact);
+});
+
 test("events hub and its two initial records are available in every locale", async () => {
   for (const locale of ["en", "ar"]) {
     const hub = await fetchPath(`/${locale}/events`);

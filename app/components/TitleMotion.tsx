@@ -58,6 +58,26 @@ function getServerMotionAllowed(): boolean {
  * heading element and unbroken text string, preserving HTML tests, SEO,
  * copy-paste and Arabic letter joins with zero layout shift.
  */
+const RTL_SCRIPT = /[֐-ࣿיִ-﷿ﹰ-﻿]/;
+
+/**
+ * The words that animate one by one. Each becomes an inline-block, and the
+ * bidi algorithm treats inline-blocks as neutral objects, so in an Arabic
+ * heading a run of Latin words ("Smart Surgical Team") was laid out right to
+ * left as separate boxes and read "Team Surgical Smart". In mixed-direction
+ * text a run of left-to-right words therefore moves as one unit.
+ */
+function motionWords(text: string): string[] {
+  const tokens = text.split(/\s+/).filter(Boolean);
+  if (!RTL_SCRIPT.test(text)) return tokens;
+  return tokens.reduce<string[]>((units, word) => {
+    const last = units[units.length - 1];
+    if (last !== undefined && !RTL_SCRIPT.test(word) && !RTL_SCRIPT.test(last)) units[units.length - 1] = `${last} ${word}`;
+    else units.push(word);
+    return units;
+  }, []);
+}
+
 export default function TitleMotion({
   as: Tag = "h2",
   text,
@@ -105,8 +125,12 @@ export default function TitleMotion({
       return () => window.cancelAnimationFrame(frame);
     }
 
+    // Anything already in view or scrolled past plays at once. A heading above
+    // the viewport (fast scroll before hydration, an anchor link, a restored
+    // back-navigation position) used to wait for an intersection that never
+    // came, and stayed invisible.
     const bounds = node.getBoundingClientRect();
-    if (bounds.top < window.innerHeight * 0.96 && bounds.bottom > 0) {
+    if (bounds.top < window.innerHeight * 0.96) {
       const frame = window.requestAnimationFrame(() => setStarted(true));
       return () => window.cancelAnimationFrame(frame);
     }
@@ -123,7 +147,9 @@ export default function TitleMotion({
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) reveal();
       },
-      { rootMargin: "0px 0px -4%", threshold: 0.05 },
+      // The huge top margin counts everything above the viewport as seen, so a
+      // jump past a heading (End key, anchor) still reveals it.
+      { rootMargin: "100000px 0px -4% 0px", threshold: 0.05 },
     );
     observer.observe(node);
 
@@ -143,7 +169,7 @@ export default function TitleMotion({
   const defaults = VARIANT_DEFAULTS[variant];
   const resolvedStep = stepMs ?? defaults.stepMs;
   const resolvedDuration = wordDurationMs ?? defaults.wordDurationMs;
-  const words = text.split(/\s+/).filter(Boolean);
+  const words = motionWords(text);
   const totalMs = delayMs + Math.max(words.length - 1, 0) * resolvedStep + resolvedDuration;
   const classes = [
     className,
