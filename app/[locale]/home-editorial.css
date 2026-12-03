@@ -190,6 +190,7 @@
 .editorial-empty { color: var(--text-muted); font-size: var(--step--1); }
 .editorial-update-group h3 { font-size: var(--step-0); }
 .editorial-update-list li { margin-block: .55rem .85rem; overflow-wrap: anywhere; }
+.editorial-update-list .editorial-event-detail { margin-block-start: .2rem; }
 .editorial-empty { margin-block-start: .35rem; }
 .editorial-home .text-link { min-height: 44px; }
 
@@ -233,16 +234,32 @@
   object-position: center top;
 }
 
+/* The team's three standing facts close the page as a ruled colophon line:
+   set in the display serif at reading size, not as a metrics strip, so they
+   read with the journal rather than like a dashboard. */
 .editorial-credentials {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-  gap: .5rem 1.5rem;
-  margin-block-start: 1.4rem;
-  padding-block-start: .9rem;
-  border-block-start: 1px solid var(--line);
-  color: var(--text-muted);
-  font-size: var(--step--1);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-block-start: clamp(2rem, 4vw, 3rem);
+  padding: 0;
+  border-block: 1px solid var(--line-strong);
+  list-style: none;
 }
+
+.editorial-credentials li {
+  padding-block: clamp(1rem, 2.4vw, 1.5rem);
+  padding-inline: clamp(1rem, 2.5vw, 1.75rem);
+  color: var(--text);
+  font-family: var(--editorial-display);
+  font-size: var(--step-3);
+  font-weight: 500;
+  line-height: 1.3;
+  font-variant-numeric: lining-nums;
+  text-wrap: balance;
+}
+
+.editorial-credentials li:first-child { padding-inline-start: 0; }
+.editorial-credentials li + li { border-inline-start: 1px solid var(--line); }
 
 @media (max-width: 740px) {
   .editorial-hero,
@@ -261,6 +278,9 @@
     border-block-start: 1px solid var(--line);
   }
   .editorial-plate { width: min(100%, 24rem); }
+  .editorial-credentials { grid-template-columns: minmax(0, 1fr); }
+  .editorial-credentials li { padding-inline: 0; font-size: var(--step-2); }
+  .editorial-credentials li + li { border-inline-start: 0; border-block-start: 1px solid var(--line); }
   .editorial-topics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .editorial-announcement .news-banner-link {
     display: grid;
