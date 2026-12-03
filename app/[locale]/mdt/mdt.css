@@ -64,13 +64,13 @@
   content: "";
   width: clamp(1.5rem, 6vw, 4.5rem);
   height: 2px;
-  border-radius: 2px;
+  border-radius: var(--radius-xs);
   background: var(--accent);
   transform-origin: left;
 }
 [dir="rtl"] .mdt-dept-name::after { transform-origin: right; }
 
-.mdt-page .ask-intro h1 { font-size: clamp(2.3rem, 5vw, 3.9rem); text-wrap: balance; }
+.mdt-page .ask-intro h1 { font-size: var(--text-display); text-wrap: balance; }
 .mdt-page .ask-intro .mdt-lede { max-width: 52ch; margin-block-start: 1rem; }
 
 .mdt-cta { min-height: 48px; margin-block-start: 1.6rem; padding-inline: 1.4rem; }
@@ -289,7 +289,7 @@
 
 /* --- Section heads ------------------------------------------------------ */
 
-.mdt-section-head h2 { margin: 0; font-family: var(--editorial-display); font-size: clamp(1.6rem, 3vw, 2.25rem); font-weight: 500; line-height: 1.2; }
+.mdt-section-head h2 { margin: 0; font-family: var(--editorial-display); font-size: var(--text-headline); font-weight: 500; line-height: 1.2; }
 .mdt-section-head p { max-width: 60ch; margin-block-start: .5rem; color: var(--text-muted); line-height: 1.65; }
 
 /* --- How it works ------------------------------------------------------- */
@@ -330,7 +330,7 @@
   place-items: center;
   min-width: 1.35rem;
   height: 1.35rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--accent);
   color: var(--surface);
   font-size: .72rem;
@@ -348,7 +348,7 @@
   inset-inline-start: calc(50% + var(--mdt-marker) / 2 + .75rem);
   inset-inline-end: calc(-1 * var(--mdt-step-gap) - 50% + var(--mdt-marker) / 2 + .75rem);
   height: 2px;
-  border-radius: 2px;
+  border-radius: var(--radius-xs);
   background: color-mix(in srgb, var(--primary) 55%, var(--line));
   transform-origin: left;
   transition: transform 900ms var(--mdt-ease) calc(var(--reveal-delay, 0ms) + 350ms);
@@ -383,7 +383,7 @@ html[data-motion-ready="true"] .mdt-step[data-scroll-reveal]:not(.is-revealed)::
   inset-block-end: 0;
   inset-inline: 0;
   height: 2px;
-  border-radius: 2px;
+  border-radius: var(--radius-xs);
   background: linear-gradient(90deg, var(--primary) 0%, color-mix(in srgb, var(--primary) 35%, var(--line)) 45%, transparent 100%);
   transform-origin: left;
 }
@@ -417,7 +417,7 @@ html[data-motion-ready="true"] .mdt-page .mdt-section-head[data-scroll-reveal] {
   width: 2px;
   height: .84em;
   margin-inline-start: .14em;
-  border-radius: 2px;
+  border-radius: var(--radius-xs);
   background: var(--primary);
   vertical-align: -.08em;
   opacity: 0;

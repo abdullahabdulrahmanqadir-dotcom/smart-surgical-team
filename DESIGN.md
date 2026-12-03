@@ -26,16 +26,22 @@ colors:
 typography:
   display:
     fontFamily: "Literata, Georgia, 'Times New Roman', serif"
-    fontSize: "clamp(2.3rem, 4.4vw, 3.4rem)"
+    fontSize: "clamp(2rem, 4.3vw, 3.5rem)"
     fontWeight: 400
     lineHeight: 1.08
     letterSpacing: "-0.035em"
   headline:
     fontFamily: "Literata, Georgia, serif"
-    fontSize: "clamp(1.3rem, 2.4vw, 1.75rem)"
+    fontSize: "clamp(1.65rem, 3vw, 2.4rem)"
     fontWeight: 500
     lineHeight: 1.15
     letterSpacing: "-0.025em"
+  subhead:
+    fontFamily: "Literata, Georgia, serif"
+    fontSize: "clamp(1.3rem, 2.4vw, 1.75rem)"
+    fontWeight: 500
+    lineHeight: 1.2
+    letterSpacing: "-0.02em"
   title:
     fontFamily: "Inter, 'Segoe UI', system-ui, sans-serif"
     fontSize: "1.266rem"
@@ -44,7 +50,7 @@ typography:
     letterSpacing: "-0.02em"
   body:
     fontFamily: "Inter, 'Segoe UI', system-ui, sans-serif"
-    fontSize: "1rem"
+    fontSize: "1.0625rem"
     fontWeight: 400
     lineHeight: 1.7
     letterSpacing: "-0.005em"
@@ -55,11 +61,10 @@ typography:
     lineHeight: 1.4
     letterSpacing: "0.08em"
 rounded:
+  xs: "3px"
   sm: "8px"
-  md: "8px"
   lg: "14px"
-  xl: "14px"
-  pill: "99px"
+  pill: "999px"
 spacing:
   xs: "4px"
   sm: "8px"
@@ -95,7 +100,7 @@ components:
   card:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.text}"
-    rounded: "{rounded.md}"
+    rounded: "{rounded.sm}"
     padding: "1.1rem 1.15rem"
   input:
     backgroundColor: "{colors.surface}"
@@ -222,13 +227,18 @@ self-hosted at build time via `next/font` — no runtime request leaves the site
 
 ### Hierarchy
 
-- **Display** (400, `clamp(2.3rem, 4.4vw, 3.4rem)`, 1.08, `-0.035em`): page
-  titles and hero headlines. One per page, `text-wrap: balance`.
-- **Headline** (500, `clamp(1.3rem, 2.4vw, 1.75rem)`, 1.15): section headings.
+- **Display** (400, `--text-display` = `clamp(2rem, 4.3vw, 3.5rem)`, 32→56px,
+  1.08, `-0.035em`): the page's h1. One per page, `text-wrap: balance`. The
+  About statement is the only other display-size line. The Breast Summit hero is
+  a campaign page and keeps its own larger title.
+- **Headline** (500, `--text-headline` = `clamp(1.65rem, 3vw, 2.4rem)`, 26→38px,
+  1.15): section h2s and form-card titles.
+- **Subhead** (500, `--text-subhead` = `clamp(1.3rem, 2.4vw, 1.75rem)`, 21→28px):
+  sub-sections, sidebar, panel and dialog titles.
 - **Title** (700, `--step-2` / 1.266rem, 1.45): card and list-item titles. Set in
   the **body** face, not the serif — the serif is the page's own voice; cards are
   content.
-- **Body** (400, `--step-0` / 1rem, 1.7): reading prose. Measure 58–65ch.
+- **Body** (400, `--step-0` / 1.0625rem, 1.7): reading prose. Measure 58–65ch.
 - **Label** (750, `--step--2` / 0.79rem, `+0.08em`, uppercase): eyebrows, kind
   tags, metadata keys, `dt` elements.
 
@@ -242,6 +252,11 @@ The scale is a 1.125 ratio from a 16px base, exposed as `--step--2` through
 (16px), and no label below `--step--2` (12.6px). A rule that needs a size
 reaches for a step; it does not invent a number. The scale exists precisely
 because 335 ad-hoc font sizes had drifted, 67 of them below the prose floor.
+Headings follow the same rule with the three `--text-*` roles. Text between
+two steps rounds **up** if people read it (prose, titles) and down only for UI
+chrome. The literal sizes left are deliberate: digits and initials in fixed
+circles, the brand lockup, glyph buttons, numerals used as art, and
+container-query labels.
 
 **The No-Tracking-In-Arabic Rule.** Never write a literal `letter-spacing`. Use
 the `--tracking-*` tokens, all of which collapse to `0` under `[dir="rtl"]`, and
@@ -313,10 +328,13 @@ grey.
 
 ## Shapes
 
-Paper, not app chrome. Radii are small and few: `8px` (`--radius-sm` /
-`--radius-md`) for buttons, inputs, tags and cards; `14px` (`--radius-lg` /
-`--radius-xl`) for large panels and hero-scale containers; `99px` for pills
-(eyebrows, chips, meters). Nothing is a circle except an avatar or a status dot.
+Paper, not app chrome. Radii are small and few: `8px` (`--radius-sm`) for
+buttons, inputs, tags and cards; `14px` (`--radius-lg`) for large panels and
+hero-scale containers; `--radius-pill` for pills (eyebrows, chips, meters);
+`3px` (`--radius-xs`) only for carets, focus rings and tiny overlay tags.
+Nothing is a circle except an avatar, a status dot or a numbered step. A radius
+is always one of these four tokens; the only literals are the organic outline
+shapes below.
 
 Borders are the signature: exactly `1px`, in `--line` for division and
 `--line-strong` for anything interactive, warming to `color-mix(in srgb,
@@ -332,7 +350,7 @@ thumbnails, `1/1` only for portraits.
 
 ### Buttons
 
-- **Shape:** gently rounded (8px, `--radius-sm`; `--radius-md` at `.btn-lg`), with
+- **Shape:** gently rounded (8px, `--radius-sm`), with
   a `1px` transparent border so every variant shares the same box.
 - **Primary:** Journal Teal ground, white text, teal-tinted glow (`0 6px 16px
   var(--primary-ring)`), `0.6rem 1rem` padding at 600 weight; `0.85rem 1.35rem`
@@ -350,14 +368,14 @@ thumbnails, `1/1` only for portraits.
 - **Kind tag:** Aqua Wash ground, Journal Teal text, uppercase label at 750 weight
   with `--tracking-label`, `8px` radius, `0.26rem 0.5rem`. Names a content type
   (case, poster, paper, news).
-- **Eyebrow:** a full pill (99px) on paper white with a `--line` border, a
+- **Eyebrow:** a full pill (`--radius-pill`) on paper white with a `--line` border, a
   Hairline shadow, and a teal icon — a section's kicker, above its headline.
 - **Filter chips:** unselected reads as an outline button; selected fills with
   `--primary-soft` and teal text. Filters never use copper.
 
 ### Cards / Containers
 
-- **Corner Style:** 8px (`--radius-md`); 14px for a panel that carries a whole
+- **Corner Style:** 8px (`--radius-sm`); 14px (`--radius-lg`) for a panel that carries a whole
   section.
 - **Background:** `--surface` on an `--bg` or `--bg-muted` ground; `--surface-2`
   when the card is deliberately recessed.

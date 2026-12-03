@@ -382,7 +382,7 @@ html[data-motion-ready="true"] .summit-page [data-scroll-reveal].is-revealed {
   margin: 0;
   color: var(--text);
   font-family: var(--editorial-display);
-  font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+  font-size: var(--text-headline);
   font-weight: 500;
   line-height: 1.15;
 }
@@ -477,7 +477,7 @@ html[data-motion-ready="true"] .summit-page [data-scroll-reveal].is-revealed {
   gap: .75rem;
   padding: .85rem .95rem;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   background: var(--surface);
 }
 .summit-format-icon {
@@ -486,7 +486,7 @@ html[data-motion-ready="true"] .summit-page [data-scroll-reveal].is-revealed {
   flex: none;
   width: 2.1rem;
   height: 2.1rem;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   background: var(--primary-soft);
   color: var(--primary);
 }
@@ -515,7 +515,7 @@ html[data-motion-ready="true"] .summit-page [data-scroll-reveal].is-revealed {
   gap: .6rem;
   padding: .72rem .9rem;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   background: var(--surface);
   color: var(--text);
   font-size: var(--step--1);
@@ -563,7 +563,7 @@ html[data-motion-ready="true"] .summit-page [data-scroll-reveal].is-revealed {
   width: 2.15rem;
   height: 2.15rem;
   border: 1px solid color-mix(in srgb, var(--primary) 34%, var(--line));
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--primary-soft);
   color: var(--primary);
   font-size: var(--step--1);
@@ -655,7 +655,7 @@ html[data-motion-ready="true"] .summit-page [data-scroll-reveal].is-revealed {
   aspect-ratio: 1;
   margin-block-end: .85rem;
   overflow: hidden;
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   background: var(--surface-2);
 }
 .summit-faculty-portrait img {
