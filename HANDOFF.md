@@ -1,10 +1,24 @@
 # Handoff — Smart Surgical Team website
 
-**Updated:** 2026-08-24
+**Updated:** 2026-12-03
 **Read this first.** It supersedes the old paused-Topics notes in this file and
 the stale Phase 1a status text in `docs/project/BUILD_PLAN.md`.
 
-**Latest work:** The launch SEO sequence is paused after sitemap and Google
+**Latest work (2026-12-03): UI/UX polish, phases 1–3 merged and live.**
+
+| Phase | PR | What landed |
+|---|---|---|
+| 1 Homepage | #22 | Events column shows real upcoming events, else the Breast Summit until it closes, else the block hides and news takes four rows; stats line restyled; one heading motion (`curtain`) on home; `TitleMotion` reveals headings already scrolled past and keeps Latin words in order inside Arabic headings. |
+| 2 Accessibility floor | #23 | No public label below `--step--2` (12.6px); every target ≥24px, 44px on touch pointers; map row focus ring; map footnote contrast; unit stripes replaced by the ink dot + tinted border; team card top bars removed; no bounce easing or geometry transitions. Rules recorded in `DESIGN.md`. |
+| 3 Payload | #24 | The client header took the whole dictionary (~55 KB, serialised 3× per page). `SiteHeader.tsx` is now a server wrapper passing `headerDict(dict)` (~1.2 KB) to `SiteHeaderClient.tsx`. A new header string must be added to `HeaderDict`/`headerDict()` in `app/lib/dictionaries/index.ts`. |
+
+Still to do from the same plan: **Phase 4** token consolidation (the detector
+reports ~600 literal values off the token scale, most in `globals.css`) and
+**Phase 5** per-page reviews. Parked by the owner: the team-filter rework (do
+not resume unless asked). Open decision: `/library` ships ~54 KB of full case
+text for client-side search.
+
+**Earlier:** the launch SEO sequence is paused after sitemap and Google
 Analytics setup. Read `docs/project/SEO_LAUNCH_HANDOFF.md` before resuming it.
 
 ## 1. Project at a glance
@@ -630,14 +644,16 @@ Phase 1a is therefore cleared to merge to `main`. Remember that merging to
 
 ## 8. Non-negotiable content and accessibility constraints
 
-- No breast content.
+- Breast content is in scope since 2026-09-05 (Breast research topic, then the
+  Breast unit, live 2026-12-02). The old "no breast content" rule is retired.
 - Never present total laryngectomy as an SST procedure or featured item.
 - Do not invent lesson counts, patient outcomes, biographies, media links,
   surgical-video destinations or clinical claims.
 - Use logical CSS properties for bidirectional layout and the existing tracking
   tokens. Do not hardcode letter-spacing: Arabic script needs joined letters.
-- Preserve visible focus states, native labels for form controls, 44px touch
-  targets where practical and `prefers-reduced-motion` support.
+- Preserve visible focus states, native labels for form controls and
+  `prefers-reduced-motion` support. Targets: at least 24px everywhere, 44px under
+  `@media (pointer: coarse)`. Labels: never below `--step--2` (12.6px).
 - Teal remains the primary interactive colour. Supporting palette colours are
   decorative/contextual, never the sole carrier of meaning.
 

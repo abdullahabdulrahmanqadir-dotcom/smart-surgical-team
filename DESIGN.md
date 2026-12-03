@@ -390,11 +390,21 @@ thumbnails, `1/1` only for portraits.
 - **Header:** sticky, `72px`, an 88% ivory wash with `blur(12px)` and a `1px
   --line` bottom edge — content scrolls under it legibly in both themes.
 - **Brand:** mark plus a two-line lockup — name at 700/0.98rem with snug
-  tracking, the tagline beneath at 0.7rem in Soft Brown with tracking reset to 0.
+  tracking, the tagline beneath at `--step--2` in Soft Brown with tracking reset to 0.
 - **Links:** body face, muted at rest, teal on hover and when active. The active
   route is teal text, not a filled pill.
 - **Mobile:** the nav collapses behind an icon button; the language switcher and
   theme toggle stay visible, because the switcher must never be hidden.
+
+### Unit Marks
+
+A unit (Head & Neck, Breast, Pilonidal Sinus) is identified by its ink, carried
+as `--primary` (or `--unit-ink` on unit pages) through `data-unit`. The mark is
+an **ink dot** — a `.5rem` circle before the unit's name — plus a **1px border
+tinted** `color-mix(in srgb, <ink> 35%, var(--line))`, warming to 60% on hover.
+Used in the units menu, the homepage unit doors, the `/breast` summit card and
+the unit surgeons panel. Coloured side or top stripes were retired 2026-12-03,
+team cards included.
 
 ### Signature: Generated Research Cover
 
@@ -416,6 +426,11 @@ picture": set the type instead.
   warm the border on hover rather than filling the element.
 - **Do** give every interactive element a visible `focus-visible` state — `3px
   solid var(--primary-ring)` at `3px` offset is the house ring.
+- **Do** give every link and button a target of at least 24px (WCAG 2.2 AA),
+  and 44px under `@media (pointer: coarse)`. Grow an inline link's hit area with
+  `padding-block` cancelled by an equal negative `margin-block`, so nothing
+  around it moves. The shared rules sit in the "Target floor" block at the end
+  of `globals.css`.
 - **Do** wrap every transition and transform in a `prefers-reduced-motion:
   reduce` opt-out; the motion dial is 3/10.
 - **Do** define both themes. `[data-theme="dark"]` redefines the same variables;
@@ -439,6 +454,11 @@ picture": set the type instead.
   heights to it.
 - **Don't** introduce a fifth radius, a fourth shadow, or a hardcoded hex. The
   token set is the vocabulary.
-- **Don't** set public reading prose below 16px or a label below 12.6px.
+- **Don't** set public reading prose below 16px or a label below 12.6px. The
+  only exceptions are digits or initials inside a fixed-size circle.
+- **Don't** mark a card with a coloured side or top stripe; use the unit mark.
+- **Don't** use bounce or elastic easing, or animate `width`, `padding` or
+  `margin`. Ease out (`cubic-bezier(.25, 1, .5, 1)`), and move with
+  `transform`, `opacity` or a `box-shadow` bleed.
 - **Don't** claim outcomes, statistics, testimonials or certificates in a
   layout — they do not exist and must not be implied.
