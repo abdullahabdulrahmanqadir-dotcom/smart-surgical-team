@@ -522,6 +522,7 @@
   background: color-mix(in srgb, var(--primary-soft) 72%, transparent);
   outline: none;
 }
+.cmap-country-row:focus-visible { box-shadow: inset 0 0 0 2px var(--primary); }
 .cmap-country-row.is-active {
   background: var(--primary-soft);
   border-inline-start-color: var(--primary);
@@ -553,7 +554,7 @@
   height: 100%;
   border-radius: 99px;
   background: color-mix(in srgb, var(--primary) 68%, transparent);
-  transition: width 260ms var(--cmap-ease), background-color 160ms ease;
+  transition: background-color 160ms ease;
 }
 .cmap-country-row.is-top .cmap-country-bar i,
 .cmap-country-row.is-active .cmap-country-bar i {
@@ -642,7 +643,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   color: var(--text-muted);
-  font-size: .78rem;
+  font-size: var(--step--2);
   line-height: 1.25;
 }
 .cmap-hub-row-tag {
@@ -652,7 +653,7 @@
   border-radius: 99px;
   background: var(--primary-soft);
   color: var(--primary);
-  font-size: .7rem;
+  font-size: var(--step--2);
   font-weight: 700;
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
@@ -693,8 +694,8 @@
 }
 .cmap-panel-foot p {
   margin: 0;
-  color: var(--text-soft);
-  font-size: .78rem;
+  color: var(--text-muted);
+  font-size: var(--step--2);
   line-height: 1.45;
 }
 
@@ -879,7 +880,7 @@
     inset-inline-start: .45rem;
     padding: .28rem .58rem;
     gap: .35rem .72rem;
-    font-size: .72rem;
+    font-size: var(--step--2);
   }
   .cmap-panel,
   .cmap-table-wrap {
@@ -910,3 +911,7 @@
 
 .cmap [dir="auto"] { text-align: start; unicode-bidi: plaintext; }
 [dir="rtl"] .cmap [dir="auto"] { text-align: right; }
+
+@media (pointer: coarse) {
+  .cmap-controls button { width: 44px; height: 44px; }
+}

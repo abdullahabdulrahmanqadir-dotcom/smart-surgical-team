@@ -225,7 +225,7 @@
   border-radius: 50%;
   background: var(--primary);
   opacity: .72;
-  transition: opacity 200ms ease, scale 260ms cubic-bezier(.34, 1.56, .64, 1), box-shadow 260ms ease;
+  transition: opacity 200ms ease, scale 260ms cubic-bezier(.25, 1, .5, 1), box-shadow 260ms ease;
 }
 .mdt-specialty-list li:hover::before {
   opacity: 1;
@@ -259,7 +259,7 @@
     background-color 200ms ease,
     color 200ms ease,
     box-shadow 240ms ease,
-    transform 280ms cubic-bezier(.34, 1.56, .64, 1);
+    transform 280ms cubic-bezier(.25, 1, .5, 1);
 }
 .mdt-case-tags li:hover {
   border-color: var(--primary);
@@ -458,7 +458,7 @@ html[data-motion-ready="true"] .mdt-page .mdt-section-head[data-scroll-reveal] {
 
   .mdt-case-tags li {
     animation:
-      mdt-tag-in 540ms cubic-bezier(.34, 1.56, .64, 1) backwards,
+      mdt-tag-in 540ms cubic-bezier(.25, 1, .5, 1) backwards,
       mdt-tag-wave 4.8s ease-in-out infinite;
     animation-delay:
       calc(420ms + var(--idx, 0) * 55ms),
