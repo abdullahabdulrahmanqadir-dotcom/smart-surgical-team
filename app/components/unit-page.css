@@ -17,9 +17,8 @@
 .unit-surgeons {
   align-self: center;
   padding: 1rem 1.1rem 1.1rem;
-  border: 1px solid var(--line);
-  border-block-start: 3px solid var(--unit-ink);
-  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  border: 1px solid color-mix(in srgb, var(--unit-ink) 35%, var(--line));
+  border-radius: var(--radius-lg);
   background: var(--surface);
 }
 
@@ -293,14 +292,13 @@ a.unit-album:focus-visible { outline: 3px solid var(--primary-ring); outline-off
 }
 
 .unit-summit {
-  border-inline-start: 3px solid var(--unit-ink);
-  border-start-start-radius: 0;
-  border-end-start-radius: 0;
+  border-color: color-mix(in srgb, var(--unit-ink) 35%, var(--line));
   text-decoration: none;
   transition: border-color .22s ease, box-shadow .22s ease;
 }
 
-.unit-summit:hover { box-shadow: var(--shadow-md); }
+.unit-summit:hover { border-color: color-mix(in srgb, var(--unit-ink) 60%, var(--line)); box-shadow: var(--shadow-md); }
+.unit-summit strong::before { content: ""; display: inline-block; inline-size: .5rem; block-size: .5rem; margin-inline-end: .5rem; border-radius: 50%; background: var(--unit-ink); vertical-align: .12em; }
 .unit-summit:focus-visible { outline: 3px solid var(--primary-ring); outline-offset: 3px; }
 
 .unit-visit-label { color: var(--text-muted); font-size: var(--step--1); font-weight: 650; }

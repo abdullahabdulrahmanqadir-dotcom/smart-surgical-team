@@ -250,7 +250,7 @@
 
 /* Matches the card's other labels instead of a larger shouting line, and does
    not upper-case the Latin brand name inside Arabic. */
-.contact-social-section > p { color: var(--accent); font-size: .75rem; }
+.contact-social-section > p { color: var(--accent); font-size: var(--step--2); }
 [dir="rtl"] .contact-social-section > p { text-transform: none; }
 .contact-socials a { border: 1px solid var(--line-strong); color: var(--text); }
 .contact-socials a:hover { border-color: var(--primary); color: var(--primary); }
