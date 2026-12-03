@@ -46,6 +46,27 @@ export function getDictionary(locale: Locale): Dictionary {
   ) as Dictionary;
 }
 
+/** The slice of the dictionary the client header reads. Props of a client
+ *  component are serialised into every page, so the header gets only this,
+ *  not the whole dictionary (which was ~50 KB per copy, sent three times). */
+export type HeaderDict = {
+  brand: Pick<Dictionary["brand"], "name" | "location">;
+  header: Dictionary["header"];
+  nav: Dictionary["nav"];
+  units: Dictionary["units"];
+  mdt: Pick<Dictionary["mdt"], "kicker">;
+};
+
+export function headerDict(dict: Dictionary): HeaderDict {
+  return {
+    brand: { name: dict.brand.name, location: dict.brand.location },
+    header: dict.header,
+    nav: dict.nav,
+    units: dict.units,
+    mdt: { kicker: dict.mdt.kicker },
+  };
+}
+
 export function fill(template: string, values: Record<string, string | number>): string {
   return template.replace(/\{(\w+)\}/g, (match, key) => key in values ? String(values[key]) : match);
 }
