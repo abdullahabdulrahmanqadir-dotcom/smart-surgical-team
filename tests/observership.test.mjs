@@ -2,11 +2,13 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { PGlite } from "@electric-sql/pglite";
-import { ACTIONS, APPLICANT_NOTICES, CV_TYPES, SILENT_ACTIONS, validateApplicant, validateAction, certificateVerificationUrl } from "../app/lib/observership.ts";
+import { ACTIONS, APPLICANT_NOTICES, CV_LIMIT, CV_TYPES, SILENT_ACTIONS, validateApplicant, validateAction, certificateVerificationUrl } from "../app/lib/observership.ts";
+import { checkCv } from "../app/lib/observership-cv.ts";
 
 const migration = await readFile(new URL("../supabase/migrations/20261205120000_observership.sql", import.meta.url), "utf8");
 const guestMigration = await readFile(new URL("../supabase/migrations/20261205130000_observership_guests.sql", import.meta.url), "utf8");
 const singleSupervisorMigration = await readFile(new URL("../supabase/migrations/20261205140000_observership_single_supervisor.sql", import.meta.url), "utf8");
+const pdfOnlyMigration = await readFile(new URL("../supabase/migrations/20261205150000_observership_pdf_only.sql", import.meta.url), "utf8");
 const applicant = {
   firstName: "Demo", lastName: "Observer", role: "student", training: "Final year",
   specialty: "Surgical education", institution: "Example University", country: "Iraq",
@@ -41,6 +43,7 @@ async function bootstrap(db) {
   await db.exec(migration);
   await db.exec(guestMigration);
   await db.exec(singleSupervisorMigration);
+  await db.exec(pdfOnlyMigration);
 }
 
 test("every event the database marks for notice has an applicant email in both languages", () => {
@@ -127,6 +130,7 @@ test("private PostgreSQL admissions complete, issue, revoke, and protect an awar
   }
   assert.equal((await db.query("select public.observership_verification_allowed('sample') as allowed")).rows[0].allowed, false);
   assert.equal((await db.query("select public from storage.buckets")).rows[0].public, false);
+  assert.deepEqual((await db.query("select allowed_mime_types from storage.buckets")).rows[0].allowed_mime_types, ["application/pdf"]);
   await db.query("delete from auth.users where id = $1", [a]);
   assert.equal((await db.query("select count(*)::int as count from public.observership_applications where id = $1", [idA])).rows[0].count, 0);
   // Issued awards outlive the account, so a shared verification code still answers.
@@ -195,4 +199,23 @@ test("guest links are expiring and single-use, and guest applications are isolat
   await assert.rejects(db.query("select * from public.observership_guest_sessions"), /permission denied/);
   await assert.rejects(db.query("select public.observership_guest_identity('session-one')"), /permission denied/);
   await db.exec("reset role");
+});
+
+test("CV uploads accept plain PDFs only and refuse active content", () => {
+  const pdf = (body) => new TextEncoder().encode(`%PDF-1.7
+${body}
+trailer<</Root 1 0 R>>
+%%EOF
+`);
+  assert.deepEqual(Object.values(CV_TYPES), ["application/pdf"]);
+  assert.equal(checkCv(pdf("1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj /Font/Helvetica /JSON 1 /XFAx"), CV_TYPES.pdf), "ok");
+  for (const body of ["/OpenAction<</S/JavaScript/JS(app.alert(1))>>", "/AA<</O<</S/J#53 (x)>>>>", "/S /Launch /F(cmd.exe)",
+    "/Names<</EmbeddedFiles 3 0 R>>", "/Type/EmbeddedFile", "/RichMedia", "/AcroForm<</XFA 5 0 R>>", "/#4a#61vaScript"]) {
+    assert.equal(checkCv(pdf(body), CV_TYPES.pdf), "unsafe", body);
+  }
+  assert.equal(checkCv(pdf(""), "application/vnd.openxmlformats-officedocument.wordprocessingml.document"), "invalid");
+  assert.equal(checkCv(new TextEncoder().encode("PK\u0003\u0004 not a pdf %%EOF"), CV_TYPES.pdf), "invalid");
+  assert.equal(checkCv(new TextEncoder().encode("%PDF-1.7 truncated without an end marker"), CV_TYPES.pdf), "invalid");
+  const big = new Uint8Array(CV_LIMIT + 1); big.set(pdf(""));
+  assert.equal(checkCv(big, CV_TYPES.pdf), "invalid");
 });

@@ -1,6 +1,6 @@
 # Surgical Observership private preview
 
-The local preview uses a demo inbox, a supervisor fixture account, a disposable PostgreSQL database, and a scanner fixture that accepts only its generated demo CV. Production guest access uses email verification and a private CV scanner. Supervisors sign in through the existing Supabase account system.
+The local preview uses a demo inbox, a supervisor fixture account, a disposable PostgreSQL database, and an optional scanner fixture that accepts only its generated demo CV. Production guest access uses email verification. CVs are PDF only; the pilot runs without an antivirus scanner. Supervisors sign in through the existing Supabase account system.
 
 ## Run locally
 
@@ -36,13 +36,15 @@ For different ports, set `SST_OBSERVERSHIP_FIXTURE_PORT` and `SST_OBSERVERSHIP_S
 
 ## Prepare a staging environment
 
-Apply the three observership migrations in filename order (`20261205120000`, `20261205130000`, `20261205140000`). Configure the preview Worker with that project's database and Auth credentials, a canonical staging origin, and the feature flags. Guest email confirmation needs Resend, Turnstile and the existing IP hashing secret. Use the expected sign-in callback URLs for the staging origin. Keep HTTP access restricted to reviewers during staging.
+Apply the four observership migrations in filename order (`20261205120000`, `20261205130000`, `20261205140000`, `20261205150000`). Configure the preview Worker with that project's database and Auth credentials, a canonical staging origin, and the feature flags. Guest email confirmation needs Resend, Turnstile and the existing IP hashing secret. Use the expected sign-in callback URLs for the staging origin. Keep HTTP access restricted to reviewers during staging.
 
 Add the program supervisor to `public.observership_supervisors` using their existing Auth account ID, with the name and title the certificate should carry. There is no per-application assignment: anyone listed sees every application, opens CVs, makes offers and signs certificates, and `supervisor_id` records who acted last. Set the agreed simultaneous placement capacity in `public.observership_settings.max_concurrent`.
 
 Set `OBSERVERSHIP_TEAM_EMAIL` to the mailbox that should hear about every new application and every applicant response (accept, decline, withdraw). It falls back to `QUESTIONS_ALERT_EMAILS`, then `QUESTIONS_TEAM_EMAIL`. The alert carries the applicant's name, email, role, institution and country; the CV and written answers stay in the workspace. Issued certificates are kept, without their application, when an applicant deletes their account, so verification still answers.
 
-Configure a private scanner through `SST_OBSERVERSHIP_SCANNER_URL` and `SST_OBSERVERSHIP_SCANNER_TOKEN`. The endpoint receives the file body and a bearer token. It must return HTTP 200 with `{"clean":true}` only when the scan passes. Check the scanner, storage access, and 10 MB limit before collecting real CVs. Enable Resend messages with `SST_OBSERVERSHIP_SEND_EMAIL=1` only when the intended recipients and delivery environment are configured.
+CVs are PDF only (owner's decision, 2026-12-05). With no scanner configured, the upload route checks that the file is a complete PDF within 10 MB and refuses any that name JavaScript, launch actions, embedded files, rich media or XFA forms (`cv_unsafe`). That check reads raw bytes, so names hidden inside compressed object streams are not seen; staff therefore open CVs with **View CV**, which shows them in the browser's sandboxed PDF viewer rather than saving them for a desktop reader. Do not open applicant CVs in Acrobat or another desktop reader.
+
+A private scanner is optional. Setting `SST_OBSERVERSHIP_SCANNER_URL` and `SST_OBSERVERSHIP_SCANNER_TOKEN` turns it on for every upload: the endpoint receives the file body and a bearer token and must return HTTP 200 with `{"clean":true}` only when the scan passes. Remove the two lines from `.env.local` to preview the pilot's no-scanner path. Enable Resend messages with `SST_OBSERVERSHIP_SEND_EMAIL=1` only when the intended recipients and delivery environment are configured.
 
 After approving the retention policy, use `node scripts/purge-observership-drafts.mjs` with the target project's service credentials to preview counts. Add `--apply` to clean unreferenced uploads older than 25 hours and orphaned uploads from deleted accounts. The command also clears expired access links and guest sessions. It leaves CVs attached to applications for the approved admissions retention policy.
 

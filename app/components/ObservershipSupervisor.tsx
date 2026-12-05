@@ -3,7 +3,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import type { Locale } from "../lib/i18n";
 import { OBSERVERSHIP_ROLES, STATUSES, type SupervisorApplication } from "../lib/observership";
-import { downloadObservership, errorCode, observershipError, observershipRequest, saveObservership } from "../lib/observership-client";
+import { errorCode, observershipError, observershipRequest, saveObservership, viewPdf } from "../lib/observership-client";
 import { observershipCopy } from "../lib/observership-copy";
 import { ObservershipSignIn } from "./ObservershipMember";
 
@@ -62,7 +62,7 @@ function SupervisorCard({ app, locale, busy, dispatch }: {
   async function download() {
     setFileError("");
     try {
-      await downloadObservership(`/cv?application=${app.id}`, "observership-cv");
+      await viewPdf(() => observershipRequest(`/cv?application=${app.id}`), "observership-cv.pdf");
     } catch (error) {
       setFileError(errorCode(error));
     }

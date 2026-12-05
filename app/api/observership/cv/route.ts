@@ -2,7 +2,7 @@ import { canAnswerQuestions, resolveAdminIdentity } from "../../../lib/admin-ser
 import { config } from "../../../lib/inbox-server";
 import { authorizeApplicant, guestApplicationsEnabled } from "../../../lib/observership-access";
 import { CV_LIMIT, CV_TYPES, validId } from "../../../lib/observership";
-import { validCvBytes } from "../../../lib/observership-cv";
+import { checkCv } from "../../../lib/observership-cv";
 import {
   acceptingApplications, CV_BUCKET, databaseFailure, failure, PRIVATE_HEADERS, result, supervisor,
 } from "../../../lib/observership-server";
@@ -36,7 +36,14 @@ async function readFile(request: Request) {
   return output;
 }
 
+/**
+ * Optional antivirus. With SST_OBSERVERSHIP_SCANNER_URL unset (the pilot runs
+ * without one, owner's choice 2026-12-05) uploads rely on the PDF-only
+ * structural check and staff open CVs in the browser's sandboxed viewer.
+ * Once a URL is set, every upload must pass the scanner again.
+ */
 async function scan(bytes: Uint8Array<ArrayBuffer>, type: string) {
+  if (!config("SST_OBSERVERSHIP_SCANNER_URL")) return "clean";
   try {
     const endpoint = new URL(config("SST_OBSERVERSHIP_SCANNER_URL"));
     const token = config("SST_OBSERVERSHIP_SCANNER_TOKEN");
@@ -67,13 +74,14 @@ export async function POST(request: Request) {
   if (auth instanceof Response) return auth;
   if ((auth.kind === "guest" && !guestApplicationsEnabled()) || !await acceptingApplications()) return failure("admissions_paused", 409);
   const type = request.headers.get("content-type");
-  if (type !== CV_TYPES.pdf && type !== CV_TYPES.docx) return failure("cv_invalid", 415);
+  if (type !== CV_TYPES.pdf) return failure("cv_invalid", 415);
   const { client, id: ownerId, kind } = auth;
   const bytes = await readFile(request);
-  if (!bytes || !validCvBytes(bytes, type)) return failure("cv_invalid", 400);
+  const verdict = bytes ? checkCv(bytes, type) : "invalid";
+  if (!bytes || verdict !== "ok") return failure(verdict === "unsafe" ? "cv_unsafe" : "cv_invalid", verdict === "unsafe" ? 422 : 400);
 
   const id = crypto.randomUUID();
-  const key = `${kind === "guest" ? "guest/" : ""}${ownerId}/${id}.${type === CV_TYPES.pdf ? "pdf" : "docx"}`;
+  const key = `${kind === "guest" ? "guest/" : ""}${ownerId}/${id}.pdf`;
   const fields = { document_id: id, storage_key: key, content_type: type };
   const reserved = kind === "guest"
     ? await client.rpc("observership_reserve_guest_cv", { ...fields, owner_id: ownerId })
@@ -122,6 +130,7 @@ export async function GET(request: Request) {
   }
   return new Response(blob, { headers: {
     ...PRIVATE_HEADERS, "content-type": document.media_type,
-    "content-disposition": `attachment; filename="observership-cv.${document.media_type === CV_TYPES.pdf ? "pdf" : "docx"}"`,
+    "content-disposition": 'attachment; filename="observership-cv.pdf"',
+    "content-security-policy": "sandbox; default-src 'none'",
   } });
 }
