@@ -89,7 +89,7 @@ export default async function BreastSummitPage({ params }: { params: Promise<{ l
     <>
       <a className="skip-link" href="#main-content">{dict.nav.skipToContent}</a>
       <JsonLd data={summitEventJsonLd(active, { title: t.title, description: t.lede, venue: t.venue })} />
-      <SiteHeader locale={active} dict={dict} />
+      <SiteHeader locale={active} dict={dict} unit="breast" />
       <ScrollMotion />
       <main id="main-content" className="summit-page">
         <section className="summit-hero" aria-labelledby="summit-title">

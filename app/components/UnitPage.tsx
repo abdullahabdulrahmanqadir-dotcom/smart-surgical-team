@@ -3,7 +3,6 @@ import Link from "next/link";
 import SiteFooter from "./SiteFooter";
 import SiteHeader from "./SiteHeader";
 import TitleMotion from "./TitleMotion";
-import UnitMasthead from "./UnitMasthead";
 import UnitResearch, { type UnitPaper } from "./UnitResearch";
 import TeamSilhouette from "./TeamSilhouette";
 import CardArt from "./CardArt";
@@ -49,7 +48,7 @@ export function unitPageMetadata(locale: Locale, unit: UnitPageId): Metadata {
  * photographs, no links, and gone as soon as a real case exists.
  *
  * `data-unit` on <main> switches the interactive ink to the unit's own
- * (globals.css, "Units"); the header and footer stay the shared hub chrome.
+ * (globals.css, "Units"); the header takes the unit's ink and sections (SiteHeader `unit`).
  */
 export default async function UnitPage({ locale, unit }: { locale: Locale; unit: UnitPageId }) {
   const dict = getDictionary(locale);
@@ -97,8 +96,7 @@ export default async function UnitPage({ locale, unit }: { locale: Locale; unit:
 
   return <>
     <a className="skip-link" href="#main-content">{dict.nav.skipToContent}</a>
-    <SiteHeader locale={locale} dict={dict} />
-    <UnitMasthead locale={locale} unit={unit} dict={dict} current="overview" />
+    <SiteHeader locale={locale} dict={dict} unit={unit} />
     <main id="main-content" className="editorial-home unit-page" data-unit={unit}>
       <section className="editorial-wrap editorial-hero unit-hero" aria-labelledby="unit-title">
         <div>
