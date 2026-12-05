@@ -13,6 +13,7 @@ await db.exec(`
   create schema auth; create table auth.users(id uuid primary key);
   create schema storage;
   create table storage.buckets(id text primary key,name text,public boolean,file_size_limit integer,allowed_mime_types text[]);
+  create table public.profiles(id uuid primary key, full_name text, role text not null);
 `);
 await db.exec(await readFile(new URL("../supabase/migrations/20261205120000_observership.sql", import.meta.url), "utf8"));
 await db.exec(await readFile(new URL("../supabase/migrations/20261205130000_observership_guests.sql", import.meta.url), "utf8"));
@@ -21,8 +22,11 @@ const inbox = new Map();
 const accounts = [
   { id: "dbfaed02-0c62-4e03-a56d-c94f52882731", email: "applicant@example.invalid", first: "Demo", last: "Observer" },
   { id: "dbfaed02-0c62-4e03-a56d-c94f52882732", email: "supervisor@example.invalid", first: "Demo", last: "Supervisor" },
+  { id: "dbfaed02-0c62-4e03-a56d-c94f52882733", email: "owner@example.invalid", first: "Demo", last: "Owner" },
 ];
 for (const account of accounts) await db.query("insert into auth.users values ($1)", [account.id]);
+// Admin → Inbox reads staff roles from profiles. The Owner sees every application there without being a supervisor.
+await db.query("insert into public.profiles values ($1,'Demo Applicant','member'),($2,'Demo Supervisor','member'),($3,'Demo Owner','owner')", accounts.map((account) => account.id));
 await db.query("insert into public.observership_supervisors values ($1,'Dr. Demo Supervisor','Supervising Surgeon')", [accounts[1].id]);
 await db.exec("update public.observership_settings set accepting = true");
 
@@ -32,7 +36,7 @@ page.drawText("Demonstration CV. This applicant is fictional.", { font: await fi
 const sample = Buffer.from(await file.save());
 const sampleHash = createHash("sha256").update(sample).digest("hex");
 const storage = new Map();
-const postgrestTables = new Set(["observership_settings", "observership_supervisors", "observership_documents", "observership_applications", "observership_events", "observership_certificates", "observership_access_links", "observership_guest_sessions"]);
+const postgrestTables = new Set(["profiles", "observership_settings", "observership_supervisors", "observership_documents", "observership_applications", "observership_events", "observership_certificates", "observership_access_links", "observership_guest_sessions"]);
 const functions = {
   observership_reserve_cv: ["actor_id", "document_id", "storage_key", "content_type"],
   observership_submit: ["applicant_id", "applicant_email", "application_locale", "form", "document_id", "declaration"],
@@ -162,7 +166,7 @@ async function rest(request, response, url, body) {
     return respond(response, 201, []);
   }
   if (request.method === "PATCH") {
-    const fields = Object.entries(JSON.parse(body)).filter(([key]) => ["ready", "accepting", "attempted_at", "sent_at"].includes(key));
+    const fields = Object.entries(JSON.parse(body)).filter(([key]) => ["ready", "accepting", "updated_at", "updated_by", "attempted_at", "sent_at"].includes(key));
     await db.query(`update public.${table} set ${fields.map(([key], i) => `${key} = $${values.length + i + 1}`).join(",")}${where}`,
       [...values, ...fields.map(([, value]) => value)]);
     return respond(response, 200, []);

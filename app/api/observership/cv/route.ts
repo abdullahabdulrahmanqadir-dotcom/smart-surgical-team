@@ -1,3 +1,4 @@
+import { canAnswerQuestions, resolveAdminIdentity } from "../../../lib/admin-server";
 import { config } from "../../../lib/inbox-server";
 import { authorizeApplicant, guestApplicationsEnabled } from "../../../lib/observership-access";
 import { CV_LIMIT, CV_TYPES, validId } from "../../../lib/observership";
@@ -92,14 +93,20 @@ export async function POST(request: Request) {
   return result({ id }, 201);
 }
 
+async function adminReader(request: Request) {
+  const { identity } = await resolveAdminIdentity(request);
+  return Boolean(identity && canAnswerQuestions(identity.role));
+}
+
 export async function GET(request: Request) {
   const auth = await authorizeApplicant(request, true);
   if (auth instanceof Response) return auth;
   const id = new URL(request.url).searchParams.get("application");
   if (!validId(id)) return failure("not_found", 404);
   const { client, id: ownerId, kind } = auth;
-  // The program has one supervisor role: anyone listed in observership_supervisors may open any CV.
-  const staff = kind === "account" && !(await supervisor(client, ownerId) instanceof Response);
+  // Staff may open any CV: the program supervisor, plus the Owner and Contributors,
+  // who read every application in Admin → Inbox as they do MDT inquiries.
+  const staff = kind === "account" && (!(await supervisor(client, ownerId) instanceof Response) || await adminReader(request));
   const applications = client.from("observership_applications").select("cv_id").eq("id", id);
   const { data: application } = await (staff ? applications
     : applications.eq(kind === "guest" ? "guest_id" : "account_id", ownerId)).maybeSingle();

@@ -120,6 +120,16 @@ assert.equal((await call("/verify", { body: { code: replacement.code } })).statu
 const finalPdf = await call(`/certificate?id=${replacement.id}`, { token: applicant });
 await writeFile("scratch/observership-pdf/preview-certificate.pdf", Buffer.from(await finalPdf.arrayBuffer()));
 await call("/supervisor", { token: supervisor, body: { action: "admissions", accepting: true } });
+// Admin → Inbox: the Owner reads every application and CV, as with MDT inquiries; nobody else does.
+const adminList = (token) => fetch(`${origin}/api/admin/observership`, { headers: token ? { authorization: `Bearer ${token}` } : {} });
+const owner = await login("owner");
+const listed = await adminList(owner);
+assert.equal(listed.status, 200);
+assert.match(listed.headers.get("cache-control"), /no-store/);
+assert.ok((await listed.json()).data.some((application) => application.id === id));
+assert.equal((await adminList(supervisor)).status, 403, "a supervisor without a staff role does not see the Admin inbox");
+if (!guest) assert.equal((await adminList(applicant)).status, 403);
+assert.deepEqual(await (await call(`/cv?application=${id}`, { token: owner })).arrayBuffer(), sampleCv);
 if (guest) {
   await call("/access", { token: applicant, body: { action: "end" } });
   await call("", { token: applicant, expected: 401 });
