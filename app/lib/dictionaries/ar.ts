@@ -21,6 +21,7 @@ export const ar: Dictionary = {
     openArchive: "افتح في أرشيف الأبحاث",
     subjectFilter: "موضوع البحث",
     albums: "ألبومات الحالات",
+    albumsOther: "حالات أخرى",
     sampleNote: "ألبومات تجريبية تُعرض إلى حين نشر أولى الحالات.",
     sampleBadge: "نموذج، وليست حالة حقيقية",
     samplePhotos: "ستُضاف الصور لاحقًا",

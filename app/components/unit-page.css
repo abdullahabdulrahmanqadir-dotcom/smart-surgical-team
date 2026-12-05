@@ -327,7 +327,12 @@ a.unit-album:focus-visible { outline: 3px solid var(--primary-ring); outline-off
   a.unit-album:hover { transform: none; }
 }
 
-/* Albums beyond the first six open in place. */
+/* One group per subtopic: a quiet heading with its count, then one row. */
+.unit-album-group + .unit-album-group { margin-block-start: clamp(1.75rem, 4vw, 2.5rem); }
+.unit-album-group h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .6rem; margin: 0 0 1rem; font-family: var(--editorial-display); font-size: var(--step-1); font-weight: 500; line-height: 1.3; }
+.unit-album-count { color: var(--text-muted); font-family: var(--font-sans); font-size: var(--step--1); font-weight: 400; font-variant-numeric: tabular-nums; }
+
+/* Albums beyond a group's first row open in place. */
 .unit-albums-more { margin-block-start: 1rem; }
 .unit-albums-more > summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--primary); font-weight: 650; cursor: pointer; list-style: none; }
 .unit-albums-more > summary::-webkit-details-marker { display: none; }

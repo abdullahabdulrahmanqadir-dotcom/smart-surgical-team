@@ -13,7 +13,7 @@
    ["procedure", "Surgical Management:", "Right skin- and nipple-areola-sparing mastectomy."],
    ["histopathology", "Histopathological Examination:", "Malignant phyllodes tumour. The tumour lies 0.2 cm from the base of the nipple and the overlying anterior margin, and more than 2 cm from the deep margin. Lymph nodes were not sampled."]
   ],
-  "images": {"keep": [1, 2, 3, 4, 5, 6], "radiology": [], "cover": 5}
+  "images": {"keep": [1, 2, 3, 4, 5, 6], "radiology": [], "cover": 4}
  },
  {
   "case": "case-14",
