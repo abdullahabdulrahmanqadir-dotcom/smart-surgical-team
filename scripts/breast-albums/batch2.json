@@ -1,0 +1,169 @@
+[
+ {
+  "case": "case-12",
+  "title": "Malignant Phyllodes Tumour of the Right Breast in a 21-Year-Old Patient",
+  "summary": "A 21-year-old patient had a large right breast mass of two years' duration with serous nipple discharge. Core biopsy showed a high-grade malignant neoplasm, and after skin- and nipple-areola-sparing mastectomy the final histology was malignant phyllodes tumour.",
+  "topic": "breast-malignancy",
+  "sections": [
+   ["presentation", "Patient Presentation:", "A 21-year-old patient presented with a right breast mass of two years' duration."],
+   ["examination", "Clinical Examination:", "A large, palpable, painless mass in the medial part of the right breast: well defined, hard and smooth-surfaced, with serous nipple discharge."],
+   ["imaging", "Ultrasonography Findings:", "The right breast is occupied by a large heterogeneous complex mass with cystic change, measuring 92 × 60 mm, with mild internal vascularity. It reaches the nipple base anteriorly and sits on the pectoral muscle posteriorly along the lateral half of the breast. The remaining glandular tissue in the upper inner quadrant is unremarkable, with no infiltrative lesion."],
+   ["biopsy", "Histopathological Examination Pre-Operation:", "Right breast core needle biopsy: high-grade malignant neoplasm; the possibilities include primary sarcoma of the breast or malignant phyllodes tumour."],
+   ["ct", "CT Scan Findings:", "Chest and abdominal CT: no distant metastasis."],
+   ["procedure", "Surgical Management:", "Right skin- and nipple-areola-sparing mastectomy."],
+   ["histopathology", "Histopathological Examination:", "Malignant phyllodes tumour. The tumour lies 0.2 cm from the base of the nipple and the overlying anterior margin, and more than 2 cm from the deep margin. Lymph nodes were not sampled."]
+  ],
+  "images": {"keep": [1, 2, 3, 4, 5, 6], "radiology": [], "cover": 5}
+ },
+ {
+  "case": "case-14",
+  "title": "Metastatic Invasive Ductal Carcinoma of the Left Breast in a 50-Year-Old Female",
+  "summary": "A 50-year-old woman had a two-month left breast mass with peau d'orange, an ulcerated retracted nipple and hard axillary nodes. Core biopsy showed grade III invasive ductal carcinoma and axillary FNA was positive; CT showed two lytic bone secondaries and a suspicious liver lesion, and management was palliative.",
+  "topic": "breast-malignancy",
+  "sections": [
+   ["presentation", "Patient Presentation:", "A 50-year-old female presented with a left breast mass of two months' duration."],
+   ["examination", "Clinical Examination:", "A large, ill-defined central mass with a rough surface, hard and fixed, causing peau d'orange, with an ulcerated, retracted nipple and large, hard axillary lymph nodes."],
+   ["imaging", "Ultrasonography and Mammography Findings:", "A heterogeneous hyperdense malignant mass with malignant-type ductal calcification of the necrotic subtype, reaching the retracted nipple, with diffuse parenchymal and skin oedema."],
+   ["biopsy", "Histopathological Examination Pre-Operation:", "Left breast core needle biopsy: invasive ductal carcinoma (IDC) of no specific type (NST), grade III. Left axillary FNA: positive for malignancy."],
+   ["ct", "CT Scan Findings:", "Two lytic bone secondaries and a suspicious liver lesion."],
+   ["management", "Management:", "Palliative care."]
+  ],
+  "images": {"keep": [1, 2, 3, 4, 5, 6, 7], "radiology": [3, 4, 5, 6, 7], "cover": 4}
+ },
+ {
+  "case": "case-15",
+  "title": "Lipoma with Fat Necrosis in a Left Axillary Accessory Breast in a 68-Year-Old Female",
+  "summary": "A 68-year-old woman with diabetes had a pedunculated left axillary mass, present since birth, that had ulcerated over two months. Mammography showed bilateral accessory axillary breasts, larger on the left, and excisional biopsy under local anaesthesia showed a lipoma with fat necrosis and surface ulceration, with no malignancy.",
+  "topic": "accessory-breast",
+  "sections": [
+   ["presentation", "Patient Presentation:", "A 68-year-old female with diabetes mellitus presented with ulceration of a left axillary mass of two months' duration."],
+   ["examination", "Clinical Examination:", "A pedunculated left axillary mass, present since birth, with recent ulceration and no discoloration. The breasts were symmetrical, with no palpable mass and symmetrical nipple-areola complexes."],
+   ["imaging", "Mammography Findings:", "Bilateral accessory axillary breasts, larger on the left, measuring 128 × 81 mm. The accessory breast was well demarcated, with an oval hypodensity corresponding to the clinical ulcer. No parenchymal distortion, suspicious mass or suspicious microcalcification, and non-specific axillary lymph nodes."],
+   ["procedure", "Surgical Management:", "Excisional biopsy of the left axillary mass under local anaesthesia."],
+   ["histopathology", "Histopathological Examination:", "Lipoma with fat necrosis and focal surface skin ulceration; no malignancy. Sections show a well-defined mass of lobules of mature adipocytes with fat necrosis, mixed inflammatory cell infiltration, foamy macrophages and congestion; the overlying skin shows focal non-specific ulceration with granulation tissue."]
+  ],
+  "images": {"keep": [1, 2, 3], "radiology": [], "cover": 2}
+ },
+ {
+  "case": "case-16",
+  "title": "Invasive Ductal Carcinoma of Papillary Type with Extensive DCIS of the Right Breast in a 39-Year-Old Male",
+  "summary": "A 39-year-old man had a right breast mass of three years' duration. Mammography showed extensive malignant microcalcification and core biopsy showed DCIS only; after bilateral nipple-sparing mastectomy with right sentinel node sampling, the final histology was grade II invasive ductal carcinoma of papillary type with extensive DCIS and one involved intramammary node (pT1b N1a(sn)).",
+  "topic": "breast-malignancy",
+  "sections": [
+   ["presentation", "Patient Presentation:", "A 39-year-old male presented with a right breast mass of three years' duration, with no family history of the same condition."],
+   ["examination", "Clinical Examination:", "A palpable area of hardness in the upper outer quadrant of the right breast, with an irregular outline and a rough surface, making the right breast asymmetrical compared with the left."],
+   ["imaging", "Ultrasonography Findings:", "Centrally, towards the upper outer quadrant of the right breast, a heavily calcified heterogeneous area measuring 54 × 23 mm, with no definite mass or distortion."],
+   ["mammography", "Mammography Findings:", "Complementary mammography showed an extensive area of malignant ductal microcalcification (fluid-producing subtype) involving the whole central and outer part of the breast, 94 mm long and 80 mm wide from the nipple base to the pectoralis muscle, with a small borderline intramammary lymph node."],
+   ["ct", "CT Scan Findings:", "No distant metastasis. Multiple pathological right axillary lymph nodes."],
+   ["biopsy", "Histopathological Examination Pre-Operation:", "Right breast core needle biopsy: ductal carcinoma in situ (DCIS) of low to intermediate grade, with papillary and cribriform patterns and no invasion in this biopsy."],
+   ["procedure", "Surgical Management:", "Bilateral nipple-sparing mastectomy with right axillary sentinel lymph node sampling."],
+   ["histopathology", "Histopathological Examination:", "Invasive ductal carcinoma of papillary type with extensive DCIS and intramammary lymph node metastasis; moderately differentiated, grade II (grading score 6 of 9). The DCIS lies 0.1 cm from the deep resection margin. One of 11 lymph nodes, the stained intramammary node, has a 0.3 cm macrometastasis without extranodal extension. The photographs show the invasive carcinoma, lymphovascular invasion, the extensive DCIS and the lymph node metastasis. Pathological stage: pT1b N1a(sn)."]
+  ],
+  "images": {"keep": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16], "radiology": [2], "cover": 3}
+ },
+ {
+  "case": "case-18",
+  "title": "Pleomorphic Invasive Lobular Carcinoma of the Right Breast in a 44-Year-Old Female",
+  "summary": "A 44-year-old woman had a three-month right breast mass with breast enlargement and peau d'orange. Core biopsy showed grade II pleomorphic and signet-ring invasive lobular carcinoma (ER and PR negative, HER2 positive, E-cadherin lost) and axillary FNA was positive; CT showed suspicious rib and vertebral lesions, and management was palliative.",
+  "topic": "breast-malignancy",
+  "sections": [
+   ["presentation", "Patient Presentation:", "A 44-year-old female presented with a right breast mass of three months' duration."],
+   ["examination", "Clinical Examination:", "A large, hard, ill-defined palpable mass in the right breast, causing breast enlargement and peau d'orange."],
+   ["imaging", "Ultrasonography Findings:", "About three malignant masses in the right breast between 9 and 12 o'clock, with diffuse parenchymal oedema, skin thickening and an oedematous nipple, and multiple suspicious lymph nodes at axillary levels I and II."],
+   ["mammography", "Mammography Findings:", "A malignant-looking mass with small posterior satellite masses, suspicious microcalcification and spiculation reaching the overlying skin, diffuse skin thickening of the breast and a few abnormal axillary lymph nodes."],
+   ["biopsy", "Histopathological Examination Pre-Operation:", "Right breast core needle biopsy: invasive lobular carcinoma, pleomorphic and signet-ring type, grade II. Sections show diffusely infiltrating, dyscohesive malignant epithelioid cells in the stroma. Right axillary FNA: positive for malignancy."],
+   ["ihc", "Immunohistochemistry:", "ER negative, PR negative, HER2 positive, Ki-67 13%. E-cadherin is lost in the tumour cells, supporting lobular carcinoma."],
+   ["ct", "CT Scan Findings:", "Suspicious bone lesions in the right 6th rib and the D11 and L2 vertebrae, needing further evaluation, with small perirectal lymph nodes."],
+   ["management", "Management:", "Palliative care."]
+  ],
+  "images": {"keep": [1, 2, 3, 4, 5, 6], "radiology": [], "cover": 6}
+ },
+ {
+  "case": "case-19",
+  "title": "High-Grade Spindle Cell Malignant Neoplasm of the Right Breast with Lung Metastases in a 27-Year-Old Female",
+  "summary": "A 27-year-old woman had a right breast mass of more than a year that grew, ulcerated and became necrotic over four months after she declined treatment. Core biopsy showed a high-grade spindle cell malignant neoplasm and a lung nodule FNA confirmed metastasis; after toilet modified radical mastectomy with axillary sampling the tumour was staged pT4 N1 R1, with palliative chemotherapy and radiotherapy planned.",
+  "topic": "breast-malignancy",
+  "sections": [
+   ["presentation", "Patient Presentation:", "A 27-year-old female presented with a right breast mass of more than one year's duration."],
+   ["examination", "Clinical Examination:", "A large, visible, ill-defined mass occupying the whole breast: hard, irregular and non-tender, not attached to the underlying structures. She declined treatment and returned four months later with a larger mass showing necrosis, ulceration and skin colour change."],
+   ["imaging", "Ultrasonography Findings:", "The whole breast is occupied by a large heterogeneous mass with cystic change and fibrous lines and minimal vascularity, causing contour bulge and deformity medially; remaining glandular tissue is seen in the upper outer quadrant (BI-RADS U3–4)."],
+   ["mri", "MRI Findings:", "Almost the whole right breast is occupied by a large, circumscribed, macrolobulated oval mass with heterogeneous enhancement, internal dark septations, internal signal voids and cystic change (BI-RADS MR3)."],
+   ["ct", "CT Scan Findings:", "A markedly enlarged right breast mass invading the skin and the anterior chest wall muscle, with a few axillary lymph nodes and at least nine round lung nodules."],
+   ["biopsy", "Histopathological Examination Pre-Operation:", "Right breast core needle biopsy: high-grade malignant neoplasm, predominantly spindle cell and poorly differentiated (tubule 3, pleomorphism 3, mitosis 3); AE1/AE3 and CK5/6 immunostains were recommended. Sections show malignant spindle cells with moderate cytoplasm, necrosis and a high mitotic index. Right lower lobe lung nodule FNA: positive for malignancy, consistent with metastatic high-grade spindle cell tumour; the aspirate shows loosely cohesive malignant spindle-epithelioid cells with elongated hyperchromatic nuclei and moderate eosinophilic cytoplasm."],
+   ["procedure", "Surgical Management:", "Toilet modified radical mastectomy with axillary sampling."],
+   ["histopathology", "Histopathological Examination:", "High-grade malignant neoplasm of spindle cells with rhabdoid features, for immunostain assessment: unifocal, with an infiltrative border, lymphovascular and perineural invasion and focal necrosis, and no calcification or in situ component. There is no Paget disease of the nipple and areola; the skin is involved, with ulceration. The tumour infiltrates skeletal muscle and involves the deep margin. Two of six lymph nodes have macrometastases without extranodal extension, the largest deposit 2 cm. Sections show malignant spindle cells with epithelioid features, areas resembling vascular spaces lined and surrounded by tumour cells, brisk mitotic activity, necrosis and a lymph node metastasis. Pathological stage (AJCC 8th edition): pT4 N1 R1."],
+   ["management", "Management:", "Postoperative palliative chemotherapy and radiotherapy with the oncologist were planned."]
+  ],
+  "images": {"keep": [1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 18, 19], "radiology": [5], "bands": {"5": [0.3, 0.18]}, "cover": 7}
+ },
+ {
+  "case": "case-20",
+  "title": "Periductal Mastitis in a Right Axillary Accessory Breast in a 41-Year-Old Patient",
+  "summary": "A 41-year-old patient had two weeks of right axillary pain over an accessory breast with an accessory nipple. Ultrasound showed duct ectasia with periductal mastitis, and after wide local excision of the right axillary tail, histology showed duct ectasia with chronic periductal mastitis and fat necrosis, with no malignancy.",
+  "topic": "accessory-breast",
+  "sections": [
+   ["presentation", "Patient Presentation:", "A 41-year-old patient presented with right axillary pain of two weeks' duration."],
+   ["examination", "Clinical Examination:", "A large, ill-defined, soft palpable area in the right axillary accessory breast along the anterior axillary line, with an accessory nipple."],
+   ["imaging", "Ultrasonography Findings:", "Bilateral accessory axillary breasts, larger on the right. In the right accessory breast, beneath the accessory nipple, there is duct ectasia with clear fluid and thick secretion and moderate surrounding oedema, with reactive axillary nodes showing concentric cortical thickening up to 4.5 mm, in keeping with ductal and periductal mastitis."],
+   ["mammography", "Mammography Findings:", "Right breast: heterogeneous hyperdense parenchyma with a thick-cortex lymph node and no suspicious mass or microcalcification, corresponding to the periductal mastitis seen on ultrasound. Left breast: two separate isodense foci of 5–6 mm in the upper outer quadrant."],
+   ["procedure", "Surgical Management:", "Wide local excision of the right axillary tail in the supine position through a 10 cm elliptical incision, with haemostasis, a Redivac drain and layered closure; the tissue was sent for histopathology."],
+   ["histopathology", "Histopathological Examination:", "Duct ectasia with chronic periductal mastitis, and fat necrosis with giant cell reaction. Benign reactive lymph nodes. Inclusion epidermoid cyst in the skin. No malignancy in the specimen."]
+  ],
+  "images": {"keep": [1, 2], "radiology": [], "cover": 1}
+ },
+ {
+  "case": "case-21",
+  "title": "Malignant Phyllodes Tumour with Myoid Differentiation of the Left Breast in a 38-Year-Old Female",
+  "summary": "A 38-year-old woman had a rapidly growing, ulcerated and bleeding left breast mass of two months' duration. Core biopsy and immunohistochemistry suggested a fibroepithelial lesion with myoid differentiation; after MDT discussion and wide local excision, histology showed a 12.5 cm malignant phyllodes tumour with myoid differentiation and free but close margins.",
+  "topic": "breast-malignancy",
+  "sections": [
+   ["presentation", "Patient Presentation:", "A 38-year-old female presented with a rapidly growing left breast mass of two months' duration."],
+   ["examination", "Clinical Examination:", "A large mass making the left breast hang lower than the right, with ulceration, foul-smelling discharge and bleeding from the ulcerated site."],
+   ["imaging", "Ultrasonography Findings:", "The left breast is markedly enlarged and replaced by a huge mass with internal vascularity, a large ulcer in the lower outer quadrant, diffuse skin thickening and two suspicious axillary lymph nodes."],
+   ["mammography", "Mammography Findings:", "Images of the left breast could not be obtained; the right breast showed no abnormality."],
+   ["biopsy", "Histopathological Examination Pre-Operation:", "Left breast core needle biopsy: fibroepithelial lesion with stromal smooth muscle (myoid) differentiation. Left axillary FNAC: negative for malignancy."],
+   ["ihc", "Immunohistochemistry:", "P63 negative in the ductal and stromal cells and positive in the myoepithelial cells. AE1/AE3 negative in the stromal cells and positive in the benign ductal epithelial cells. SMA and SMMHC positive in the stromal cells, with diffuse strong cytoplasmic staining. This pattern excludes carcinoma and metaplastic breast carcinoma and supports a fibroepithelial lesion with myoid differentiation."],
+   ["ct", "CT Scan Findings:", "No distant metastasis."],
+   ["procedure", "Surgical Management:", "After MDT discussion, wide local excision (WLE)."],
+   ["histopathology", "Histopathological Examination:", "Malignant phyllodes tumour with myoid differentiation, 12.5 cm, with free but close margins."]
+  ],
+  "images": {"keep": [1, 2, 3, 4, 5, 6], "radiology": [], "cover": 5}
+ },
+ {
+  "case": "case-24",
+  "title": "Invasive Lobular Carcinoma of the Right Breast after Neoadjuvant Chemotherapy in a 69-Year-Old Patient",
+  "summary": "A 69-year-old patient had a one-month right breast mass with nipple retraction and matted axillary nodes. Core biopsy showed grade II invasive ductal carcinoma (ER and PR positive, HER2 equivocal); after neoadjuvant chemotherapy and modified radical mastectomy, the final histology was a 4.5 cm classical invasive lobular carcinoma with a possible ductal component, 21 of 28 nodes involved and no treatment response (RCB-III, ypT2 ypN3a).",
+  "topic": "breast-malignancy",
+  "sections": [
+   ["presentation", "Patient Presentation:", "A 69-year-old patient presented with a right breast mass of one month's duration."],
+   ["examination", "Clinical Examination:", "A large, ill-defined, hard, fixed mass in the right breast, causing breast enlargement with tethering and puckering."],
+   ["imaging", "Ultrasonography Findings:", "An irregular spiculated retroareolar mass just under the nipple, causing nipple retraction, with multiple matted pathological axillary lymph nodes."],
+   ["mammography", "Mammography Findings:", "An irregular dense retroareolar mass with nipple retraction and macrocalcification, with skin thickening and ipsilateral lymphadenopathy."],
+   ["mri", "MRI Findings:", "The right breast parenchyma is involved mainly by a large irregular infiltrating lesion, with a smaller lesion in the upper outer quadrant and multiple right axillary lymph nodes."],
+   ["biopsy", "Histopathological Examination Pre-Operation:", "Right breast core needle biopsy: invasive ductal carcinoma (IDC) of no specific type (NST), grade II. Right axillary FNA: positive for malignancy."],
+   ["ihc", "Immunohistochemistry:", "ER positive, PR positive, HER2 equivocal, Ki-67 18%."],
+   ["ct", "CT Scan Findings:", "No distant metastasis."],
+   ["procedure", "Surgical Management:", "Neoadjuvant chemotherapy followed by modified radical mastectomy."],
+   ["histopathology", "Histopathological Examination:", "Invasive lobular carcinoma (ILC), classical type, with a possible area of invasive ductal carcinoma of no specific type; well differentiated, grade I on post-neoadjuvant assessment; unifocal, 4.5 cm. Axillary lymph node metastases at all levels: 21 of 28 nodes involved by macrometastasis with extensive extranodal extension, none showing treatment effect, the largest deposit 1 cm. Residual cancer burden RCB-III; pathological stage ypT2 ypN3a R0. The sections show metastatic lobular carcinoma in a lymph node, dyscohesive malignant cells infiltrating the breast and the perineural spaces, and an area of tubule formation."]
+  ],
+  "images": {"keep": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], "radiology": [], "cropTop": {"4": 0.04, "5": 0.04, "9": 0.18}, "cover": 13}
+ },
+ {
+  "case": "case-25",
+  "title": "Recurrent Dermatofibrosarcoma Protuberans of the Left Chest Wall in a 31-Year-Old Male",
+  "summary": "A 31-year-old man presented with a recurrent left upper chest wall mass at the site of an earlier excision of a spindle cell lesion with features of myofibroblastoma. Imaging showed multiple enhancing subcutaneous lesions without distant spread, and wide local excision with axillary sampling showed low-grade dermatofibrosarcoma protuberans with clear margins and seven tumour-free nodes.",
+  "topic": "breast-region-axilla",
+  "sections": [
+   ["presentation", "Patient Presentation:", "A 31-year-old male presented with a left chest wall mass of one year's duration."],
+   ["examination", "Clinical Examination:", "A large, visible left chest wall mass: irregular, firm to hard and well defined, immobile because of previous surgery, with central crusting and multiple scars from previous operations."],
+   ["imaging", "Ultrasonography Findings:", "Multiple heterogeneous, circumscribed, oval masses in the left upper chest wall involving the skin and subcutaneous tissue, with moderate internal vascularity, mild surrounding oedema and no definite muscle invasion."],
+   ["mri", "MRI Findings:", "Multiple well-defined, oval and round, homogeneously enhancing masses involving the skin and the left pectoral region, extending into the superficial fibres of the pectoralis major muscle, with involvement of a left axillary lymph node and the left supraclavicular region."],
+   ["ct", "CT Scan Findings:", "Three enhancing subcutaneous lesions in the anterior upper left chest wall, the largest 3.5 × 2 cm, with no underlying muscle invasion, suggestive of recurrence. No distant metastasis."],
+   ["biopsy", "Previous Histopathology:", "First operation, five years earlier: a spindle cell lesion with an infiltrative border and features of myofibroblastoma."],
+   ["procedure", "Surgical Management:", "Left wide local excision with axillary sampling."],
+   ["histopathology", "Histopathological Examination:", "Low-grade spindle cell neoplasm consistent with dermatofibrosarcoma protuberans (DFSP), with an infiltrative border into fatty tissue. The margins are free, the nearest (deep) margin more than 2 cm away, and the skeletal muscle is free of tumour. Seven axillary lymph nodes were isolated, two of them stained, and all are tumour-free. Immunohistochemistry was not done. Sections show tissue covered by benign epidermis over an infiltrative, cellular spindle cell proliferation with a storiform growth pattern, infiltrating the subcutaneous fat."],
+   ["outcome", "Follow-up:", "He did not receive adjuvant chemotherapy or radiotherapy and has regular oncology follow-up every four months."]
+  ],
+  "images": {"keep": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "radiology": [], "boxes": {"3": [[0.7, 0, 1, 0.26]], "4": [[0.66, 0, 1, 0.27]], "5": [[0.68, 0, 1, 0.26]]}, "cover": 7}
+ }
+]
