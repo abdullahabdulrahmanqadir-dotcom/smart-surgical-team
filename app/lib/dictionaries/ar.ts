@@ -3,7 +3,7 @@ import type { Dictionary } from "./index";
 // Modern Standard Arabic, clinical/academic register. The brand remains Latin.
 export const ar: Dictionary = {
   brand: { name: "Smart Surgical Team", short: "SST", tagline: "أفضل جرّاحي الغدة الدرقية في العراق", location: "Smart Health Tower · السليمانية، كردستان" },
-  units: { label: "وحداتنا", menu: "الوحدات", all: "الكل", "head-neck": "الرأس والعنق", breast: "الثدي", pilonidal: "الجيب الشعري", papers: "عدد الأبحاث: {count}", paper: "بحث واحد", hub: "الوحدة الرئيسية", unitOf: "وحدة {unit}", overview: "نظرة عامة", research: "الأبحاث", team: "الفريق", open: "افتح وحدة {unit}" },
+  units: { label: "وحداتنا", menu: "الوحدات", all: "الكل", "head-neck": "الرأس والعنق", breast: "الثدي", pilonidal: "الجيب الشعري", papers: "عدد الأبحاث: {count}", paper: "بحث واحد", hub: "الوحدة الرئيسية", unitOf: "وحدة {unit}", overview: "نظرة عامة", cases: "الحالات", research: "الأبحاث", team: "الفريق", open: "افتح وحدة {unit}" },
   unitPage: {
     publicationsSince: "عدد المنشورات: {count} منذ عام {year}",
     askTeam: "اسأل فريق {unit}",
@@ -21,7 +21,9 @@ export const ar: Dictionary = {
     openArchive: "افتح في أرشيف الأبحاث",
     subjectFilter: "موضوع البحث",
     albums: "ألبومات الحالات",
-    albumsOther: "حالات أخرى",
+    browseAllCases: "تصفّح جميع الحالات ({count})",
+    casesTitle: "حالات {unit}",
+    casesIntro: "جميع الحالات المنشورة من وحدة {unit}، الأحدث أولًا.",
     sampleNote: "ألبومات تجريبية تُعرض إلى حين نشر أولى الحالات.",
     sampleBadge: "نموذج، وليست حالة حقيقية",
     samplePhotos: "ستُضاف الصور لاحقًا",
@@ -651,6 +653,10 @@ export const ar: Dictionary = {
     breastTitle: "أبحاث وحالات جراحة الثدي | Smart Surgical Team",
     breastDescription: "وحدة الثدي في Smart Surgical Team بالسليمانية: أبحاث منشورة عن سرطان الثدي والتهاب الثدي الحبيبي وأمراض الثدي الحميدة والنسيج الثديي الهاجر.",
     pilonidalTitle: "أبحاث وحالات الجيب الشعري | Smart Surgical Team",
+    breastCasesTitle: "حالات جراحة الثدي | Smart Surgical Team",
+    breastCasesDescription: "حالات جراحة الثدي المنشورة من Smart Surgical Team بالسليمانية، مع البحث حسب الموضوع الفرعي: سرطان الثدي والتهاب الثدي الحبيبي وأمراض الثدي الحميدة والنسيج الثديي الهاجر والإبط.",
+    pilonidalCasesTitle: "حالات الجيب الشعري | Smart Surgical Team",
+    pilonidalCasesDescription: "حالات الجيب الشعري المنشورة من Smart Surgical Team بالسليمانية.",
     pilonidalDescription: "وحدة الجيب الشعري (الكيس الشعري) في Smart Surgical Team بالسليمانية: أبحاث منشورة، منها مواضع نادرة في الوجه وفروة الرأس والأذن والإبط والثدي.",
     summitDescription: "قمة الشرق الأوسط الثانية لأمراض الثدي، 2–3 أيلول/سبتمبر 2027 في Smart Health Tower بالسليمانية: المواعيد والهيئة العلمية وروابط التسجيل والبرنامج على موقع القمة الرسمي.",
     homeTitle: "أفضل جرّاحي الغدة الدرقية في العراق بقيادة البروفيسور عبدالواحد محمد صالح | SST",

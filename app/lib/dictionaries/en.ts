@@ -2,7 +2,7 @@
 export const en = {
   brand: { name: "Smart Surgical Team", short: "SST", tagline: "Iraq's Best Thyroid Surgeons", location: "Smart Health Tower · Sulaymaniyah, Kurdistan" },
   // Head & Neck is the hub; Breast and Pilonidal Sinus are units of the same team (app/lib/units.ts).
-  units: { label: "Our units", menu: "Units", all: "All", "head-neck": "Head & Neck", breast: "Breast", pilonidal: "Pilonidal Sinus", papers: "{count} papers", paper: "1 paper", hub: "Main unit", unitOf: "{unit} unit", overview: "Overview", research: "Research", team: "Team", open: "Open {unit}" },
+  units: { label: "Our units", menu: "Units", all: "All", "head-neck": "Head & Neck", breast: "Breast", pilonidal: "Pilonidal Sinus", papers: "{count} papers", paper: "1 paper", hub: "Main unit", unitOf: "{unit} unit", overview: "Overview", cases: "Cases", research: "Research", team: "Team", open: "Open {unit}" },
   // The Breast and Pilonidal Sinus unit pages. Every figure on them is counted from the published records.
   unitPage: {
     publicationsSince: "{count} publications since {year}",
@@ -21,7 +21,9 @@ export const en = {
     openArchive: "Open in the research archive",
     subjectFilter: "Research subject",
     albums: "Case albums",
-    albumsOther: "Other cases",
+    browseAllCases: "Browse all {count} cases",
+    casesTitle: "{unit} cases",
+    casesIntro: "Every published case from the {unit} unit, newest first.",
     sampleNote: "Sample albums, shown until the first cases are published.",
     sampleBadge: "Sample, not a real case",
     samplePhotos: "Photos to follow",
@@ -660,6 +662,10 @@ export const en = {
     breastTitle: "Breast Surgery Research and Cases | Smart Surgical Team",
     breastDescription: "Smart Surgical Team's breast unit in Sulaymaniyah: published research on breast cancer, granulomatous mastitis, benign breast disease and ectopic breast tissue.",
     pilonidalTitle: "Pilonidal Sinus Research and Cases | Smart Surgical Team",
+    breastCasesTitle: "Breast Surgery Cases | Smart Surgical Team",
+    breastCasesDescription: "Published breast surgery cases from Smart Surgical Team in Sulaymaniyah, searchable by subtopic: breast cancer, granulomatous mastitis, benign breast disease, ectopic breast tissue and the axilla.",
+    pilonidalCasesTitle: "Pilonidal Sinus Cases | Smart Surgical Team",
+    pilonidalCasesDescription: "Published pilonidal sinus cases from Smart Surgical Team in Sulaymaniyah.",
     pilonidalDescription: "Smart Surgical Team's pilonidal sinus (pilonidal cyst) unit in Sulaymaniyah: published research, including rare sites on the face, scalp, ear, axilla and breast.",
     summitDescription: "The Second Middle East Breast Summit, 2–3 September 2027 at Smart Health Tower, Sulaymaniyah: dates, faculty and links to registration and the programme on the official summit website.",
     homeTitle: "Iraq's Best Thyroid Surgeons, led by Prof. Abdulwahid M. Salih | SST",

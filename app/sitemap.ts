@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getPublicEvents } from "./lib/events";
-import { getLibraryContent } from "./lib/content";
+import { getLibraryContent, getUnitContent } from "./lib/content";
 import { LOCALES, LOCALE_META } from "./lib/i18n";
 import { getNewsItems, newsItemShape } from "./lib/news";
 import { getPosters } from "./lib/posters";
@@ -46,16 +46,21 @@ function localizedEntries({ route, lastModified }: SitemapPage): MetadataRoute.S
 export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [content, events, posters, researches, news] = await Promise.all([
+  const [content, events, posters, researches, news, breastCases, pilonidalCases] = await Promise.all([
     getLibraryContent(),
     getPublicEvents(),
     getPosters(),
     getResearches(),
     getNewsItems(),
+    getUnitContent("breast"),
+    getUnitContent("pilonidal"),
   ]);
 
   const pages: SitemapPage[] = [
     ...PUBLIC_ROUTES.map((route) => ({ route })),
+    // A unit's case page is listed once it has a case to show.
+    ...(breastCases.length ? [{ route: "breast/cases" }] : []),
+    ...(pilonidalCases.length ? [{ route: "pilonidal/cases" }] : []),
     ...PUBLIC_TOPIC_GROUPS.map((topic) => ({ route: `topics/${topic.slug}` })),
     ...TEAM_PROFILES.map((profile) => ({ route: `about/${profile.slug}` })),
     // Posters have their own richer detail route, so do not also advertise the

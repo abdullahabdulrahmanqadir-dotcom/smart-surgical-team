@@ -222,6 +222,12 @@ test("unit pages render a research subject dropdown and the Pilonidal clinic tea
       const names = [...staff.matchAll(/<p><bdi[^>]*>([^<]+)<\/bdi><\/p>/g)].map((match) => match[1]);
       assert.deepEqual(names, unit === "pilonidal" ? ["Dr. Osama A. Ali", "Dr. Abdullah O. Hassan", "Dr. Shalaw A. Nasraldeen"] : []);
       assert.ok(html.includes('href="/' + locale + '/research#' + unit + '"'));
+
+      // The unit's own case page: rendered, and marked current in the unit's menu.
+      const cases = await fetchPath("/" + locale + "/" + unit + "/cases");
+      assert.equal(cases.status, 200);
+      const casesHtml = await cases.text();
+      assert.match(casesHtml, new RegExp('<a href="/' + locale + '/' + unit + '/cases" aria-current="page">'));
     }
   }
 });

@@ -139,6 +139,12 @@ main.contact-page { padding-block-start: var(--editorial-section-space); }
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   padding-block: 1rem;
 }
+/* A unit's case page adds a year filter: search, topic and year on one row. */
+.library-index-filters .content-filter-grid.has-year { grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr)); }
+@media (max-width: 760px) {
+  .library-index-filters .content-filter-grid.has-year { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .library-index-filters .has-year .content-search { grid-column: 1 / -1; }
+}
 .library-index-filters .content-filter-summary { min-height: 3.5rem; }
 .library-index-filters .content-clear-filters { min-height: 44px; }
 
@@ -245,7 +251,8 @@ main.contact-page { padding-block-start: var(--editorial-section-space); }
 }
 
 @media (max-width: 540px) {
-  .library-index-filters .content-filter-grid { grid-template-columns: minmax(0, 1fr); }
+  .library-index-filters .content-filter-grid,
+  .library-index-filters .content-filter-grid.has-year { grid-template-columns: minmax(0, 1fr); }
   .news-entry:has(.news-entry-media) { grid-template-columns: minmax(0, 1fr); }
   .news-entry-media { grid-row: 1; inline-size: 100%; }
   .contact-location { min-height: auto; }

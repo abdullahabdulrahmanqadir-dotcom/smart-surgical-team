@@ -4,7 +4,7 @@ import { fill } from "../lib/dictionaries";
 import { localePath, type Locale } from "../lib/i18n";
 import { UNITS, type UnitId } from "../lib/units";
 
-export type MastheadSection = "overview" | "research" | "team" | "summit";
+export type MastheadSection = "overview" | "cases" | "research" | "team" | "summit";
 
 /**
  * The band under the header on a unit's own pages: the unit's name in its ink
@@ -16,6 +16,7 @@ export default function UnitMasthead({ locale, unit, dict, current }: { locale: 
   const overview = localePath(locale, UNITS[unit].path);
   const sections: [MastheadSection, string, string][] = [
     ["overview", dict.units.overview, overview],
+    ["cases", dict.units.cases, localePath(locale, `${UNITS[unit].path}/cases`)],
     ["research", dict.units.research, `${localePath(locale, "research")}#${unit}`],
     ["team", dict.units.team, `${localePath(locale, "about")}#${unit}`],
     ...(unit === "breast" ? [["summit", dict.nav.breastSummit, localePath(locale, "breast-summit")] as [MastheadSection, string, string]] : []),

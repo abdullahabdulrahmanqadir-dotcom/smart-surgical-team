@@ -67,10 +67,10 @@ test("the unit landing pages are public documents, exactly as written", () => {
   // A substring check is not enough here: "breast" is already inside
   // "breast-summit". Match real paths against the rule itself.
   const rule = new RegExp(publicDocumentRule(source).slice(1, -1));
-  for (const path of ["/en/breast", "/ar/breast", "/en/breast/", "/en/pilonidal", "/ar/pilonidal", "/en/breast-summit"]) {
+  for (const path of ["/en/breast", "/ar/breast", "/en/breast/", "/en/pilonidal", "/ar/pilonidal", "/en/breast-summit", "/en/breast/cases", "/ar/pilonidal/cases"]) {
     assert.ok(rule.test(path), `${path} should be cached`);
   }
-  for (const path of ["/en/breast/anything", "/en/pilonidal/x", "/en/breasts", "/en/pilonidal-sinus", "/fr/breast"]) {
+  for (const path of ["/en/breast/anything", "/en/pilonidal/x", "/en/breasts", "/en/pilonidal-sinus", "/fr/breast", "/en/breast/cases/x", "/en/breast/casesx", "/en/breast-summit/cases"]) {
     assert.ok(!rule.test(path), `${path} should not be cached`);
   }
 });

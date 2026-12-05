@@ -115,12 +115,12 @@ export async function getUnitTopicSlugs(): Promise<UnitTopicSlugs> {
 }
 
 /**
- * A unit's subtopics, in the order the admin set, hidden groups included (the
- * Breast and Pilonidal groups are not public topics, but their unit pages
- * still sort cases by them). Same cached rows, so no extra query.
+ * A unit's topic group, its subtopics in the order the admin set, hidden
+ * groups included (the Breast and Pilonidal groups are not public topics, but
+ * their case pages still filter by them). Same cached rows, so no extra query.
  */
-export async function getUnitSubtopics(unit: UnitId): Promise<SubTopic[]> {
-  return merge(TOPIC_GROUPS, await readTopicRows()).find((group) => group.unit === unit)?.subTopics ?? [];
+export async function getUnitTopicGroup(unit: UnitId): Promise<TopicGroup | undefined> {
+  return merge(TOPIC_GROUPS, await readTopicRows()).find((group) => group.unit === unit);
 }
 
 /** One group by slug, or undefined when the slug is not a public major topic. */
