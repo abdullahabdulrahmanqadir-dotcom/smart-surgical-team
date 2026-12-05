@@ -31,7 +31,7 @@ const CACHE_NAMES = new Set([PAGE_CACHE, ASSET_CACHE]);
 // Widening this rule needs no VERSION bump: it only adds pages that were never
 // stored, so nothing already cached changes meaning (breast-summit, and the
 // breast and pilonidal unit pages, were added this way).
-const PUBLIC_DOCUMENT = /^\/(?:en|ar)(?:\/(?:about(?:\/[^/]+)?|ask|breast|breast-summit|contact|events(?:\/[^/]+)?|library(?:\/[^/]+)?|mdt|news(?:\/[^/]+)?|pilonidal|posters(?:\/[^/]+)?|privacy|research(?:\/[^/]+)?|terms|topics(?:\/[^/]+)?))?\/?$/;
+const PUBLIC_DOCUMENT = /^\/(?:en|ar)(?:\/(?:about(?:\/[^/]+)?|ask|breast(?:\/cases)?|breast-summit|contact|events(?:\/[^/]+)?|library(?:\/[^/]+)?|mdt|news(?:\/[^/]+)?|pilonidal(?:\/cases)?|posters(?:\/[^/]+)?|privacy|research(?:\/[^/]+)?|terms|topics(?:\/[^/]+)?))?\/?$/;
 const PRECACHE = ["/en", "/ar", "/sst-mark.png", "/favicon.svg", "/manifest.webmanifest"];
 
 function mayStore(response) {
