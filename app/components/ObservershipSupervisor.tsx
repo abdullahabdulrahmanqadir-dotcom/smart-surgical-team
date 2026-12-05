@@ -13,8 +13,8 @@ type Queue = {
   identity: { account_id: string; display_name: string };
 };
 
-function SupervisorCard({ app, own, locale, busy, dispatch }: {
-  app: SupervisorApplication; own: boolean; locale: Locale; busy: boolean;
+function SupervisorCard({ app, locale, busy, dispatch }: {
+  app: SupervisorApplication; locale: Locale; busy: boolean;
   dispatch: (payload: Record<string, unknown>) => Promise<boolean>;
 }) {
   const t = observershipCopy(locale);
@@ -23,21 +23,21 @@ function SupervisorCard({ app, own, locale, busy, dispatch }: {
   const [fileError, setFileError] = useState("");
   const name = `${app.applicant.firstName} ${app.applicant.lastName}`;
   const options = new Map<string, string>();
-  if (!app.supervisor_id && app.status === "submitted") options.set("review", label("Claim for review", "تولّي المراجعة"));
-  if (own && ["review", "interview", "waitlisted"].includes(app.status)) {
+  if (app.status === "submitted") options.set("review", label("Mark as under review", "تعليم الطلب قيد المراجعة"));
+  if (["submitted", "review", "interview", "waitlisted"].includes(app.status)) {
     options.set("interview", label("Schedule interview", "جدولة مقابلة"));
-    if (app.interview && app.status !== "review") options.set("offer", label("Make offer", "تقديم عرض"));
+    if (app.interview && app.status !== "review" && app.status !== "submitted") options.set("offer", label("Make offer", "تقديم عرض"));
     if (app.status !== "waitlisted") options.set("waitlist", label("Waitlist", "الإضافة إلى قائمة الانتظار"));
     options.set("decline", label("Decline application", "رفض الطلب"));
   }
-  if (own && app.status === "offered" && app.offerExpired) {
+  if (app.status === "offered" && app.offerExpired) {
     options.set("review", label("Reopen expired offer", "إعادة فتح العرض المنتهي"));
   }
-  if (own && app.status === "accepted") {
+  if (app.status === "accepted") {
     if (!app.cleared_at) options.set("clear", label("Record visitor clearance", "تسجيل الموافقة على الزيارة"));
     else options.set("complete", label("Confirm completion", "تأكيد الإتمام"));
   }
-  if (own && app.status === "completed") {
+  if (app.status === "completed") {
     if (app.award) options.set("revoke", label("Revoke certificate", "إلغاء الشهادة"));
     else options.set("issue", label("Sign and issue certificate", "توقيع الشهادة وإصدارها"));
   }
@@ -86,11 +86,11 @@ function SupervisorCard({ app, own, locale, busy, dispatch }: {
     </dl></details>}
     {app.completion && <p>{app.completion}</p>}
     {fileError && <p role="alert">{observershipError(fileError, t)}</p>}
-    {own && <div className="observer-actions">
+    <div className="observer-actions">
       <button className="btn btn-outline" type="button" disabled={busy} onClick={() => void download()}>{t.downloadCv}</button>
       {app.notice && !app.notice.sent_at && <button className="btn btn-outline" type="button" disabled={busy}
         onClick={() => void dispatch({ action: "retry_notice", id: app.id, eventId: app.notice?.id })}>{label("Retry pending email", "إعادة إرسال البريد")}</button>}
-    </div>}
+    </div>
     {options.size > 0 && <form className="observer-form" onSubmit={submit}>
       <label className="observer-field">{label("Action", "الإجراء")}
         <select value={current} onChange={(event) => setSelected(event.target.value)}>
@@ -171,6 +171,6 @@ export default function ObservershipSupervisor({ locale }: { locale: Locale }) {
     {busy && <p role="status">{t.working}</p>}
     {!queue.applications.length && <p>{locale === "ar" ? "لا توجد طلبات بعد." : "There are no applications yet."}</p>}
     {queue.applications.map((app) => <SupervisorCard key={app.id} app={app} locale={locale}
-      own={app.supervisor_id === queue.identity.account_id} busy={busy} dispatch={dispatch} />)}
+      busy={busy} dispatch={dispatch} />)}
   </div>;
 }

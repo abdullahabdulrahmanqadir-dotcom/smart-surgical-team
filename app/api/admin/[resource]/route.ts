@@ -4,6 +4,7 @@ import { apiError, canAnswerQuestions, canDelete, canWrite, jsonObject, resolveA
 import { CACHE_TAGS, type PublicCacheTag } from "../../../lib/cache-tags";
 import { isPaletteName } from "../../../lib/research-palettes";
 import { isKnownCountryCode } from "../../../lib/countries";
+import { observershipEnabled } from "../../../lib/observership-server";
 import { getSupabaseServerClient } from "../../../../lib/supabase/server";
 
 type RouteContext = { params: Promise<{ resource: string }> };
@@ -175,7 +176,13 @@ export async function GET(request: Request, context: RouteContext) {
       ? await client.from("mdt_inquiries").select("id", { count: "exact", head: true }).eq("status", "new")
       : null;
     const mdtWaiting = mdt && !mdt.error ? { mdtWaiting: mdt.count ?? 0 } : {};
-    return Response.json({ identity, metrics: { published: content.count ?? 0, drafts: drafts.count ?? 0, events: events.count ?? 0, contributors: contributors.count ?? 0, members: members.count ?? 0, research: research.count ?? 0, news: news.count ?? 0, ...questionsWaiting, ...mdtWaiting } });
+    // Observership: only while the program is switched on, and left out until
+    // its migrations are applied. New = submitted and not yet looked at.
+    const observership = canAnswerQuestions(identity.role) && observershipEnabled()
+      ? await client.from("observership_applications").select("id", { count: "exact", head: true }).eq("status", "submitted")
+      : null;
+    const observershipWaiting = observership && !observership.error ? { observershipWaiting: observership.count ?? 0 } : {};
+    return Response.json({ identity, metrics: { published: content.count ?? 0, drafts: drafts.count ?? 0, events: events.count ?? 0, contributors: contributors.count ?? 0, members: members.count ?? 0, research: research.count ?? 0, news: news.count ?? 0, ...questionsWaiting, ...mdtWaiting, ...observershipWaiting } });
   }
 
   if (resource === "content") {

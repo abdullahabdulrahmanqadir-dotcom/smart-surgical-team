@@ -1,6 +1,6 @@
 import { getSupabaseServerClient } from "../../lib/supabase/server";
 import { config, emailLayout, sendResendEmail, siteOrigin } from "./inbox-server";
-import type { Application, Award, SupervisorApplication } from "./observership";
+import { APPLICANT_NOTICES, type Applicant, type Application, type Award, type SupervisorApplication } from "./observership";
 
 export type ObservershipClient = ReturnType<typeof getSupabaseServerClient>;
 export const CV_BUCKET = "sst-observership-cv";
@@ -79,16 +79,58 @@ export function supervisorView(row: ApplicationRow & { supervisor_id: string | n
   return { ...applicantView(application), supervisor_id, completion, notice: notices[0] ?? null };
 }
 
-const NOTICE_TEXT: Record<string, [string, string]> = {
-  submitted: ["We received your observership application.", "استلمنا طلبك للانضمام إلى برنامج الملاحظة السريرية."],
-  interview: ["You have been invited to an interview.", "تمت دعوتك لإجراء مقابلة."],
-  offered: ["A placement offer is ready for your review.", "عرض التدريب بالملاحظة جاهز للمراجعة."],
-  accepted: ["We recorded your acceptance. View your application for the next steps.", "تم تسجيل قبولك. راجع طلبك للاطلاع على الخطوات التالية."],
-  waitlisted: ["Your observership application is on the waiting list.", "طلبك للانضمام إلى برنامج الملاحظة السريرية على قائمة الانتظار."],
-  declined: ["A decision on your observership application is available.", "صدر قرار بشأن طلبك للانضمام إلى برنامج الملاحظة السريرية."],
-  issue: ["Your certificate of completion is available on your application page.", "شهادة الإتمام متاحة في صفحة طلبك."],
-  revoke: ["There is an update to your certificate record.", "هناك تحديث على سجل شهادتك."],
+/**
+ * Where the "new application" and "applicant responded" alerts go. Falls back
+ * to the patient-questions team address, as the MDT alert does.
+ */
+export function observershipTeamAddress(): string {
+  return config("OBSERVERSHIP_TEAM_EMAIL") || config("QUESTIONS_ALERT_EMAILS") || config("QUESTIONS_TEAM_EMAIL");
+}
+
+const TEAM_ALERTS: Record<string, string> = {
+  submitted: "A new Surgical Observership application has arrived.",
+  accept: "An applicant accepted their placement offer.",
+  decline_offer: "An applicant declined their placement offer.",
+  withdraw: "An applicant withdrew their observership application.",
 };
+
+/**
+ * Tells the team mailbox that an applicant did something. The alert carries a
+ * short professional summary only. The CV, biography, publications and goals
+ * stay in the admissions workspace, because mail is less private than the site.
+ * A failed alert never fails the applicant's request; the workspace still
+ * lists the application.
+ */
+export async function notifyTeam(client: ObservershipClient, request: Request, appId: string, action: string) {
+  const headline = TEAM_ALERTS[action];
+  const to = observershipTeamAddress();
+  if (!headline || !to || config("SST_OBSERVERSHIP_PREVIEW") === "1") return;
+  try {
+    const { data: app } = await client.from("observership_applications")
+      .select("email,applicant,status").eq("id", appId).maybeSingle<{ email: string; applicant: Applicant; status: string }>();
+    if (!app) return;
+    const { applicant } = app;
+    const summary = [
+      `Name: ${[applicant.title, applicant.firstName, applicant.lastName].filter(Boolean).join(" ")}`,
+      `Email: ${app.email}`,
+      `Role: ${applicant.role} (${applicant.training})`,
+      `Specialty or field: ${applicant.specialty}`,
+      `Institution: ${applicant.institution}, ${applicant.country}`,
+    ];
+    const link = new URL("/en/observership/supervisor", siteOrigin(request)).href;
+    const lines = [headline, summary.join("\n"), "Open the admissions workspace for the full application and CV."];
+    const sent = await sendResendEmail({
+      to,
+      subject: `Observership: ${headline.replace(/\.$/, "")}`,
+      html: emailLayout("en", { paragraphs: lines, action: { label: "Open admissions", href: link } }),
+      text: [...lines, "", link].join("\n\n"),
+      idempotencyKey: `observership-team/${appId}/${action}/${app.status}`,
+    });
+    if (!sent) console.error("[observership] team alert not delivered for", action);
+  } catch {
+    console.error("[observership] team alert failed for", action);
+  }
+}
 
 export async function notifyApplicant(client: ObservershipClient, request: Request, appId: string, eventId: string) {
   if (config("SST_OBSERVERSHIP_SEND_EMAIL") !== "1") return;
@@ -96,7 +138,7 @@ export async function notifyApplicant(client: ObservershipClient, request: Reque
     const { data: event } = await client.from("observership_events")
       .select("id,action,created_at,sent_at,notify").eq("id", eventId).eq("application_id", appId).maybeSingle();
     if (!event?.notify || event.sent_at) return;
-    const line = NOTICE_TEXT[event.action];
+    const line = APPLICANT_NOTICES[event.action];
     if (!line) return;
     const { data: app } = await client.from("observership_applications").select("email,locale").eq("id", appId).maybeSingle();
     if (!app) return;

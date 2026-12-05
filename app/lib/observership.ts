@@ -68,7 +68,7 @@ export function validateApplicant(input: unknown): Applicant | null {
   return { ...fields, interests: [...new Set(interests)] };
 }
 
-const ACTIONS = ["review", "interview", "waitlist", "decline", "offer", "accept", "decline_offer", "withdraw", "clear", "complete", "issue", "revoke"] as const;
+export const ACTIONS = ["review", "interview", "waitlist", "decline", "offer", "accept", "decline_offer", "withdraw", "clear", "complete", "issue", "revoke"] as const;
 export type ObservershipAction = typeof ACTIONS[number];
 const ACTION_FIELDS = {
   interview: { at: 37, instructions: 1200 },
@@ -104,6 +104,26 @@ export function validateAction(input: unknown) {
   if (action === "offer" && (payload.interviewComplete !== "on" || !dateOnly(payload.startDate) || !dateOnly(payload.endDate) || !baghdadDateTime(payload.expiresAt))) return null;
   return { id: source.id, action, payload };
 }
+
+/** Staff steps that change nothing the applicant needs to hear about. Must match should_notify in observership_transition. */
+export const SILENT_ACTIONS: readonly ObservershipAction[] = ["review", "clear", "complete"];
+
+/**
+ * The applicant email for each workflow event, keyed by the action name the
+ * database records ("submitted" plus every non-silent action), as [English, Arabic].
+ */
+export const APPLICANT_NOTICES: Record<string, [string, string]> = {
+  submitted: ["We received your observership application.", "استلمنا طلبك للانضمام إلى برنامج الملاحظة الجراحية."],
+  interview: ["You have been invited to an interview.", "تمت دعوتك لإجراء مقابلة."],
+  offer: ["A placement offer is ready for your review.", "عرض الالتحاق بالبرنامج جاهز للمراجعة."],
+  accept: ["We recorded your acceptance. View your application for the next steps.", "تم تسجيل قبولك. راجع طلبك للاطلاع على الخطوات التالية."],
+  waitlist: ["Your observership application is on the waiting list.", "طلبك للانضمام إلى برنامج الملاحظة الجراحية على قائمة الانتظار."],
+  decline: ["A decision on your observership application is available.", "صدر قرار بشأن طلبك للانضمام إلى برنامج الملاحظة الجراحية."],
+  decline_offer: ["We recorded that you declined the placement offer.", "تم تسجيل اعتذارك عن عرض الالتحاق."],
+  withdraw: ["Your observership application has been withdrawn.", "تم سحب طلبك للانضمام إلى برنامج الملاحظة الجراحية."],
+  issue: ["Your certificate of completion is available on your application page.", "شهادة الإتمام متاحة في صفحة طلبك."],
+  revoke: ["There is an update to your certificate record.", "هناك تحديث على سجل شهادتك."],
+};
 
 export function certificateVerificationUrl(origin: string, locale: "en" | "ar", code: string) {
   return new URL(`/${locale}/verify#${code}`, origin).href;

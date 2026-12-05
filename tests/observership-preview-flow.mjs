@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 
-const origin = "http://localhost:4287";
+const origin = process.env.SST_OBSERVERSHIP_ORIGIN || "http://localhost:4287";
 const fixtures = `http://127.0.0.1:${process.env.SST_OBSERVERSHIP_FIXTURE_PORT || "4286"}`;
 const json = { "content-type": "application/json" };
 
@@ -81,10 +81,10 @@ if (guest) {
 const queue = await call("/supervisor", { token: supervisor });
 assert.ok(queue.applications.some((application) => application.id === id));
 const step = (action, fields = {}) => call("/supervisor", { token: supervisor, body: { id, action, ...fields } });
-await call(`/cv?application=${id}`, { token: supervisor, expected: 404 });
-await step("review");
+// No claim step: the program supervisor opens the CV straight from the queue.
 const downloaded = await call(`/cv?application=${id}`, { token: supervisor });
 assert.deepEqual(await downloaded.arrayBuffer(), sampleCv);
+await step("review");
 await step("interview", { at: "2099-01-01T09:00+03:00", instructions: "Demo interview" });
 await fetch(`${fixtures}/test/advance-interview`, { method: "POST" });
 await step("offer", {
@@ -120,6 +120,16 @@ assert.equal((await call("/verify", { body: { code: replacement.code } })).statu
 const finalPdf = await call(`/certificate?id=${replacement.id}`, { token: applicant });
 await writeFile("scratch/observership-pdf/preview-certificate.pdf", Buffer.from(await finalPdf.arrayBuffer()));
 await call("/supervisor", { token: supervisor, body: { action: "admissions", accepting: true } });
+// Admin → Inbox: the Owner reads every application and CV, as with MDT inquiries; nobody else does.
+const adminList = (token) => fetch(`${origin}/api/admin/observership`, { headers: token ? { authorization: `Bearer ${token}` } : {} });
+const owner = await login("owner");
+const listed = await adminList(owner);
+assert.equal(listed.status, 200);
+assert.match(listed.headers.get("cache-control"), /no-store/);
+assert.ok((await listed.json()).data.some((application) => application.id === id));
+assert.equal((await adminList(supervisor)).status, 403, "a supervisor without a staff role does not see the Admin inbox");
+if (!guest) assert.equal((await adminList(applicant)).status, 403);
+assert.deepEqual(await (await call(`/cv?application=${id}`, { token: owner })).arrayBuffer(), sampleCv);
 if (guest) {
   await call("/access", { token: applicant, body: { action: "end" } });
   await call("", { token: applicant, expected: 401 });
