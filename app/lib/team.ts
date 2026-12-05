@@ -73,7 +73,7 @@ const hiwa: RosterMember = {
   name: "Dr. Hiwa Omer Ahmed", displayName: "Dr. Hiwa Omer Baba", credentials: "F.K.B.M.S. (General Surgery)", roleKey: "roleBreastHeadNeckSurgery", portrait: "/staff/hiwa-omer-ahmed.avif", units: BREAST,
 };
 const halkawt: RosterMember = { name: "Dr. Halkawt Omer Ali", credentials: "F.I.B.M.S. (General Surgery)", portrait: "/staff/halkawt.avif", roleKey: "roleBreastHeadNeckSurgery", units: BREAST };
-const sara: RosterMember = { name: "Dr. Sara N. Ahmed", roleKey: "breastPhysicianTitle", units: BREAST };
+const sara: RosterMember = { name: "Dr. Sara N. Ahmed", credentials: "M.B.Ch.B.", roleKey: "breastPhysicianTitle", units: BREAST };
 
 // Directory order follows the team's roster, including members who serve in multiple sections.
 const roster: RosterGroup[] = [
@@ -114,10 +114,10 @@ const roster: RosterGroup[] = [
   {
     key: "head-neck-clinic",
     members: [
-      { name: "Osama A. Ali", displayName: "Dr. Osama A. Ali", credentials: "S.H.O.", portrait: "/staff/Osama A. Ali.avif", ...headNeckClinic, units: HN_AND_PILONIDAL },
-      { name: "Abdullah O. Hassan", displayName: "Dr. Abdullah O. Hassan", credentials: "S.H.O.", portrait: "/staff/Abdullah O. Hassan.avif", ...headNeckClinic, units: HN_AND_PILONIDAL },
-      { name: "Shallaw A. Nasradin", displayName: "Dr. Shalaw A. Nasraldeen", credentials: "S.H.O.", portrait: "/staff/Shallaw A. Nasradin.avif", ...headNeckClinic, units: HN_AND_PILONIDAL },
-      { name: "Shko H. Hassan", displayName: "Dr. Shko H. Hassan", credentials: "M.B.Ch.B.", portrait: "/staff/Shko H. Hassan.avif", ...headNeckClinic },
+      { name: "Osama A. Ali", displayName: "Dr. Osama A. Ali", credentials: "S.H.O. (General Surgery)", portrait: "/staff/Osama A. Ali.avif", ...headNeckClinic, units: HN_AND_PILONIDAL },
+      { name: "Abdullah O. Hassan", displayName: "Dr. Abdullah O. Hassan", credentials: "S.H.O. (General Surgery)", portrait: "/staff/Abdullah O. Hassan.avif", ...headNeckClinic, units: HN_AND_PILONIDAL },
+      { name: "Shallaw A. Nasradin", displayName: "Dr. Shalaw A. Nasraldeen", credentials: "S.H.O. (General Surgery)", portrait: "/staff/Shallaw A. Nasradin.avif", ...headNeckClinic, units: HN_AND_PILONIDAL },
+      { name: "Shko H. Hassan", displayName: "Dr. Shko H. Hassan", credentials: "S.H.O. (General Surgery)", portrait: "/staff/Shko H. Hassan.avif", ...headNeckClinic },
       { name: "Mohammed L. Ahmad", displayName: "Dr. Mohammed L. Ahmed", credentials: "M.B.Ch.B.", portrait: "/staff/Mohammed L. Ahmad.avif", ...headNeckClinic },
       { ...abdullah, ...headNeckClinic },
       { ...daroo, ...headNeckClinic },
@@ -127,13 +127,13 @@ const roster: RosterGroup[] = [
   {
     key: "hypothyroidism",
     members: [
-      { name: "Saeed H. Ali", displayName: "Dr. Saeed H. Ali", credentials: "M.B.Ch.B.", roleKey: "saeedRole", portrait: "/staff/Saeed H. Ali.avif", units: HN },
+      { name: "Saeed H. Ali", displayName: "Dr. Saeed H. Ali", credentials: "GP", roleKey: "saeedRole", portrait: "/staff/Saeed H. Ali.avif", units: HN },
     ],
   },
   {
     key: "hyperthyroidism",
     members: [
-      { name: "Muhammad H. Ali", displayName: "Dr. Mohammed H. Ali", credentials: "M.B.Ch.B.", roleKey: "muhammadRole", portrait: "/staff/Muhammad H. Ali.avif", units: HN },
+      { name: "Muhammad H. Ali", displayName: "Dr. Mohammed H. Ali", credentials: "GP", roleKey: "muhammadRole", portrait: "/staff/Muhammad H. Ali.avif", units: HN },
     ],
   },
   {
@@ -158,7 +158,7 @@ const roster: RosterGroup[] = [
       { name: "Dr. Mohammed H. Rifaat", credentials: "M.B.Ch.B.", portrait: "/staff/mohammed-research.avif", ...research },
       hawzhan,
       { name: "Dr. Twana J. Ali", credentials: "M.B.Ch.B.", portrait: "/staff/twana.avif", ...research },
-      { name: "Dr. Sarkrda Mohammed Jamal", portrait: "/staff/sarkrda.avif", ...research },
+      { name: "Dr. Sarkrda Mohammed Jamal", credentials: "M.B.Ch.B.", portrait: "/staff/sarkrda.avif", ...research },
     ],
   },
   {
@@ -184,13 +184,13 @@ const roster: RosterGroup[] = [
   },
   {
     key: "oncologist",
-    members: [{ name: "Dr. Rebaz H. Ali", roleKey: "oncologistTitle", portrait: "/staff/rebaz-h-ali.avif", units: SHARED }],
+    members: [{ name: "Dr. Rebaz H. Ali", credentials: "F.K.B.M.S., FRCP", roleKey: "oncologistTitle", portrait: "/staff/rebaz-h-ali.avif", units: SHARED }],
   },
   {
     key: "nursing",
     members: [
-      { name: "Mr. Mohammed Abdulkareem Hama Ali", portrait: "/staff/mohammed-nursing.avif", ...nursing },
-      { name: "Ms. Shajwan Ibraim Sabir", ...nursing },
+      { name: "Mr. Mohammed Abdulkareem Hama Ali", credentials: "BSN", portrait: "/staff/mohammed-nursing.avif", ...nursing },
+      { name: "Ms. Shajwan Ibraim Sabir", credentials: "BSN", ...nursing },
     ],
   },
 ];
