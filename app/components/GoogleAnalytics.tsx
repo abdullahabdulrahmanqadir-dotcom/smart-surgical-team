@@ -16,6 +16,10 @@ type AnalyticsWindow = Window & {
  * constructed from the pathname to keep filters and search terms out of
  * analytics entirely.
  */
+function privateObservershipPath(path: string) {
+  return /^\/(?:en|ar)\/(?:observership|verify)(?:\/|$)/.test(path);
+}
+
 export default function GoogleAnalytics() {
   const pathname = usePathname();
   const initialPathname = useRef(pathname);
@@ -23,6 +27,7 @@ export default function GoogleAnalytics() {
   useEffect(() => {
     const analytics = window as AnalyticsWindow;
     const firstPathname = initialPathname.current;
+    if (privateObservershipPath(firstPathname)) return;
     analytics.gtag?.("js", new Date());
     analytics.gtag?.("config", MEASUREMENT_ID, {
       send_page_view: true,
@@ -45,7 +50,7 @@ export default function GoogleAnalytics() {
   }, []);
 
   useEffect(() => {
-    if (pathname === initialPathname.current) return;
+    if (pathname === initialPathname.current || privateObservershipPath(pathname)) return;
     const analytics = window as AnalyticsWindow;
     analytics.gtag?.("event", "page_view", {
       send_to: MEASUREMENT_ID,

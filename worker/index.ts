@@ -100,6 +100,14 @@ const worker = {
     }
 
     try {
+      if (/^\/(?:en|ar)\/(?:observership|verify)(?:\/|$)/.test(url.pathname)) {
+        const response = await handler.fetch(request, env, ctx);
+        const headers = new Headers(response.headers);
+        headers.set("Cache-Control", "private, no-store");
+        headers.set("Referrer-Policy", "no-referrer");
+        headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
+        return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+      }
       return await servePublicDocument(request, env, ctx, () => handler.fetch(request, env, ctx));
     } catch (error) {
       if (!isNotFoundSignal(error)) throw error;

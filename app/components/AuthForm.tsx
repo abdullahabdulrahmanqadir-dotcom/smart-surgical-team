@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { afterSiteSignIn } from "../lib/observership-return";
 import { FormEvent, useState } from "react";
 import { getSupabaseBrowserClient } from "../../lib/supabase/browser";
 import { isTurnstileUnavailable, useTurnstile } from "./Turnstile";
@@ -79,7 +80,7 @@ function SignInForm({ locale, t, protectionT }: { locale: string; t: Dictionary[
       const { error } = await client.auth.signInWithPassword({ email, password, options: { captchaToken } });
       if (error) throw error;
       clearFailures("sign-in", email);
-      window.location.assign(`/${locale}/profile`);
+      window.location.assign(afterSiteSignIn(locale));
     } catch (error) {
       const text = error instanceof Error ? error.message : t.requestError;
       registerFailure("sign-in", email);

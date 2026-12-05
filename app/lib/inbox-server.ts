@@ -126,7 +126,7 @@ export function siteOrigin(request: Request): string {
 export type Email = { to: string; subject: string; html: string; text: string };
 
 /** Sends through Resend. Returns false (and logs) instead of throwing. */
-export async function sendResendEmail(email: Email & { replyTo?: string }): Promise<boolean> {
+export async function sendResendEmail(email: Email & { replyTo?: string; idempotencyKey?: string }): Promise<boolean> {
   const apiKey = config("RESEND_API_KEY");
   if (!apiKey) {
     console.warn("[inbox] RESEND_API_KEY is not set; email not sent:", email.subject);
@@ -135,7 +135,7 @@ export async function sendResendEmail(email: Email & { replyTo?: string }): Prom
   try {
     const response = await fetch("https://api.resend.com/emails", {
       method: "POST",
-      headers: { authorization: `Bearer ${apiKey}`, "content-type": "application/json" },
+      headers: { authorization: `Bearer ${apiKey}`, "content-type": "application/json", ...(email.idempotencyKey ? { "Idempotency-Key": email.idempotencyKey } : {}) },
       body: JSON.stringify({
         from: config("QUESTIONS_FROM_EMAIL") || DEFAULT_FROM,
         to: email.to.split(",").map((address) => address.trim()).filter(Boolean),

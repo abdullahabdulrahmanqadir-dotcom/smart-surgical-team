@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { afterSiteSignIn } from "../lib/observership-return";
 import { FormEvent, useEffect, useState } from "react";
 import { getSupabaseBrowserClient } from "../../lib/supabase/browser";
 import AccountDetailFields from "./AccountDetailFields";
@@ -42,7 +43,7 @@ export default function CompleteProfileForm({ locale, t, signUpT }: { locale: st
         if (!data.user) return setPhase("signed-out");
 
         const metadata = data.user.user_metadata as Record<string, unknown> | null;
-        if (isAccountComplete(metadata)) return window.location.replace(`/${locale}/profile`);
+        if (isAccountComplete(metadata)) return window.location.replace(afterSiteSignIn(locale));
 
         // Google supplies no address at all, so a member arriving here starts
         // on Iraq like the email wizard does rather than on a blank choice.
@@ -71,7 +72,7 @@ export default function CompleteProfileForm({ locale, t, signUpT }: { locale: st
     try {
       const { error: updateError } = await getSupabaseBrowserClient().auth.updateUser({ data: accountMetadataPatch(details, { acceptLegal: true }) });
       if (updateError) throw updateError;
-      window.location.assign(`/${locale}/profile`);
+      window.location.assign(afterSiteSignIn(locale));
     } catch {
       setError(t.error);
       setSaving(false);

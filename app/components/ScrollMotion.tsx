@@ -87,6 +87,11 @@ const revealSelectors = [
   ".summit-faculty-grid > li",
   ".summit-official-grid",
   ".summit-papers > .research-card",
+  ".observer-hero-copy > *",
+  ".observer-facts",
+  ".observer-columns > section",
+  ".observer-overview > section > h2",
+  ".observer-steps > li",
 ];
 
 export default function ScrollMotion() {
