@@ -1,0 +1,160 @@
+[
+ {
+  "case": "case-h01",
+  "title": "Invasive Ductal Carcinoma of the Left Nipple in a 32-Year-Old Female",
+  "summary": "A 32-year-old woman had two months of hardness in the left nipple that was clinically thought to be a nipple adenoma and grew on follow-up ultrasound. Incisional biopsy showed grade II ER- and PR-positive, HER2-negative invasive ductal carcinoma, and central breast-conserving surgery with sentinel node biopsy found a 1.6 cm tumour with clear margins and eight tumour-free nodes (pT1c N0(sn)).",
+  "topic": "breast-malignancy",
+  "sections": [
+   ["presentation", "Patient Presentation:", "A 32-year-old female presented with hardness of the left nipple of two months' duration."],
+   ["examination", "Clinical Examination:", "A small, well-defined, hard area in the medial part of the left nipple, clinically thought to be a nipple adenoma."],
+   ["imaging", "Ultrasonography Findings:", "The left nipple measured about 1 cm and the right nipple 0.5 cm, with oedema of the nipple base. At six months' follow-up the left nipple had grown to 1.7 cm and clinically showed a red surface (BI-RADS U3). The photographs show the right and then the left nipple."],
+   ["biopsy", "Histopathological Examination Pre-Operation:", "Incisional biopsy of the left nipple under local anaesthesia, with the wound closed by sutures without complications: invasive mammary carcinoma involving the dermis without ulceration, grade II, moderately differentiated. Sections show benign epidermis over tissue infiltrated by malignant epithelioid cells arranged in small cords and nests, with infiltrating single cells."],
+   ["ihc", "Immunohistochemistry:", "ER positive, PR positive, HER2 negative, Ki-67 20%. E-cadherin shows retained membranous staining in the tumour cells, supporting the ductal nature of the tumour: consistent with invasive ductal carcinoma of no specific type."],
+   ["procedure", "Surgical Management:", "Left central breast-conserving surgery with axillary sentinel lymph node biopsy and sampling."],
+   ["histopathology", "Histopathological Examination:", "Invasive ductal carcinoma of no specific type, grade II, unifocal, 1.6 cm, with a unifocal 0.2 cm focus of DCIS near the inferior margin. Both resection margins are free. Eight lymph nodes were isolated and all are tumour-free. Pathological stage: pT1c N0(sn) R0."]
+  ],
+  "images": {"keep": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], "radiology": [3, 4], "bands": {"3": [0.14, 0.05], "4": [0.14, 0.05]}, "cover": 12}
+ },
+ {
+  "case": "case-h02",
+  "title": "Paget Disease of the Right Nipple with High-Grade DCIS in a 35-Year-Old Female",
+  "summary": "A 35-year-old woman had a crusted, ulcerated, itchy right nipple for three years with no palpable lump and a normal mammogram. Incisional biopsy showed Paget disease of the nipple, and after central breast-conserving surgery with sentinel node biopsy the final histology showed Paget disease with focal high-grade DCIS, no invasion and tumour-free nodes (pTis N0).",
+  "topic": "breast-malignancy",
+  "sections": [
+   ["presentation", "Patient Presentation:", "A 35-year-old female presented with a right nipple lesion and itching of three years' duration."],
+   ["examination", "Clinical Examination:", "Erythema, crusting and ulceration of the right nipple, with no nipple discharge and no palpable lump."],
+   ["imaging", "Ultrasonography Findings:", "Oval, circumscribed foci centrally at 12 o'clock in the right breast, with a flat, ulcerated nipple (BI-RADS 3), needing tissue confirmation."],
+   ["mammography", "Mammography Findings:", "A single MLO view was normal, with no suspicious underlying lesion."],
+   ["biopsy", "Histopathological Examination Pre-Operation:", "Incisional biopsy of the nipple and areola: Paget disease of the nipple, with no invasive or in situ carcinoma seen. Sections show intraepidermal spread of malignant epithelioid cells in the skin of the nipple."],
+   ["procedure", "Surgical Management:", "Central breast-conserving surgery with axillary sentinel lymph node biopsy."],
+   ["histopathology", "Histopathological Examination:", "Paget disease of the nipple with focal high-grade ductal carcinoma in situ and no invasive component. All axillary lymph nodes are tumour-free. Pathological stage: pTis N0."]
+  ],
+  "images": {"keep": [1, 2, 3, 4, 5, 6], "radiology": [], "boxes": {"3": [[0.55, 0, 1, 0.11]]}, "cover": 4}
+ },
+ {
+  "case": "case-h03",
+  "title": "Invasive Ductal Carcinoma of the Left Breast Treated with Breast-Conserving Surgery in a 54-Year-Old Female",
+  "summary": "A 54-year-old woman had a hard, fixed left breast mass with skin dimpling for more than a year. Core biopsy showed grade II ER- and PR-positive, HER2-negative invasive ductal carcinoma with a negative axillary FNA, and after breast-conserving surgery with sentinel node biopsy the final histology was a 3.2 cm grade III carcinoma with clear margins and three tumour-free nodes (pT2 N0(sn)).",
+  "topic": "breast-malignancy",
+  "sections": [
+   ["presentation", "Patient Presentation:", "A 54-year-old female presented with a left breast mass of more than one year's duration."],
+   ["examination", "Clinical Examination:", "An ill-defined, irregular, hard, fixed mass with a rough surface in the upper inner quadrant of the left breast, causing skin dimpling."],
+   ["imaging", "Ultrasonography Findings:", "A superficially placed, malignant-looking mass in the upper inner quadrant beneath the skin tethering, with borderline axillary lymph nodes."],
+   ["mammography", "Mammography Findings:", "A hyperdense, microlobulated, malignant-looking mass without microcalcification, with borderline axillary lymph nodes."],
+   ["biopsy", "Histopathological Examination Pre-Operation:", "Left breast core needle biopsy: invasive ductal carcinoma (IDC) of no specific type (NST), grade II. Sections show malignant ductal epithelial cells in solid nests and cords infiltrating the breast stroma. Left axillary FNA: negative for malignancy."],
+   ["ihc", "Immunohistochemistry:", "ER positive, PR positive, HER2 negative, Ki-67 26%."],
+   ["ct", "CT Scan Findings:", "No distant metastasis."],
+   ["procedure", "Surgical Management:", "Breast-conserving surgery with axillary sentinel lymph node biopsy."],
+   ["histopathology", "Histopathological Examination:", "Invasive ductal carcinoma of no specific type, poorly differentiated, grade III, unifocal, 3.2 cm, with free resection margins. Three lymph nodes were excised and all are tumour-free. Pathological stage: pT2 N0(sn) R0."]
+  ],
+  "images": {"keep": [1, 2, 3, 4, 5, 6], "radiology": [], "cover": 5}
+ },
+ {
+  "case": "case-h04",
+  "title": "Lymphangioma of the Right Axilla in a 41-Year-Old Male",
+  "summary": "A 41-year-old man had a soft, mobile right axillary mass of six years' duration. Ultrasound and MRI showed a 13 × 10 cm multilocular cystic mass insinuating between the axillary vessels, suggesting a lymphovascular malformation, and wide local excision confirmed a lymphangioma with reactive lymph nodes and no malignancy.",
+  "topic": "breast-region-axilla",
+  "sections": [
+   ["presentation", "Patient Presentation:", "A 41-year-old male presented with a right axillary mass of six years' duration."],
+   ["examination", "Clinical Examination:", "A large, soft, well-defined, mobile palpable mass in the right axilla along the anterior axillary line, with no attachment to the underlying structures."],
+   ["imaging", "Ultrasonography Findings:", "A multilocular cystic area in the right axilla measuring 110 × 53 mm, extending deep into the axilla, with no obvious vascularity and no obvious connection with the great vessels, suggesting a lymphovascular malformation. Both breasts are normal, with no gynaecomastia, collection or mass, and non-specific axillary lymph nodes."],
+   ["mri", "MRI Findings:", "A well-defined, lobulated right axillary soft tissue mass measuring 13 × 10 cm, insinuating between the axillary vessels and lying superficially within the axillary fat without intramuscular extension. It shows thin septal enhancement, with no enhancing feeding vessels, no prominent venous drainage and no fluid level."],
+   ["procedure", "Surgical Management:", "Wide local excision of the right axillary mass, with regular follow-up."],
+   ["histopathology", "Histopathological Examination:", "Lymphangioma with reactive lymph nodes; no malignancy. Sections show fibrofatty tissue containing multiple irregular cystic spaces of different sizes, with thin and thick walls, lined by endothelial cells, with a thin muscle wall focally present, and benign lymphoid cells forming lymphoid follicles, together with a small lymph node showing reactive follicular hyperplasia."]
+  ],
+  "images": {"keep": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "radiology": [3, 4, 5], "bands": {"3": [0.06, 0.04], "4": [0.06, 0.04], "5": [0.06, 0.04]}, "cover": 9}
+ },
+ {
+  "case": "case-h07",
+  "title": "Dermatofibroma of the Right Breast Skin in a 34-Year-Old Lactating Female",
+  "summary": "A 34-year-old breastfeeding woman had a skin lesion on the right breast with no underlying mass, and ultrasound showed only focal skin thickening. Excision under local anaesthesia showed a low-grade cutaneous spindle cell lesion that immunohistochemistry confirmed as a dermatofibroma, clear of the margins.",
+  "topic": "benign-breast",
+  "sections": [
+   ["presentation", "Patient Presentation:", "A 34-year-old breastfeeding female presented with a skin lesion of the right breast, with no underlying mass."],
+   ["imaging", "Ultrasonography Findings:", "Focal skin thickening corresponding to the skin lesion in the upper outer quadrant of the right breast, with normal underlying parenchyma. Both breasts show normal parenchyma with no mastitis, collection or suspicious mass; the nipple-areola complexes show lactational change, skin thickness is normal, and the axillary nodes are non-specific."],
+   ["procedure", "Surgical Management:", "Excision of the right breast skin lesion under local anaesthesia."],
+   ["histopathology", "Histopathological Examination:", "Cutaneous low-grade spindle cell neoplasm, confirmed by immunohistochemistry as a dermatofibroma. The lesion is made of vague fascicles of spindle cells in the papillary and reticular dermis, without extension into the subcutaneous fat or involvement of the overlying epidermis, which shows mild reactive acanthosis and basal layer hyperplasia. The cells have indistinct borders, moderate lightly eosinophilic, somewhat wavy cytoplasm and large elongated nuclei with vesicular chromatin, irregular outlines and conspicuous nucleoli, without significant pleomorphism, noticeable mitotic activity or necrosis. The lesion trails off peripherally but can still be demarcated, with scattered inflammatory cells and capillaries. It lies 0.7 cm from the deep margin and 0.4 cm from the closest (inferior) peripheral margin. A few breast lobules with lactational change are present."],
+   ["ihc", "Immunohistochemistry:", "CD34 negative in the tumour, highlighting blood vessels. Smooth muscle actin mainly highlights blood vessels, with moderate cytoplasmic staining in 30% of the tumour. S100 negative in the tumour cells, highlighting scattered inflammatory cells. EMA negative in the tumour cells."]
+  ],
+  "images": {"keep": [1, 2, 3, 4], "radiology": [], "crop": {"1": [0.42, 0, 1, 1]}, "cover": 1}
+ },
+ {
+  "case": "case-h12",
+  "title": "Locally Advanced Invasive Ductal Carcinoma of the Right Breast with Bone Metastases in a 57-Year-Old Female",
+  "summary": "A 57-year-old woman had a year-long right breast mass, with the whole breast hard, a retracted nipple, erythema reaching the axilla and large axillary nodes. Core biopsy showed invasive ductal carcinoma, a left axillary node FNA showed metastatic carcinoma, CT showed sclerotic metastases in the lumbar spine, and management was palliative.",
+  "topic": "breast-malignancy",
+  "sections": [
+   ["presentation", "Patient Presentation:", "A 57-year-old female presented with a right breast mass of one year's duration."],
+   ["examination", "Clinical Examination:", "The whole right breast was hard with an irregular surface and a retracted nipple, with erythema extending to the axilla and large palpable axillary lymph nodes."],
+   ["imaging", "Ultrasonography Findings:", "A malignant mass extending from the centre towards the upper outer quadrant of the right breast, with diffuse parenchymal oedema and skin thickening extending across to the medial part of the left breast. The oedema extends into the right axilla, obscuring its detail, with suspicious nodes at levels I and II; the left axilla shows borderline level I lymph nodes."],
+   ["mammography", "Mammography Findings:", "CC and MLO views show diffuse shrinkage of the right breast with global asymmetric density, diffuse skin thickening and nipple-areola retraction, in keeping with advanced breast cancer. The left breast is unremarkable, with abnormal left axillary nodes."],
+   ["biopsy", "Histopathological Examination Pre-Operation:", "Right breast core needle biopsy: invasive ductal carcinoma (IDC) of no specific type (NST), moderately differentiated. Left axillary lymph node FNA: metastatic carcinoma. Right axillary lymph node FNA: inconclusive."],
+   ["ct", "CT Scan Findings:", "Axial and sagittal views show sclerotic bone metastases at several levels of the lumbar spine."],
+   ["management", "Management:", "Palliative treatment."]
+  ],
+  "images": {"keep": [1, 2, 3, 4, 5, 6], "radiology": [], "cover": 4}
+ },
+ {
+  "case": "case-h15",
+  "title": "Invasive Mucinous Carcinoma of the Left Breast after Neoadjuvant Chemotherapy in a 56-Year-Old Female",
+  "summary": "A 56-year-old woman had a large, macrolobulated left breast mass; core biopsies showed grade II ER- and PR-positive, HER2-negative invasive carcinoma with mucinous features and axillary node metastasis. Neoadjuvant chemotherapy reduced the tumour by 23%, and after modified radical mastectomy with axillary clearance the final histology was a 6.5 cm invasive mucinous carcinoma with one involved node (RCB-III, ypT3 ypN1a).",
+  "topic": "breast-malignancy",
+  "sections": [
+   ["presentation", "Patient Presentation:", "A 56-year-old female presented with a left breast mass."],
+   ["examination", "Clinical Examination:", "A large, palpable and visible mass in the medial part of the left breast (upper and lower inner quadrants): irregular and macrolobulated, looking like two adjacent masses, hard and slightly mobile."],
+   ["imaging", "Ultrasonography Findings:", "An indistinctly marginated hypoechoic mass with cystic change in the medial left breast between 8 and 12 o'clock, causing a contour bulge and suggesting a high-grade tumour; malignant phyllodes tumour was to be considered."],
+   ["mammography", "Mammography Findings:", "A hyperdense, macrolobulated mass in the medial left breast between 8 and 12 o'clock, occupying the lower medial part and measuring 82 × 78 mm, with no microcalcification."],
+   ["ct", "CT Scan Findings:", "A 7.2 × 5.8 cm left breast mass without chest wall invasion, a 1.1 cm pathological left internal mammary lymph node at the 2nd intercostal space, a few level I left axillary nodes under 6 mm in short axis, and a 2.5 cm cystic structure in the left axilla, either a pathological node with cystic change or a post-biopsy collection. A 4 mm nodule with an adjacent linear scar in the right middle lobe, most likely benign."],
+   ["biopsy", "Histopathological Examination Pre-Operation:", "Left breast core needle biopsy: invasive carcinoma with mucinous features, grade II, moderately differentiated (tubule 3, pleomorphism 2, mitosis 1), with no in situ component, lymphovascular or perineural invasion, necrosis or calcification, and sparse lymphocytic infiltration. Left axillary lymph node core biopsy: metastatic carcinoma with a mucinous component."],
+   ["ihc", "Immunohistochemistry:", "ER positive, PR positive, HER2 negative, Ki-67 19%."],
+   ["procedure", "Surgical Management:", "Neoadjuvant chemotherapy, which reduced the tumour size by 23%, followed by modified radical mastectomy with axillary lymph node dissection."],
+   ["histopathology", "Histopathological Examination:", "Invasive mucinous carcinoma of the left breast, grade II (grading score 6 of 9: tubule 3, pleomorphism 2, mitosis 1), unifocal, 6.5 × 5.5 cm, with infiltrative borders and lymphovascular invasion; no perineural invasion, in situ component, necrosis or calcification, and sparse lymphocytic infiltration. The skin and nipple show no Paget disease, ulceration or dermal lymphatic permeation. The margins are free, the nearest (posterior) 1 cm away. Twenty-three lymph nodes were isolated; one is almost entirely replaced by mucin with scattered malignant epithelial cells floating in the mucin pools, without extranodal extension. Residual cancer burden 3.659 (RCB-III). Pathological stage (AJCC 8th edition): ypT3 ypN1a R0."]
+  ],
+  "images": {"keep": [1, 2, 3, 4, 5], "radiology": [3, 4, 5], "bands": {"3": [0.06, 0.1], "4": [0.06, 0.1], "5": [0.06, 0.1]}, "cover": 4}
+ },
+ {
+  "case": "case-h16",
+  "title": "Metastatic Invasive Ductal Carcinoma with Bilateral Breast Skin Involvement in a 53-Year-Old Female",
+  "summary": "A 53-year-old woman had hard, ulcerated skin changes with peau d'orange in both breasts, crusted ulcerated nipples suggesting Paget disease and bilateral axillary nodes. CT showed a left breast tumour invading the pectoralis major with nodal spread to the neck and mediastinum and suspected lung and pleural metastases; right breast core biopsy showed grade II hormone receptor-positive, HER2-negative invasive ductal carcinoma, and treatment was palliative.",
+  "topic": "breast-malignancy",
+  "sections": [
+   ["presentation", "Patient Presentation:", "A 53-year-old female presented with skin changes in both breasts."],
+   ["examination", "Clinical Examination:", "Bilateral erythematous, dry, hard skin changes with irregular skin infiltration, ulceration and peau d'orange, with crusting and ulceration of both nipples suggesting Paget disease, and palpable axillary lymph nodes on both sides."],
+   ["ct", "CT Scan Findings:", "Chest, abdomen and pelvis CT: an abnormal area in the lateral left breast, most likely tumour, invading the pectoralis major muscle, with bilateral skin thickening. Multiple bilateral level I and II axillary pathological lymph nodes, the largest 1.2 cm in short axis, confluent on the left with prominent lymphatic infiltration. Several lower cervical pathological nodes, the largest 1 cm in short axis (left anterior and posterior, right anterior triangle), a few superior mediastinal nodes and lymphatic infiltration around the left common carotid artery. Several spiculated bilateral pulmonary nodules under 1 cm, suggestive of metastasis, and linear nodules on the right fissure suggestive of pleural metastasis."],
+   ["biopsy", "Histopathological Examination Pre-Operation:", "Right breast core needle biopsy: invasive ductal carcinoma of no specific type, grade II, moderately differentiated (tubule 3, pleomorphism 2, mitosis 2), with lymphovascular invasion; no in situ component, perineural invasion, necrosis or calcification, and sparse lymphocytic infiltration."],
+   ["ihc", "Immunohistochemistry:", "ER positive (Allred score 8, 3+5), PR positive (Allred score 6, 2+4), HER2 negative (score 1), Ki-67 38%."],
+   ["management", "Management:", "Palliative treatment by the oncologist."]
+  ],
+  "images": {"keep": [1, 2, 4, 5, 6], "radiology": [4, 5, 6], "bands": {"4": [0.06, 0.06], "5": [0.06, 0.06], "6": [0.06, 0.06]}, "cover": 4}
+ },
+ {
+  "case": "case-h17",
+  "title": "Granulomatous Mastitis with an Abscess Extending to the Chest Wall in a 34-Year-Old Female",
+  "summary": "A 34-year-old woman had a soft, ill-defined mass in the lower inner right breast for two months. Ultrasound and MRI showed a thick-walled cystic lesion extending through the pectoralis muscle into the intercostal space without reaching the pleura, cytology showed an abscess, and wide local excision showed suppurative granulomatous mastitis with abscess formation and no malignancy.",
+  "topic": "granulomatous-mastitis",
+  "sections": [
+   ["presentation", "Patient Presentation:", "A 34-year-old female presented with a right breast mass of two months' duration."],
+   ["examination", "Clinical Examination:", "An ill-defined, soft, palpable mass in the lower inner quadrant of the right breast, not freely mobile and non-tender, with no redness or swelling."],
+   ["imaging", "Ultrasonography Findings:", "An oblong, thick-walled hypoechoic cystic area in the lower inner quadrant of the right breast with mild surrounding oedema, extending through the pectoralis muscle into the intercostal space but not reaching the pleura (BI-RADS U3)."],
+   ["mri", "MRI Findings:", "A thin-walled enhancing cystic lesion in the lower inner quadrant of the right breast, extending from the intercostal space into the breast, with no enhancing solid part, normal adjacent parenchyma and no connection to the pleural cavity (BI-RADS MR3)."],
+   ["biopsy", "Cytology:", "Pyogenic inflammation with abscess formation."],
+   ["procedure", "Surgical Management:", "Wide local excision of the right breast lesion."],
+   ["histopathology", "Histopathological Examination:", "Suppurative granulomatous mastitis with abscess formation; no malignancy."]
+  ],
+  "images": {"keep": [1, 2, 3, 4, 5, 6, 7, 8], "radiology": [3], "bands": {"3": [0.15, 0.12]}, "cover": 4}
+ },
+ {
+  "case": "case-s03",
+  "title": "Lipoma of the Right Axilla in a 28-Year-Old Female",
+  "summary": "A 28-year-old woman had a soft, mobile right axillary mass for five years. Ultrasound showed a deep, encapsulated fatty lesion of about 10 cm that persisted at six months, and excisional biopsy confirmed a lipoma with unremarkable axillary lymph nodes.",
+  "topic": "breast-region-axilla",
+  "sections": [
+   ["presentation", "Patient Presentation:", "A 28-year-old female presented with a right axillary mass of five years' duration."],
+   ["examination", "Clinical Examination:", "A large, visible, well-defined, mobile, soft mass in the right axillary region."],
+   ["imaging", "Ultrasonography Findings:", "A deeply placed subcutaneous lesion of fat echogenicity in the right axilla, about 10 cm, in favour of a lipoma, gently displacing the adjacent structures with minimal internal vascularity. At six months' follow-up the lesion persisted and appeared encapsulated and lenticular, with fat echogenicity (BI-RADS A3)."],
+   ["procedure", "Surgical Management:", "Excisional biopsy of the lesion."],
+   ["histopathology", "Histopathological Examination:", "Lipoma, with unremarkable axillary lymph nodes. Sections show lobules of mature adipocytes without variation in size or shape."]
+  ],
+  "images": {"keep": [1, 2, 3, 4, 5, 6, 7, 8], "radiology": [], "cover": 4}
+ }
+]

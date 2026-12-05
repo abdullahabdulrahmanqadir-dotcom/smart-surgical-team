@@ -3,7 +3,7 @@
 For each case in the batch JSON: keep only the listed images, in that order;
 black out the full-width top and bottom bands of radiology screenshots (where
 scanners print the patient's name, ID and dates); trim the top of photos marked
-cropTop; black out per-image boxes (normalised x0,y0,x1,y1) where a name sits
+cropTop or crop to a normalised box (x0,y0,x1,y1); black out per-image boxes (normalised x0,y0,x1,y1) where a name sits
 outside the standard bands, or widen the bands per image; strip all metadata; resize to at most 1600 px; save as WebP.
 Writes out/<case>/NN.webp and verify.jpg (every redacted or cropped image,
 large enough to read any text left behind).
@@ -27,10 +27,15 @@ for case in cases:
     black_right = {int(k): v for k, v in imgs.get("blackRight", {}).items()}
     bands = {int(k): v for k, v in imgs.get("bands", {}).items()}
     boxes = {int(k): v for k, v in imgs.get("boxes", {}).items()}
+    crops = {int(k): v for k, v in imgs.get("crop", {}).items()}
     for position, n in enumerate(imgs["keep"], start=1):
         path = glob.glob(os.path.join(src, f"img-{n:02d}.*"))[0]
         im = ImageOps.exif_transpose(Image.open(path)).convert("RGB")
         w, h = im.size
+        if n in crops:
+            x0, y0, x1, y1 = crops[n]
+            im = im.crop((int(w * x0), int(h * y0), int(w * x1), int(h * y1)))
+            w, h = im.size
         if n in crop_top:
             im = im.crop((0, int(h * crop_top[n]), w, h))
             w, h = im.size
@@ -46,7 +51,7 @@ for case in cases:
         im.thumbnail((MAX, MAX))
         target = os.path.join(out, f"{position:02d}.webp")
         im.save(target, "WEBP", quality=82, method=6)  # a fresh image: no EXIF or other metadata
-        if n in crop_top or n in imgs["radiology"] or n in boxes:
+        if n in crop_top or n in imgs["radiology"] or n in boxes or n in crops:
             changed.append((case["case"], n, target))
 
 if changed:
