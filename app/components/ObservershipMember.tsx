@@ -135,7 +135,7 @@ export default function ObservershipMember({ locale, mode, accepting, guestApply
     const form = new FormData(event.currentTarget);
     const file = form.get("cv");
     if (!(file instanceof File) || !file.size) return setError("cv_required");
-    const type = file.name.toLowerCase().endsWith(".pdf") ? CV_TYPES.pdf : file.name.toLowerCase().endsWith(".docx") ? CV_TYPES.docx : "";
+    const type = file.name.toLowerCase().endsWith(".pdf") ? CV_TYPES.pdf : "";
     if (!type || file.size > CV_LIMIT) return setError("cv_invalid");
     setError("");
     let cvId = cv?.file.name === file.name && cv.file.lastModified === file.lastModified && cv.file.size === file.size ? cv.id : "";
@@ -276,7 +276,7 @@ export default function ObservershipMember({ locale, mode, accepting, guestApply
           <input
             type="file"
             name="cv"
-            accept=".pdf,.docx"
+            accept=".pdf,application/pdf"
             required
             disabled={!profile.email}
             aria-label={t.cvLabel}

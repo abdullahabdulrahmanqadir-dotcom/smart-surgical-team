@@ -4,7 +4,8 @@ import { readFile } from "node:fs/promises";
 import { PGlite } from "@electric-sql/pglite";
 import { PDFDocument, StandardFonts } from "pdf-lib";
 
-// Local, disposable preview with invented accounts. Production uses Supabase and a real file scanner.
+// Local, disposable preview with invented accounts. Production uses Supabase; the /scan fixture is
+// only used when SST_OBSERVERSHIP_SCANNER_URL points at it (the pilot runs without a scanner).
 const port = Number(process.env.SST_OBSERVERSHIP_FIXTURE_PORT || "4286");
 const sitePort = Number(process.env.SST_OBSERVERSHIP_SITE_PORT || "4287");
 const db = new PGlite();
@@ -18,6 +19,7 @@ await db.exec(`
 await db.exec(await readFile(new URL("../supabase/migrations/20261205120000_observership.sql", import.meta.url), "utf8"));
 await db.exec(await readFile(new URL("../supabase/migrations/20261205130000_observership_guests.sql", import.meta.url), "utf8"));
 await db.exec(await readFile(new URL("../supabase/migrations/20261205140000_observership_single_supervisor.sql", import.meta.url), "utf8"));
+await db.exec(await readFile(new URL("../supabase/migrations/20261205150000_observership_pdf_only.sql", import.meta.url), "utf8"));
 const inbox = new Map();
 const accounts = [
   { id: "dbfaed02-0c62-4e03-a56d-c94f52882731", email: "applicant@example.invalid", first: "Demo", last: "Observer" },

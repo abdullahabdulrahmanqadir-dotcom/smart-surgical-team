@@ -1,7 +1,7 @@
 export const CV_LIMIT = 10 * 1024 * 1024;
+/** PDF only (owner's choice, 2026-12-05): Word files were dropped with the antivirus scanner. */
 export const CV_TYPES = {
   pdf: "application/pdf",
-  docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
 } as const;
 export const DECLARATION_VERSION = "2026-12-05";
 export const OBSERVERSHIP_ROLES = ["student", "resident", "physician"] as const;

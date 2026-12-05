@@ -62,6 +62,9 @@ if (guest) {
   assert.equal((await call("", { token: applicant })).email, address);
   await call("/cv", { body: sampleCv, type: "application/pdf", expected: 401 });
 }
+const scripted = new TextEncoder().encode("%PDF-1.7\n1 0 obj<</OpenAction<</S/JavaScript/JS(app.alert(1))>>>>endobj\n%%EOF\n");
+assert.equal((await (await call("/cv", { token: applicant, body: scripted, type: "application/pdf", expected: 422 })).json()).error, "cv_unsafe");
+await call("/cv", { token: applicant, body: new TextEncoder().encode("PK word"), type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", expected: 415 });
 const cv = await call("/cv", { token: applicant, body: sampleCv, type: "application/pdf", expected: 201 });
 const { id: cvId } = await cv.json();
 

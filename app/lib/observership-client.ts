@@ -38,6 +38,33 @@ export async function downloadObservership(path: string, filename: string) {
   setTimeout(() => URL.revokeObjectURL(url), 5000);
 }
 
+/**
+ * Opens a CV in the browser's own PDF viewer instead of saving it to disk
+ * (option B, 2026-12-05: no antivirus scanner, so CVs are never opened in a
+ * desktop reader). The tab is opened synchronously inside the click so popup
+ * blockers allow it, detached from this page, then pointed at a blob typed
+ * application/pdf. If the browser refused the tab, the file is saved instead.
+ */
+export async function viewPdf(load: () => Promise<Response>, filename: string) {
+  const tab = window.open("", "_blank");
+  if (tab) tab.opener = null;
+  try {
+    const response = await load();
+    const url = URL.createObjectURL(new Blob([await response.arrayBuffer()], { type: "application/pdf" }));
+    if (tab && !tab.closed) tab.location.replace(url);
+    else {
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = filename;
+      link.click();
+    }
+    setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  } catch (error) {
+    tab?.close();
+    throw error;
+  }
+}
+
 export function observershipError(error: string, t: ObservershipCopy) {
   return Object.hasOwn(t.errors, error) ? t.errors[error as keyof typeof t.errors] : t.errors.unavailable;
 }

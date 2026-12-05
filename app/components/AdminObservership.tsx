@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { OBSERVERSHIP_INTERESTS, OBSERVERSHIP_ROLES, STATUSES, type Applicant, type Interview, type ObservershipStatus, type Placement } from "../lib/observership";
 import { observershipCopy } from "../lib/observership-copy";
+import { viewPdf } from "../lib/observership-client";
 import { IconSearch, IconUsers } from "./icons";
 import "./admin-questions.css";
 
@@ -134,17 +135,14 @@ export default function AdminObservership({ authHeaders, onCountChange }: {
     if (!selected) return;
     setDownloading(true); setDownloadError("");
     try {
-      const response = await fetch(`/api/observership/cv?application=${encodeURIComponent(selected.id)}`, { headers: await headersRef.current() });
-      if (!response.ok) throw new Error(response.status === 404 ? "The CV could not be found." : "The CV could not be downloaded. Please try again.");
-      const blob = await response.blob();
-      const name = response.headers.get("content-disposition")?.match(/filename="([^"]+)"/)?.[1] ?? "observership-cv";
-      const link = document.createElement("a");
-      link.href = URL.createObjectURL(blob);
-      link.download = `${selected.applicant.lastName}-${name}`.replace(/[^\w.-]+/g, "-");
-      link.click();
-      window.setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+      const id = selected.id;
+      await viewPdf(async () => {
+        const response = await fetch(`/api/observership/cv?application=${encodeURIComponent(id)}`, { headers: await headersRef.current() });
+        if (!response.ok) throw new Error(response.status === 404 ? "The CV could not be found." : "The CV could not be opened. Please try again.");
+        return response;
+      }, `${selected.applicant.lastName}-observership-cv.pdf`.replace(/[^\w.-]+/g, "-"));
     } catch (error) {
-      setDownloadError(error instanceof Error ? error.message : "The CV could not be downloaded.");
+      setDownloadError(error instanceof Error ? error.message : "The CV could not be opened.");
     } finally {
       setDownloading(false);
     }
@@ -247,7 +245,7 @@ export default function AdminObservership({ authHeaders, onCountChange }: {
 
               {downloadError && <p className="admin-notice is-warning" role="alert"><b aria-hidden="true">!</b>{downloadError}</p>}
               <div className="aq-actions">
-                <button type="button" className="btn btn-primary" disabled={downloading} onClick={() => void downloadCv()}>{downloading ? "Downloading..." : "Download CV"}</button>
+                <button type="button" className="btn btn-primary" disabled={downloading} onClick={() => void downloadCv()}>{downloading ? "Opening..." : "View CV"}</button>
                 <a className="btn btn-outline" href="/en/observership/supervisor">Open admissions workspace</a>
               </div>
             </>
