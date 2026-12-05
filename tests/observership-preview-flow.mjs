@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 
-const origin = "http://localhost:4287";
+const origin = process.env.SST_OBSERVERSHIP_ORIGIN || "http://localhost:4287";
 const fixtures = `http://127.0.0.1:${process.env.SST_OBSERVERSHIP_FIXTURE_PORT || "4286"}`;
 const json = { "content-type": "application/json" };
 
@@ -81,10 +81,10 @@ if (guest) {
 const queue = await call("/supervisor", { token: supervisor });
 assert.ok(queue.applications.some((application) => application.id === id));
 const step = (action, fields = {}) => call("/supervisor", { token: supervisor, body: { id, action, ...fields } });
-await call(`/cv?application=${id}`, { token: supervisor, expected: 404 });
-await step("review");
+// No claim step: the program supervisor opens the CV straight from the queue.
 const downloaded = await call(`/cv?application=${id}`, { token: supervisor });
 assert.deepEqual(await downloaded.arrayBuffer(), sampleCv);
+await step("review");
 await step("interview", { at: "2099-01-01T09:00+03:00", instructions: "Demo interview" });
 await fetch(`${fixtures}/test/advance-interview`, { method: "POST" });
 await step("offer", {

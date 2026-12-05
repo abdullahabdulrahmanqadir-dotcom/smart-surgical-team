@@ -2,10 +2,11 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { PGlite } from "@electric-sql/pglite";
-import { CV_TYPES, validateApplicant, validateAction, certificateVerificationUrl } from "../app/lib/observership.ts";
+import { ACTIONS, APPLICANT_NOTICES, CV_TYPES, SILENT_ACTIONS, validateApplicant, validateAction, certificateVerificationUrl } from "../app/lib/observership.ts";
 
 const migration = await readFile(new URL("../supabase/migrations/20261205120000_observership.sql", import.meta.url), "utf8");
 const guestMigration = await readFile(new URL("../supabase/migrations/20261205130000_observership_guests.sql", import.meta.url), "utf8");
+const singleSupervisorMigration = await readFile(new URL("../supabase/migrations/20261205140000_observership_single_supervisor.sql", import.meta.url), "utf8");
 const applicant = {
   firstName: "Demo", lastName: "Observer", role: "student", training: "Final year",
   specialty: "Surgical education", institution: "Example University", country: "Iraq",
@@ -39,7 +40,16 @@ async function bootstrap(db) {
   `);
   await db.exec(migration);
   await db.exec(guestMigration);
+  await db.exec(singleSupervisorMigration);
 }
+
+test("every event the database marks for notice has an applicant email in both languages", () => {
+  // The database records the action name ("offer", not "offered"); a missing key silently sends nothing.
+  for (const name of ["submitted", ...ACTIONS.filter((action) => !SILENT_ACTIONS.includes(action))]) {
+    const [en, ar] = APPLICANT_NOTICES[name] ?? [];
+    assert.ok(en && ar, `no applicant email for "${name}"`);
+  }
+});
 
 test("private PostgreSQL admissions complete, issue, revoke, and protect an award", async (t) => {
   const db = new PGlite();
@@ -79,10 +89,11 @@ test("private PostgreSQL admissions complete, issue, revoke, and protect an awar
   await db.exec("reset role");
 
   await assert.rejects(action(idA, b, "review"), /not_found/);
+  await assert.rejects(action(idA, b, "interview", { at: "2024-01-01T11:00+03:00", instructions: "Demo interview" }), /not_found/);
+  // One program supervisor role: no claim step, and any listed supervisor may act.
   await action(idA, supervisor, "review");
-  await assert.rejects(action(idA, otherSupervisor, "interview"), /not_found/);
-  await action(idA, supervisor, "interview", { at: "2024-01-01T11:00+03:00", instructions: "Demo interview" });
-  await action(idB, supervisor, "review");
+  await action(idA, otherSupervisor, "interview", { at: "2024-01-01T11:00+03:00", instructions: "Demo interview" });
+  assert.equal((await db.query("select supervisor_id from public.observership_applications where id = $1", [idA])).rows[0].supervisor_id, otherSupervisor);
   await action(idB, supervisor, "interview", { at: "2024-01-01T11:00+03:00", instructions: "Demo interview" });
   const offer = { interviewComplete: "on", unit: "Clinic", startDate: "2099-02-01", endDate: "2099-05-01", expiresAt: "2099-01-29T12:00+03:00", schedule: "Agreed", scope: "Observe", requirements: "Agreed" };
   await assert.rejects(action(idA, supervisor, "offer", { ...offer, endDate: "2099-04-01" }), /invalid_offer/);
@@ -99,7 +110,7 @@ test("private PostgreSQL admissions complete, issue, revoke, and protect an awar
   await db.query("update public.observership_applications set offer = offer || $1::jsonb where id = $2",
     [JSON.stringify({ startDate: "2024-02-01", endDate: "2024-05-01" }), idA]);
   await action(idA, supervisor, "complete", { evidence: "Demo completion" });
-  await assert.rejects(action(idA, otherSupervisor, "issue", { name: "Demo Observer" }), /not_found/);
+  await assert.rejects(action(idA, b, "issue", { name: "Demo Observer" }), /not_found/);
   await action(idA, supervisor, "issue", { name: "Demo Observer" });
   await assert.rejects(action(idA, supervisor, "issue", { name: "Demo Observer" }), /duplicate key/);
   const issued = (await db.query("select * from public.observership_certificates")).rows[0];
@@ -117,7 +128,12 @@ test("private PostgreSQL admissions complete, issue, revoke, and protect an awar
   assert.equal((await db.query("select public.observership_verification_allowed('sample') as allowed")).rows[0].allowed, false);
   assert.equal((await db.query("select public from storage.buckets")).rows[0].public, false);
   await db.query("delete from auth.users where id = $1", [a]);
-  assert.equal((await db.query("select count(*)::int as count from public.observership_certificates")).rows[0].count, 0);
+  assert.equal((await db.query("select count(*)::int as count from public.observership_applications where id = $1", [idA])).rows[0].count, 0);
+  // Issued awards outlive the account, so a shared verification code still answers.
+  const kept = (await db.query("select application_id, snapshot, revoked_at from public.observership_certificates where code = $1", [replaced.code])).rows[0];
+  assert.equal(kept.application_id, null);
+  assert.equal(kept.snapshot.name, "Updated Observer");
+  assert.equal(kept.revoked_at, null);
   assert.equal((await db.query("select account_id from public.observership_documents where id = $1", [cvA])).rows[0].account_id, null);
 });
 

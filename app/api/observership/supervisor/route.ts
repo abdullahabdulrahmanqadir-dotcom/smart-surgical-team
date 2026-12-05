@@ -14,7 +14,7 @@ export async function GET(request: Request) {
     client.from("observership_settings").select("accepting,max_concurrent").eq("singleton", true).single(),
     client.from("observership_applications")
       .select(`${APPLICATION_COLUMNS},supervisor_id,completion,awards:observership_certificates(${AWARD_COLUMNS}),notices:observership_events(id,action,sent_at,created_at)`)
-      .or(`supervisor_id.is.null,supervisor_id.eq.${user.id}`).eq("notices.notify", true)
+      .eq("notices.notify", true)
       .order("created_at", { referencedTable: "notices", ascending: false }).limit(1, { referencedTable: "notices" })
       .order("created_at", { ascending: false }).limit(150),
   ]);
@@ -34,11 +34,12 @@ export async function POST(request: Request) {
   if (!body) return failure("invalid_request", 400);
   if (body.action === "admissions") {
     if (typeof body.accepting !== "boolean") return failure("invalid_request", 400);
-    const { error } = await client.from("observership_settings").update({ accepting: body.accepting }).eq("singleton", true);
+    const { error } = await client.from("observership_settings")
+      .update({ accepting: body.accepting, updated_at: new Date().toISOString(), updated_by: user.id }).eq("singleton", true);
     return error ? databaseFailure(error) : result({ ok: true });
   }
   if (body.action === "retry_notice" && validId(body.id) && validId(body.eventId)) {
-    const { data } = await client.from("observership_applications").select("id").eq("id", body.id).eq("supervisor_id", user.id).maybeSingle();
+    const { data } = await client.from("observership_applications").select("id").eq("id", body.id).maybeSingle();
     if (!data) return failure("not_found", 404);
     await notifyApplicant(client, request, body.id, body.eventId);
     return result({ ok: true });

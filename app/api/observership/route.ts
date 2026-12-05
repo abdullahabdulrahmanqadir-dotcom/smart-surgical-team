@@ -2,7 +2,7 @@ import { refuseForeignRequest } from "../../lib/inbox-server";
 import { authorizeApplicant, guestApplicationsEnabled } from "../../lib/observership-access";
 import { DECLARATION_VERSION, record, validId, validateAction, validateApplicant } from "../../lib/observership";
 import {
-  APPLICATION_COLUMNS, AWARD_COLUMNS, applicantView, databaseFailure, failure, notifyApplicant, result,
+  APPLICATION_COLUMNS, AWARD_COLUMNS, applicantView, databaseFailure, failure, notifyApplicant, notifyTeam, result,
 } from "../../lib/observership-server";
 
 export async function GET(request: Request) {
@@ -39,13 +39,17 @@ export async function POST(request: Request) {
     if (error) return databaseFailure(error);
     const { data: event } = await client.from("observership_events").select("id").eq("application_id", id).eq("action", "submitted").maybeSingle();
     if (event) await notifyApplicant(client, request, id, event.id);
+    await notifyTeam(client, request, id, "submitted");
     return result({ id }, 201);
   }
   const action = validateAction(body);
   if (!action || !["accept", "decline_offer", "withdraw"].includes(action.action)) return failure("invalid_request", 400);
-  const { error } = await client.rpc("observership_transition", {
+  const { data: eventId, error } = await client.rpc("observership_transition", {
     application_id: action.id, actor_id: kind === "account" ? ownerId : null,
     ...(kind === "guest" ? { guest_actor_id: ownerId } : {}), action_name: action.action, payload: action.payload,
   });
-  return error ? databaseFailure(error) : result({ ok: true });
+  if (error) return databaseFailure(error);
+  await notifyApplicant(client, request, action.id, eventId);
+  await notifyTeam(client, request, action.id, action.action);
+  return result({ ok: true });
 }

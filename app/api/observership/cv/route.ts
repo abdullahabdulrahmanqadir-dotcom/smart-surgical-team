@@ -3,7 +3,7 @@ import { authorizeApplicant, guestApplicationsEnabled } from "../../../lib/obser
 import { CV_LIMIT, CV_TYPES, validId } from "../../../lib/observership";
 import { validCvBytes } from "../../../lib/observership-cv";
 import {
-  acceptingApplications, CV_BUCKET, databaseFailure, failure, PRIVATE_HEADERS, result,
+  acceptingApplications, CV_BUCKET, databaseFailure, failure, PRIVATE_HEADERS, result, supervisor,
 } from "../../../lib/observership-server";
 
 async function readFile(request: Request) {
@@ -98,15 +98,18 @@ export async function GET(request: Request) {
   const id = new URL(request.url).searchParams.get("application");
   if (!validId(id)) return failure("not_found", 404);
   const { client, id: ownerId, kind } = auth;
-  const { data: application } = await client.from("observership_applications").select("cv_id,supervisor_id")
-    .eq("id", id).or(kind === "guest" ? `guest_id.eq.${ownerId}` : `account_id.eq.${ownerId},supervisor_id.eq.${ownerId}`).maybeSingle();
+  // The program has one supervisor role: anyone listed in observership_supervisors may open any CV.
+  const staff = kind === "account" && !(await supervisor(client, ownerId) instanceof Response);
+  const applications = client.from("observership_applications").select("cv_id").eq("id", id);
+  const { data: application } = await (staff ? applications
+    : applications.eq(kind === "guest" ? "guest_id" : "account_id", ownerId)).maybeSingle();
   if (!application) return failure("not_found", 404);
   const { data: document } = await client.from("observership_documents").select("object_key,media_type")
     .eq("id", application.cv_id).eq("ready", true).maybeSingle();
   if (!document) return failure("not_found", 404);
   const { data: blob, error } = await client.storage.from(CV_BUCKET).download(document.object_key);
   if (error) return failure("unavailable", 503);
-  if (kind === "account" && application.supervisor_id === ownerId) {
+  if (staff) {
     const audit = await client.from("observership_events").insert({ application_id: id, actor: ownerId, action: "cv_download", notify: false });
     if (audit.error) return failure("unavailable", 503);
   }

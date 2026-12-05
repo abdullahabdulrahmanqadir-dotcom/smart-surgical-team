@@ -6,6 +6,7 @@ import { PDFDocument, StandardFonts } from "pdf-lib";
 
 // Local, disposable preview with invented accounts. Production uses Supabase and a real file scanner.
 const port = Number(process.env.SST_OBSERVERSHIP_FIXTURE_PORT || "4286");
+const sitePort = Number(process.env.SST_OBSERVERSHIP_SITE_PORT || "4287");
 const db = new PGlite();
 await db.exec(`
   create role anon; create role authenticated; create role service_role bypassrls;
@@ -15,6 +16,7 @@ await db.exec(`
 `);
 await db.exec(await readFile(new URL("../supabase/migrations/20261205120000_observership.sql", import.meta.url), "utf8"));
 await db.exec(await readFile(new URL("../supabase/migrations/20261205130000_observership_guests.sql", import.meta.url), "utf8"));
+await db.exec(await readFile(new URL("../supabase/migrations/20261205140000_observership_single_supervisor.sql", import.meta.url), "utf8"));
 const inbox = new Map();
 const accounts = [
   { id: "dbfaed02-0c62-4e03-a56d-c94f52882731", email: "applicant@example.invalid", first: "Demo", last: "Observer" },
@@ -187,7 +189,7 @@ createServer(async (request, response) => {
         return respond(response, 400, { error: "Use a fictional example.invalid address." });
       }
       const destination = new URL(link);
-      if (!["http://localhost:4287","http://127.0.0.1:4287"].includes(destination.origin) ||
+      if (![`http://localhost:${sitePort}`, `http://127.0.0.1:${sitePort}`].includes(destination.origin) ||
         !/^\/(en|ar)\/observership\/access$/.test(destination.pathname) || !/^#[A-Za-z0-9_-]{43}$/.test(destination.hash)) {
         return respond(response, 400, { error: "Invalid preview link." });
       }

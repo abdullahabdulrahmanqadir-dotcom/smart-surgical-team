@@ -32,13 +32,15 @@ Enter an address ending in `@example.invalid` on the form and choose **Send veri
 
 Run `npm run test:observership` for isolated database checks. With both local servers running, run `node tests/observership-preview-flow.mjs --guest` to exercise the email-only HTTP workflow, including the PDF download and immediate certificate revocation.
 
-For a different fixture port, set `SST_OBSERVERSHIP_FIXTURE_PORT` and update the loopback URLs in `.env.local`. Use the same port for the HTTP smoke tests.
+For different ports, set `SST_OBSERVERSHIP_FIXTURE_PORT` and `SST_OBSERVERSHIP_SITE_PORT` for the fixture, update the loopback URLs in `.env.local`, and pass the same fixture port plus `SST_OBSERVERSHIP_ORIGIN` to the HTTP smoke tests.
 
 ## Prepare a staging environment
 
-Apply both observership migrations to an isolated Supabase project. Configure the preview Worker with that project's database and Auth credentials, a canonical staging origin, and the feature flags. Guest email confirmation needs Resend, Turnstile and the existing IP hashing secret. Use the expected sign-in callback URLs for the staging origin. Keep HTTP access restricted to reviewers during staging.
+Apply the three observership migrations in filename order (`20261205120000`, `20261205130000`, `20261205140000`). Configure the preview Worker with that project's database and Auth credentials, a canonical staging origin, and the feature flags. Guest email confirmation needs Resend, Turnstile and the existing IP hashing secret. Use the expected sign-in callback URLs for the staging origin. Keep HTTP access restricted to reviewers during staging.
 
-Assign designated supervisors in `public.observership_supervisors` using their existing Auth account IDs. Set the agreed simultaneous placement capacity in `public.observership_settings.max_concurrent`. Permissions apply to assigned applications, approved placements and certificate issuance. The admissions supervisor also supervises the offered placement in this version.
+Add the program supervisor to `public.observership_supervisors` using their existing Auth account ID, with the name and title the certificate should carry. There is no per-application assignment: anyone listed sees every application, opens CVs, makes offers and signs certificates, and `supervisor_id` records who acted last. Set the agreed simultaneous placement capacity in `public.observership_settings.max_concurrent`.
+
+Set `OBSERVERSHIP_TEAM_EMAIL` to the mailbox that should hear about every new application and every applicant response (accept, decline, withdraw). It falls back to `QUESTIONS_ALERT_EMAILS`, then `QUESTIONS_TEAM_EMAIL`. The alert carries the applicant's name, email, role, institution and country; the CV and written answers stay in the workspace. Issued certificates are kept, without their application, when an applicant deletes their account, so verification still answers.
 
 Configure a private scanner through `SST_OBSERVERSHIP_SCANNER_URL` and `SST_OBSERVERSHIP_SCANNER_TOKEN`. The endpoint receives the file body and a bearer token. It must return HTTP 200 with `{"clean":true}` only when the scan passes. Check the scanner, storage access, and 10 MB limit before collecting real CVs. Enable Resend messages with `SST_OBSERVERSHIP_SEND_EMAIL=1` only when the intended recipients and delivery environment are configured.
 
