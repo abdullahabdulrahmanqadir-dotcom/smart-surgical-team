@@ -118,7 +118,8 @@ export async function GET(request: Request) {
   const applications = client.from("observership_applications").select("cv_id").eq("id", id);
   const { data: application } = await (staff ? applications
     : applications.eq(kind === "guest" ? "guest_id" : "account_id", ownerId)).maybeSingle();
-  if (!application) return failure("not_found", 404);
+  // cv_id is null once the retention job has deleted the CV (12 months after the decision).
+  if (!application?.cv_id) return failure("not_found", 404);
   const { data: document } = await client.from("observership_documents").select("object_key,media_type")
     .eq("id", application.cv_id).eq("ready", true).maybeSingle();
   if (!document) return failure("not_found", 404);

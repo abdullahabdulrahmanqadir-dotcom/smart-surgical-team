@@ -9,6 +9,7 @@ const migration = await readFile(new URL("../supabase/migrations/20261205120000_
 const guestMigration = await readFile(new URL("../supabase/migrations/20261205130000_observership_guests.sql", import.meta.url), "utf8");
 const singleSupervisorMigration = await readFile(new URL("../supabase/migrations/20261205140000_observership_single_supervisor.sql", import.meta.url), "utf8");
 const pdfOnlyMigration = await readFile(new URL("../supabase/migrations/20261205150000_observership_pdf_only.sql", import.meta.url), "utf8");
+const retentionMigration = await readFile(new URL("../supabase/migrations/20261205160000_observership_retention.sql", import.meta.url), "utf8");
 const applicant = {
   firstName: "Demo", lastName: "Observer", role: "student", training: "Final year",
   specialty: "Surgical education", institution: "Example University", country: "Iraq",
@@ -39,11 +40,18 @@ async function bootstrap(db) {
     create table auth.users(id uuid primary key);
     create schema storage;
     create table storage.buckets(id text primary key,name text,public boolean,file_size_limit integer,allowed_mime_types text[]);
+    create table storage.objects(bucket_id text, name text);
+    create schema vault;
+    create table vault.decrypted_secrets(name text primary key, decrypted_secret text);
+    create schema net;
+    create table net.calls(url text, headers jsonb);
+    create function net.http_delete(url text, headers jsonb) returns bigint language sql as $$ insert into net.calls values (url, headers); select 1::bigint $$;
   `);
   await db.exec(migration);
   await db.exec(guestMigration);
   await db.exec(singleSupervisorMigration);
   await db.exec(pdfOnlyMigration);
+  await db.exec(retentionMigration);
 }
 
 test("every event the database marks for notice has an applicant email in both languages", () => {
@@ -218,4 +226,83 @@ trailer<</Root 1 0 R>>
   assert.equal(checkCv(new TextEncoder().encode("%PDF-1.7 truncated without an end marker"), CV_TYPES.pdf), "invalid");
   const big = new Uint8Array(CV_LIMIT + 1); big.set(pdf(""));
   assert.equal(checkCv(big, CV_TYPES.pdf), "invalid");
+});
+
+test("the retention job deletes CVs and applications on schedule and keeps certificates verifiable", async (t) => {
+  const db = new PGlite();
+  t.after(() => db.close());
+  await bootstrap(db);
+  const purge = async () => (await db.query("select public.observership_purge() as r")).rows[0].r;
+  const app = async (label, status, decidedAgo, action, { certificate = false } = {}) => {
+    const user = crypto.randomUUID(), doc = crypto.randomUUID(), id = crypto.randomUUID();
+    await db.query("insert into auth.users values ($1)", [user]);
+    await db.query("insert into public.observership_documents(id, account_id, object_key, media_type, ready, created_at) values ($1,$2,$3,'application/pdf',true, now() - interval '7 years')", [doc, user, `${user}/${doc}.pdf`]);
+    await db.query("insert into storage.objects values ('sst-observership-cv', $1)", [`${user}/${doc}.pdf`]);
+    await db.query(`insert into public.observership_applications(id, account_id, cv_id, email, locale, applicant, declaration_version, status)
+      values ($1,$2,$3,$4,'en',$5,'test',$6)`, [id, user, doc, `${label}@example.invalid`, JSON.stringify(applicant), status]);
+    if (action) await db.query(`insert into public.observership_events(application_id, action, created_at) values ($1,$2, now() - $3::interval)`, [id, action, decidedAgo]);
+    let code = null;
+    if (certificate) code = (await db.query("insert into public.observership_certificates(application_id, snapshot) values ($1, '{}') returning code", [id])).rows[0].code;
+    return { id, doc, key: `${user}/${doc}.pdf`, code };
+  };
+  const declinedOld = await app("declined-old", "declined", "13 months", "decline");
+  const withdrawnRecent = await app("withdrawn-recent", "withdrawn", "11 months", "withdraw");
+  const completedOld = await app("completed-old", "completed", "13 months", "complete", { certificate: true });
+  const completedAncient = await app("completed-ancient", "completed", "6 years", "complete", { certificate: true });
+  const pending = await app("pending", "submitted", null, null);
+  await db.query("update public.observership_applications set created_at = now() - interval '3 years' where id = $1", [pending.id]);
+  const orphan = async (age) => {
+    const doc = crypto.randomUUID();
+    await db.query("insert into public.observership_documents(id, object_key, media_type, created_at) values ($1,$2,'application/pdf', now() - $3::interval)", [doc, `loose/${doc}.pdf`, age]);
+    await db.query("insert into storage.objects values ('sst-observership-cv', $1)", [`loose/${doc}.pdf`]);
+    return { doc, key: `loose/${doc}.pdf` };
+  };
+  const abandoned = await orphan("26 hours"), uploading = await orphan("2 hours");
+  const exists = async (table, id) => (await db.query(`select 1 from public.${table} where id = $1`, [id])).rows.length === 1;
+
+  // Without the Vault secrets nothing is sent to Storage and no CV row is removed.
+  let result = await purge();
+  assert.equal(result.storage_configured, false);
+  assert.equal((await db.query("select count(*)::int as n from net.calls")).rows[0].n, 0);
+  assert.ok(await exists("observership_documents", completedOld.doc));
+
+  await db.exec("insert into vault.decrypted_secrets values ('observership_storage_url','https://project.example'), ('observership_storage_key','service-key')");
+  await db.exec("delete from net.calls");
+  result = await purge();
+  const requested = (await db.query("select url, headers from net.calls")).rows;
+  assert.deepEqual(requested.map((call) => call.url.replace("https://project.example/storage/v1/object/sst-observership-cv/", "")).sort(),
+    [declinedOld.key, completedOld.key, completedAncient.key, abandoned.key].sort());
+  assert.equal(requested[0].headers.authorization, "Bearer service-key");
+  // Applications past their period are gone; the rest stay.
+  assert.equal(await exists("observership_applications", declinedOld.id), false);
+  assert.equal(await exists("observership_applications", completedAncient.id), false);
+  for (const kept of [withdrawnRecent, completedOld, pending]) assert.ok(await exists("observership_applications", kept.id));
+  // Certificates outlive their application and stay verifiable.
+  for (const award of [completedOld, completedAncient]) {
+    assert.equal((await db.query("select count(*)::int as n from public.observership_certificates where code = $1 and revoked_at is null", [award.code])).rows[0].n, 1);
+  }
+  assert.equal((await db.query("select application_id from public.observership_certificates where code = $1", [completedAncient.code])).rows[0].application_id, null);
+  assert.ok(await exists("observership_documents", uploading.doc));
+
+  // Once Storage has deleted the files, the next run removes their rows; the completed record keeps its data without a CV.
+  await db.query("delete from storage.objects where name = any($1)", [[declinedOld.key, completedOld.key, abandoned.key, completedAncient.key]]);
+  result = await purge();
+  for (const gone of [declinedOld, completedOld, abandoned, completedAncient]) assert.equal(await exists("observership_documents", gone.doc), false);
+  assert.equal((await db.query("select cv_id from public.observership_applications where id = $1", [completedOld.id])).rows[0].cv_id, null);
+  for (const kept of [withdrawnRecent, pending, uploading]) assert.ok(await exists("observership_documents", kept.doc));
+
+  // Guest housekeeping: expired sessions, used links and unused addresses go; a guest with an application stays.
+  const lonely = crypto.randomUUID(), active = crypto.randomUUID();
+  await db.query("insert into public.observership_guests(id, email, created_at) values ($1, 'lonely@example.invalid', now() - interval '31 days'), ($2, 'active@example.invalid', now() - interval '31 days')", [lonely, active]);
+  await db.query("insert into public.observership_guest_sessions(token_hash, guest_id, expires_at) values ('old', $1, now() - interval '1 hour')", [lonely]);
+  await db.query("insert into public.observership_access_links(token_hash, guest_id, destination, used_at) values ('used', $1, 'apply', now())", [lonely]);
+  const doc = crypto.randomUUID();
+  await db.query("insert into public.observership_documents(id, guest_id, object_key, media_type) values ($1,$2,'g.pdf','application/pdf')", [doc, active]);
+  await db.query(`insert into public.observership_applications(guest_id, cv_id, email, locale, applicant, declaration_version)
+    values ($1,$2,'active@example.invalid','en',$3,'test')`, [active, doc, JSON.stringify(applicant)]);
+  await purge();
+  assert.equal((await db.query("select count(*)::int as n from public.observership_guest_sessions")).rows[0].n, 0);
+  assert.equal((await db.query("select count(*)::int as n from public.observership_access_links")).rows[0].n, 0);
+  assert.equal(await exists("observership_guests", lonely), false);
+  assert.ok(await exists("observership_guests", active));
 });
