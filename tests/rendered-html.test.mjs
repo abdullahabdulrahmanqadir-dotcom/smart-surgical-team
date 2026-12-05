@@ -126,29 +126,29 @@ test("renders the public staff directory with its local portraits", async () => 
     [...section.matchAll(/<h4[^>]*>([^<]+)<\/h4>/g)].map(([, name]) => name),
   ]), [
     ["Head of the Head and Neck and Breast and PNS Surgeries", ["Prof. Dr. Abdulwahid M. Salih"]],
-    ["Research Team", [
-      "Dr. Abdullah A. Qadir", "Dr. Harzal H. Fatih", "Dr. Banu T. Mazin", "Dr. Sima Radha HamaKhurshid",
-      "Dr. Daroo A. Kareem", "Dr. Mohammed H. Rifaat", "Dr. Hawzhan Abubakr Abdalla", "Dr. Twana J. Ali", "Dr. Sarkrda Mohammed Jamal",
-    ]],
-    ["Breast Surgeons", ["Dr. Rebaz Omer Muhammed", "Dr. Hiwa Omer Ahmed", "Dr. Halkawt", "Dr. Shaban L. Tofiq"]],
-    ["Breast Physician", ["Dr. Sara N. Ahmed"]],
-    ["Breast Clinic Team", [
-      "Dr. Sara N. Ahmed", "Dr. Vanya Ibrahim Jwamer", "Dr. Shilan R. Qadir", "Dr. Harzal H. Fatih", "Dr. Sima Radha HamaKhurshid", "Dr. Banu T. Mazin",
-    ]],
     ["Head and Neck Surgeons", [
-      "Dr. Rebaz Omer Muhammed", "Dr. Hiwa Omer Ahmed", "Dr. Aso", "Dr. Yadgar", "Dr. Karzan", "Dr. Hardi",
-      "Dr. Nawshirwan", "Dr. Mohammed Beg", "Dr. Mohammed Sattar", "Dr. Emad Sadraldeen",
+      "Dr. Emad S. Seddiq", "Dr. Yadgar A. Saeed", "Dr. Aso S. Muhialdeen", "Dr. Hardi M. Zahir", "Dr. Hiwa Omer Baba", "Dr. Rebaz Omer Muhammed",
+      "Dr. Karzan M. Salih", "Dr. Halkawt Omer Ali", "Dr. Nawshirwan Mustafa", "Dr. Muhammed Bag A. Ali", "Dr. Mohammed Star Al-Jaf",
     ]],
+    ["Breast Surgeons", ["Dr. Rebaz Omer Muhammed", "Dr. Hiwa Omer Baba", "Dr. Halkawt Omer Ali", "Dr. Shaban L. Tofiq"]],
     ["Head and Neck Clinic Team", [
       "Dr. Osama A. Ali", "Dr. Abdullah O. Hassan", "Dr. Shalaw A. Nasraldeen", "Dr. Shko H. Hassan", "Dr. Mohammed L. Ahmed",
       "Dr. Abdullah A. Qadir", "Dr. Daroo A. Kareem", "Dr. Hawzhan Abubakr Abdalla",
     ]],
-    ["Hyperthyroidism Clinic", ["Dr. Mohammed H. Ali"]],
     ["Hypothyroidism Clinic", ["Dr. Saeed H. Ali"]],
-    ["Oncologist", ["Dr. Rebaz H. Ali"]],
+    ["Hyperthyroidism Clinic", ["Dr. Mohammed H. Ali"]],
+    ["Breast Physician", ["Dr. Sara N. Ahmed"]],
+    ["Breast Clinic Team", [
+      "Dr. Sara N. Ahmed", "Dr. Vanya Ibrahim Jwamer", "Dr. Shilan R. Qadir", "Dr. Harzal H. Fatih", "Dr. Sima Radha HamaKhurshid", "Dr. Banu T. Mazin",
+    ]],
+    ["Research Team", [
+      "Dr. Abdullah A. Qadir", "Dr. Harzal H. Fatih", "Dr. Banu T. Mazin", "Dr. Sima Radha HamaKhurshid",
+      "Dr. Daroo A. Kareem", "Dr. Mohammed H. Rifaat", "Dr. Hawzhan Abubakr Abdalla", "Dr. Twana J. Ali", "Dr. Sarkrda Mohammed Jamal",
+    ]],
     ["Radiologist", ["Dr. Aras J. Qarakhy"]],
     ["Histopathologist", ["Dr. Ari M. Abdullah"]],
     ["Endocrinologist", ["Dr. Shaho F. Ahmed"]],
+    ["Oncologist", ["Dr. Rebaz H. Ali"]],
     ["Nurses", ["Mr. Mohammed Abdulkareem Hama Ali", "Ms. Shajwan Ibraim Sabir"]],
   ]);
 
@@ -167,13 +167,13 @@ test("renders the public staff directory with its local portraits", async () => 
     ["Dr. Rebaz Omer Muhammed", "/staff/rebaz-omer-muhammed.avif"],
     ["Dr. Rebaz H. Ali", "/staff/rebaz-h-ali.avif"],
     ["Dr. Aras J. Qarakhy", "/staff/Aras J. Qaradaxy.avif"],
-    ["Dr. Hiwa Omer Ahmed", "/staff/hiwa-omer-ahmed.avif"],
-    ["Dr. Halkawt", "/staff/halkawt.avif"],
+    ["Dr. Hiwa Omer Baba", "/staff/hiwa-omer-ahmed.avif"],
+    ["Dr. Halkawt Omer Ali", "/staff/halkawt.avif"],
     ["Dr. Shaban L. Tofiq", "/staff/shaban.avif"],
-    ["Dr. Hardi", "/staff/hardi-m-zahir.avif"],
-    ["Dr. Mohammed Beg", "/staff/mohammed-beg.avif"],
-    ["Dr. Mohammed Sattar", "/staff/mohammed-sattar.avif"],
-    ["Dr. Emad Sadraldeen", "/staff/Imad S. Sedeeq.avif"],
+    ["Dr. Hardi M. Zahir", "/staff/hardi-m-zahir.avif"],
+    ["Dr. Muhammed Bag A. Ali", "/staff/mohammed-beg.avif"],
+    ["Dr. Mohammed Star Al-Jaf", "/staff/mohammed-sattar.avif"],
+    ["Dr. Emad S. Seddiq", "/staff/Imad S. Sedeeq.avif"],
     ["Mr. Mohammed Abdulkareem Hama Ali", "/staff/mohammed-nursing.avif"],
   ]) {
     const memberCards = cards.filter((card) => card.includes(">" + name + "</h4>"));
@@ -182,7 +182,7 @@ test("renders the public staff directory with its local portraits", async () => 
   }
 
   assert.match(sections[0], /href="\/en\/about\/abdulwahid-m-salih"/);
-  assert.match(cards.find((card) => card.includes(">Dr. Nawshirwan</h4>")), /class="team-silhouette"/);
+  assert.match(cards.find((card) => card.includes(">Dr. Nawshirwan Mustafa</h4>")), /class="team-silhouette"/);
   const graphs = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
     .flatMap(([, json]) => JSON.parse(json)["@graph"] ?? []);
   assert.equal(graphs.filter((node) => node["@type"] === "Person" && node.name === "Rebaz Omer Muhammed").length, 1);
