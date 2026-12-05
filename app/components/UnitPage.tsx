@@ -15,6 +15,7 @@ import { getUnitContent } from "../lib/content";
 import { pageMetadata } from "../lib/seo";
 import { getLocalizedTeamGroups, type TeamGroupKey } from "../lib/team";
 import { TOPIC_GROUPS } from "../lib/topics";
+import { getUnitSubtopics } from "../lib/topic-tree";
 import { SUMMIT, summitPhase } from "../lib/breast-summit";
 import { unitForResearchTopicSlug, type UnitId } from "../lib/units";
 import "../[locale]/home-editorial.css";
@@ -23,7 +24,8 @@ import "./unit-page.css";
 /** The two non-hub units. Head & Neck's own pages are the homepage, /topics and /library. */
 export type UnitPageId = Exclude<UnitId, "head-neck">;
 
-const ALBUMS = 6;
+/** Albums shown per subtopic before its "Show all": one row of the grid. */
+const ALBUMS = 3;
 const SAMPLE_ALBUMS = 3;
 const SURGEON_GROUPS = new Set<TeamGroupKey>(["leadership", "head-neck-surgeons", "breast-surgeons"]);
 
@@ -40,6 +42,10 @@ export function unitPageMetadata(locale: Locale, unit: UnitPageId): Metadata {
  * the records. The page renders a fixed handful of entries and links on for
  * the rest, so its cost stays flat as the unit publishes more.
  *
+ * The albums are grouped by the unit's subtopics, in the admin's order; a case
+ * filed under several sits in the first, and one filed only under the unit
+ * itself goes in a closing "Other cases" group, so every case appears once.
+ *
  * Until the unit publishes a case, the albums section shows clearly labelled
  * sample albums (owner's decision, 2026-12-02): typographic covers, no
  * photographs, no links, and gone as soon as a real case exists.
@@ -51,7 +57,7 @@ export default async function UnitPage({ locale, unit }: { locale: Locale; unit:
   const dict = getDictionary(locale);
   const t = dict.unitPage;
   const unitName = dict.units[unit];
-  const [research, cases] = await Promise.all([getResearches(), getUnitContent(unit)]);
+  const [research, cases, subtopics] = await Promise.all([getResearches(), getUnitContent(unit), getUnitSubtopics(unit)]);
 
   const papers: UnitPaper[] = research
     .filter((paper) => unitForResearchTopicSlug(paper.topic?.slug) === unit)
@@ -74,13 +80,22 @@ export default async function UnitPage({ locale, unit }: { locale: Locale; unit:
   // Sample albums are named after the unit's own case subtopics.
   const sampleSubjects = (TOPIC_GROUPS.find((group) => group.unit === unit)?.subTopics ?? []).slice(0, SAMPLE_ALBUMS).map((topic) => topic.name);
 
+  // The subtopic heading names each group, so a card no longer repeats it.
   const albumCard = (item: (typeof cases)[number]) => <li key={item.id}>
     <Link className="unit-album" href={localePath(locale, `library/${item.slug}`)}>
       <div className="unit-album-cover"><CardArt item={item} labels={{ before: dict.media.beforeLabel, after: dict.media.afterLabel }} /></div>
       <strong {...authoredTitleProps(item.title)}>{item.title}</strong>
-      {item.topic && <span>{item.topic}</span>}
     </Link>
   </li>;
+
+  const placed = new Set<string>();
+  const albumGroups = subtopics.map((topic) => {
+    const items = cases.filter((item) => !placed.has(item.id) && item.topics.some(({ slug }) => slug === topic.slug));
+    items.forEach((item) => placed.add(item.id));
+    return { slug: topic.slug, name: topic.name, items };
+  });
+  const unfiled = cases.filter((item) => !placed.has(item.id));
+  if (unfiled.length) albumGroups.push({ slug: "other", name: t.albumsOther, items: unfiled });
 
   const teamHref = `${localePath(locale, "about")}#${unit}`;
   const archiveHref = `${localePath(locale, "research")}#${unit}`;
@@ -154,14 +169,20 @@ export default async function UnitPage({ locale, unit }: { locale: Locale; unit:
         </div>
         {cases.length > 0
           ? <>
-            <ul className="unit-album-grid">{cases.slice(0, ALBUMS).map(albumCard)}</ul>
-            {/* The rest open in place. A native <details> needs no script, and
-                this is the only list of the unit's cases, so none may be left
-                unreachable behind a fixed first page. */}
-            {cases.length > ALBUMS && <details className="unit-albums-more">
-              <summary className="text-link">{fill(t.showAll, { count: countFormat.format(cases.length) })}</summary>
-              <ul className="unit-album-grid">{cases.slice(ALBUMS).map(albumCard)}</ul>
-            </details>}
+            {albumGroups.filter((group) => group.items.length > 0).map((group) => <section key={group.slug} className="unit-album-group" aria-labelledby={`albums-${group.slug}`}>
+              <h3 id={`albums-${group.slug}`}>
+                <span {...(group.slug === "other" ? {} : authoredTitleProps(group.name))}>{group.name}</span>
+                <span className="unit-album-count">{countFormat.format(group.items.length)}</span>
+              </h3>
+              <ul className="unit-album-grid">{group.items.slice(0, ALBUMS).map(albumCard)}</ul>
+              {/* The rest open in place. A native <details> needs no script, and
+                  this is the only list of the unit's cases, so none may be left
+                  unreachable behind a fixed first row. */}
+              {group.items.length > ALBUMS && <details className="unit-albums-more">
+                <summary className="text-link">{fill(t.showAll, { count: countFormat.format(group.items.length) })}</summary>
+                <ul className="unit-album-grid">{group.items.slice(ALBUMS).map(albumCard)}</ul>
+              </details>}
+            </section>)}
           </>
           : <>
             <p className="unit-sample-note">{t.sampleNote}</p>

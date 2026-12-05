@@ -1,0 +1,18 @@
+[
+ {
+  "case": "case-h13",
+  "title": "Encapsulated Papillary Carcinoma with Invasive Ductal Carcinoma of the Right Breast in a 57-Year-Old Male",
+  "summary": "A 57-year-old man had a hard, fixed, 2 cm mass in the right areolar region, and ultrasound showed a highly vascular complex cystic-solid papillary lesion. Core biopsy showed a malignant papillary lesion, and after right mastectomy with level I–II axillary dissection the final histology was encapsulated papillary carcinoma with extensive high-grade DCIS and a 0.3 cm focus of invasive ductal carcinoma, with clear margins and 28 tumour-free nodes (pT1a N0).",
+  "topic": "breast-malignancy",
+  "sections": [
+   ["presentation", "Patient Presentation:", "A 57-year-old male presented with a right breast mass in the areolar region."],
+   ["examination", "Clinical Examination:", "An ill-defined, elongated, hard mass of about 2 cm at 11 o'clock in the right areolar region, with irregular borders, non-mobile and non-tender. No nipple discharge or bleeding on compression, and no skin redness, ulceration or peau d'orange."],
+   ["imaging", "Ultrasonography Findings:", "A complex cystic-solid mass in the right areolar region measuring 16 × 10 mm, with a highly vascular solid part, a papillary lesion needing histopathological correlation. A few axillary lymph nodes with thin cortices."],
+   ["biopsy", "Histopathological Examination Pre-Operation:", "Core needle biopsy: malignant papillary breast lesion; invasion cannot be assessed in this biopsy. Sparse lymphocytic infiltration, with no lymphovascular or perineural invasion, necrosis or calcification."],
+   ["procedure", "Surgical Management:", "Right mastectomy with level I and II axillary lymph node dissection."],
+   ["histopathology", "Histopathological Examination:", "Invasive ductal carcinoma of no specific type with ductal carcinoma in situ and encapsulated papillary carcinoma; grade II, moderately differentiated; unifocal. The whole tumour area measures 1.7 cm, of which the invasive part measures about 0.3 cm, with infiltrative borders, possible lymphovascular invasion, sparse lymphocytic infiltration and no perineural invasion, necrosis or calcification. Extensive high-grade DCIS with solid, solid-papillary, papillary and cribriform patterns lies within the tumour. There is no Paget disease of the nipple and areola; the nipple base is involved, with no dermal lymphatic permeation or ulceration. The skeletal muscle is tumour-free, with benign non-proliferative fibrocystic change. The margins are free, the nearest (deep) 1.5 cm away. Twenty-eight lymph nodes were isolated and all are tumour-free. Pathological stage (AJCC 8th edition): pT1a N0 R0."],
+   ["ihc", "Immunohistochemistry:", "P63 and SMMHC are negative around the invasive tumour; the loss of the myoepithelial cell layer supports invasion."]
+  ],
+  "images": {"keep": [1, 2, 3, 4, 5, 6, 7], "radiology": [], "cover": 7}
+ }
+]

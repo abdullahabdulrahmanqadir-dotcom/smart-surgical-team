@@ -1,0 +1,31 @@
+[
+ {
+  "case": "case-s06",
+  "title": "Nipple Adenoma of the Left Breast with Congenital Nipple Inversion in a 42-Year-Old Patient",
+  "summary": "A 42-year-old patient with bilateral congenital nipple inversion had two months of breast pain and a small, soft, tender lesion of the left nipple suggesting a nipple adenoma. Excisional biopsy confirmed a nipple adenoma with proliferative fibrocystic change, small benign intraductal papillomas, florid ductal hyperplasia and sclerosing adenosis, with no malignancy.",
+  "topic": "benign-breast",
+  "sections": [
+   ["presentation", "Patient Presentation:", "A 42-year-old patient presented with pain in both breasts of two months' duration."],
+   ["examination", "Clinical Examination:", "Bilateral congenital nipple inversion, with a small, soft, tender, white-to-grey lesion of the left nipple, clinically suggesting a nipple adenoma."],
+   ["imaging", "Ultrasonography Findings:", "An oval, circumscribed, heterogeneous hypoechoic mass in the lower inner quadrant of the left breast with a hypoechoic nipple bleb, and bilateral intramammary lymph nodes."],
+   ["procedure", "Surgical Management:", "Excisional biopsy of the left nipple lesion."],
+   ["histopathology", "Histopathological Examination:", "Nipple adenoma with proliferative fibrocystic change, multiple small benign intraductal papillomas, florid regular ductal hyperplasia and sclerosing adenosis; no malignancy."],
+   ["outcome", "Follow-up:", "The last photograph shows the nipple two weeks after surgery."]
+  ],
+  "images": {"keep": [1, 2, 3, 4, 5], "radiology": [], "cover": 3}
+ },
+ {
+  "case": "case-s07",
+  "title": "Cavernous Haemangioma of the Left Breast in a 50-Year-Old Female",
+  "summary": "A 50-year-old nulliparous woman had a visible, macrolobulated mass in the upper inner left breast for a year, which ultrasound described as a benign subdermal cyst (BI-RADS 2). After lumpectomy, histology showed a well-defined cavernous haemangioma.",
+  "topic": "benign-breast",
+  "sections": [
+   ["presentation", "Patient Presentation:", "A 50-year-old nulliparous female presented with a left breast mass of one year's duration."],
+   ["examination", "Clinical Examination:", "A palpable and visible mass in the upper inner quadrant of the left breast, macrolobulated, with ill-defined borders and an irregular shape."],
+   ["imaging", "Ultrasonography Findings:", "A subdermal cyst in the upper inner quadrant of the left breast with no surrounding oedema (BI-RADS 2)."],
+   ["procedure", "Surgical Management:", "Lumpectomy."],
+   ["histopathology", "Histopathological Examination:", "Cavernous haemangioma: a well-defined nodule composed of dilated, thin-walled vascular spaces."]
+  ],
+  "images": {"keep": [1, 2, 3, 4, 5, 6, 7], "radiology": [], "cover": 7}
+ }
+]

@@ -1,0 +1,37 @@
+[
+ {
+  "case": "case-27",
+  "title": "HER2-Positive Invasive Ductal Carcinoma of the Left Breast with Complete Pathological Response in a 56-Year-Old Patient",
+  "summary": "A 56-year-old patient had a three-week left breast mass with peau d'orange and partial nipple retraction. Core biopsy showed grade II–III ER- and PR-negative, HER2-positive invasive ductal carcinoma with a Ki-67 of 80%, and after neoadjuvant chemotherapy and modified radical mastectomy there was a complete pathological response (ypT0 ypN0).",
+  "topic": "breast-malignancy",
+  "sections": [
+   ["presentation", "Patient Presentation:", "A 56-year-old patient presented with a left breast mass of three weeks' duration."],
+   ["examination", "Clinical Examination:", "An irregular hard mass in the medial central part of the left breast, causing peau d'orange and partial nipple retraction."],
+   ["imaging", "Ultrasonography Findings:", "A large spiculated hypoechoic mass in the lower inner quadrant of the left breast, with large hypoechoic axillary lymph nodes."],
+   ["mri", "MRI Findings:", "Two separate malignant areas in the lower inner quadrant and the lower medial part of the areolar region, with multiple matted axillary nodes."],
+   ["biopsy", "Histopathological Examination Pre-Operation:", "Left breast core needle biopsy: invasive ductal carcinoma (IDC) of no specific type (NST), grade II–III. Left axillary FNA: positive for malignancy."],
+   ["ihc", "Immunohistochemistry:", "ER negative, PR negative, HER2 positive, Ki-67 80%."],
+   ["ct", "CT Scan Findings:", "No distant metastasis."],
+   ["procedure", "Surgical Management:", "Neoadjuvant chemotherapy followed by modified radical mastectomy."],
+   ["histopathology", "Histopathological Examination:", "Pathological complete response: no residual invasive or in situ tumour and no axillary lymph node metastasis (ypT0 ypN0 R0). The tumour bed and the axillary lymph nodes show fibrosis without residual tumour cells, a treatment effect."]
+  ],
+  "images": {"keep": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "radiology": [3, 4], "cover": 11}
+ },
+ {
+  "case": "case-28",
+  "title": "Vascular Hamartoma of the Right Breast in a 55-Year-Old Female",
+  "summary": "A 55-year-old woman had a week of right breast pain with a large, mobile mass in the lower outer quadrant (BI-RADS 4a). Core biopsy suggested a benign hamartomatous proliferation and CT showed invasion of the anterior chest wall muscle; after wide local excision, histology showed a vascular hamartoma with inflammation and thrombosis, with no malignancy.",
+  "topic": "benign-breast",
+  "sections": [
+   ["presentation", "Patient Presentation:", "A 55-year-old female presented with right breast pain of one week's duration."],
+   ["examination", "Clinical Examination:", "A large, well-defined, mobile palpable mass with a rough surface in the lower outer quadrant of the right breast."],
+   ["imaging", "Ultrasonography Findings:", "A large heterogeneous area of mixed cystic and isoechoic soft tissue in the lower outer quadrant of the right breast (BI-RADS U4a)."],
+   ["mammography", "Mammography Findings:", "A hyperdense lesion in contact with the chest wall, displacing the adjacent parenchyma, with no microcalcification (BI-RADS 4a)."],
+   ["biopsy", "Histopathological Examination Pre-Operation:", "Core needle biopsy: suggestive of a benign hamartomatous proliferation with inflammation and no frank malignant features."],
+   ["ct", "CT Scan Findings:", "Local invasion of the anterior chest wall muscle by the mass."],
+   ["procedure", "Surgical Management:", "Wide local excision of the mass."],
+   ["histopathology", "Histopathological Examination:", "Vascular hamartoma with inflammation and thrombosis; no malignancy. Sections show vascular spaces of different sizes within the surrounding fibroadipose tissue, and fibrinous degeneration with severe inflammation."]
+  ],
+  "images": {"keep": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "radiology": [], "cover": 11}
+ }
+]

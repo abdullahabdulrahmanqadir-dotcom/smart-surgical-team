@@ -21,6 +21,7 @@ export const en = {
     openArchive: "Open in the research archive",
     subjectFilter: "Research subject",
     albums: "Case albums",
+    albumsOther: "Other cases",
     sampleNote: "Sample albums, shown until the first cases are published.",
     sampleBadge: "Sample, not a real case",
     samplePhotos: "Photos to follow",
