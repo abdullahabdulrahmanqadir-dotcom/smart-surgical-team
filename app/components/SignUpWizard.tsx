@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { afterSiteSignIn } from "../lib/observership-return";
 import { FormEvent, useEffect, useState } from "react";
 import { getSupabaseBrowserClient } from "../../lib/supabase/browser";
 import { signInWithGoogle } from "./AuthForm";
@@ -141,7 +142,7 @@ export default function SignUpWizard({ locale, t, passwordT, protectionT }: { lo
         return setError(t.existingEmail);
       }
       clearFailures("sign-up", address);
-      if (data.session) return window.location.assign(`/${locale}/profile`);
+      if (data.session) return window.location.assign(afterSiteSignIn(locale));
       // No status line here: step 4's own description already names the address
       // the code went to, and "a new code is on its way" would be a lie on the
       // first send. The resend button sets it after that.
@@ -174,7 +175,7 @@ export default function SignUpWizard({ locale, t, passwordT, protectionT }: { lo
       if (error) throw error;
       if (!data.session) throw new Error(t.codeInvalid);
       clearFailures("verify", address);
-      window.location.assign(`/${locale}/profile`);
+      window.location.assign(afterSiteSignIn(locale));
     } catch (error) {
       registerFailure("verify", address);
       const text = error instanceof Error ? error.message : t.requestError;

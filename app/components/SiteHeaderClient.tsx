@@ -58,10 +58,12 @@ export default function SiteHeaderClient({
   locale,
   dict,
   unit: unitProp,
+  observershipLabel,
 }: {
   locale: Locale;
   dict: HeaderDict;
   unit?: UnitHeaderId;
+  observershipLabel: string | null;
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<MenuKey | null>(null);
@@ -121,6 +123,7 @@ export default function SiteHeaderClient({
     [dict.nav.contactUs, dict.nav.contactUsHint, "contact"],
     [dict.nav.mdt, dict.mdt.kicker, "mdt"],
   ];
+  if (observershipLabel) contactLinks.push([observershipLabel, "", "observership"]);
 
   // A unit's own header: its sections replace the hub's main menu, and the
   // rest of the site (events, news, about, contact) sits under "More".

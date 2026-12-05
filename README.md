@@ -26,6 +26,8 @@ declared in `vite.config.ts`.
 - `vite.config.ts` declares the local binding set and the Vite plugin chain
 - `worker/index.ts` is the Worker entry
 
+The [Surgical Observership preview guide](docs/observership-preview.md) runs the program locally with sample data.
+
 ## Deployment
 
 The site is the Cloudflare Worker **`smart`**, deployed from `main` through the

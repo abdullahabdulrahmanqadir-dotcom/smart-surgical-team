@@ -9,10 +9,12 @@
     "dev": "node scripts/vinext.mjs dev",
     "build": "node scripts/vinext.mjs build",
     "start": "node scripts/vinext.mjs start",
-    "test": "npm run build && node --import ./tests/register-hooks.mjs --test tests/rendered-html.test.mjs tests/news-rules.test.mjs tests/page-cache.test.mjs tests/page-cache-degraded.test.mjs tests/r2-cache-store.test.mjs tests/service-worker.test.mjs tests/service-worker-navigation.test.mjs tests/account-rules.test.mjs tests/auth-protection.test.mjs tests/patient-questions.test.mjs tests/mdt-inquiries.test.mjs tests/form-hardening.test.mjs tests/units.test.mjs tests/unit-tokens.test.mjs",
-    "lint": "eslint . --ignore-pattern dist --ignore-pattern .next"
+    "test": "npm run build && node --import ./tests/register-hooks.mjs --test tests/rendered-html.test.mjs tests/news-rules.test.mjs tests/page-cache.test.mjs tests/page-cache-degraded.test.mjs tests/r2-cache-store.test.mjs tests/service-worker.test.mjs tests/service-worker-navigation.test.mjs tests/account-rules.test.mjs tests/auth-protection.test.mjs tests/patient-questions.test.mjs tests/mdt-inquiries.test.mjs tests/form-hardening.test.mjs tests/units.test.mjs tests/unit-tokens.test.mjs tests/observership.test.mjs",
+    "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
+    "test:observership": "node --import ./tests/register-hooks.mjs --test tests/observership.test.mjs"
   },
   "dependencies": {
+    "@pdf-lib/fontkit": "1.1.1",
     "@supabase/supabase-js": "^2.110.8",
     "@types/sanitize-html": "^2.16.1",
     "d3-geo": "^3.1.2",
@@ -20,6 +22,8 @@
     "d3-selection": "^3.0.1",
     "d3-zoom": "^3.0.1",
     "next": "16.2.6",
+    "pdf-lib": "1.17.1",
+    "qrcode": "1.5.4",
     "react": "19.2.6",
     "react-dom": "19.2.6",
     "sanitize-html": "^2.17.6",
@@ -28,6 +32,7 @@
   "devDependencies": {
     "@cloudflare/vite-plugin": "1.37.1",
     "@cloudflare/workers-types": "^4.20260702.1",
+    "@electric-sql/pglite": "0.6.1",
     "@tailwindcss/postcss": "4.2.1",
     "@types/d3-geo": "^3.1.1",
     "@types/d3-interpolate": "^3.0.4",
@@ -35,6 +40,7 @@
     "@types/d3-zoom": "^3.0.9",
     "@types/geojson": "^7946.0.16",
     "@types/node": "22.19.19",
+    "@types/qrcode": "1.5.6",
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
     "@types/topojson-client": "^3.1.5",

@@ -1,0 +1,51 @@
+# Surgical Observership private preview
+
+The local preview uses a demo inbox, a supervisor fixture account, a disposable PostgreSQL database, and a scanner fixture that accepts only its generated demo CV. Production guest access uses email verification and a private CV scanner. Supervisors sign in through the existing Supabase account system.
+
+## Run locally
+
+Install the project dependencies with `npm ci`. Run `node scripts/observership-preview.mjs` in one terminal. In the worktree, use these local values in the ignored `.env.local` file.
+
+```dotenv
+SST_OBSERVERSHIP_ENABLED=1
+SST_OBSERVERSHIP_PREVIEW=1
+SST_OBSERVERSHIP_GUEST_APPLY=1
+SST_OBSERVERSHIP_PREVIEW_INBOX=http://127.0.0.1:4286/demo-inbox
+SST_OBSERVERSHIP_SCANNER_URL=http://127.0.0.1:4286/scan
+SST_OBSERVERSHIP_SCANNER_TOKEN=local-fixture
+SUPABASE_URL=http://127.0.0.1:4286
+SUPABASE_SERVICE_ROLE_KEY=local-preview-service
+NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:4286
+NEXT_PUBLIC_SUPABASE_ANON_KEY=local-preview-anon
+NEXT_PUBLIC_SITE_URL=http://localhost:4287
+NEXT_PUBLIC_TURNSTILE_SITE_KEY=
+```
+
+On Windows, set `$env:SST_LOCAL_R2 = '1'` in a second terminal and run `npm run dev -- --port 4287 --strictPort`. Open [English overview](http://localhost:4287/en/observership) or [Arabic overview](http://localhost:4287/ar/observership).
+
+| Preview | Entry point | Demo identity |
+| --- | --- | --- |
+| Guest applicant | [Application](http://localhost:4287/en/observership/apply) | `visitor@example.invalid` |
+| Supervisor | [Admissions workspace](http://localhost:4287/en/observership/supervisor) | `supervisor@example.invalid` |
+
+Enter an address ending in `@example.invalid` on the form and choose **Send verification link**, then **Open demo inbox**. Confirm the link in its new tab. The supervisor and legacy fixture account `applicant@example.invalid` use `Preview-only-2026!`. Use separate browser profiles for different roles. Download the demo CV from the fixture server at `/demo-cv.pdf`. Restart the fixture process to clear demo data.
+
+Run `npm run test:observership` for isolated database checks. With both local servers running, run `node tests/observership-preview-flow.mjs --guest` to exercise the email-only HTTP workflow, including the PDF download and immediate certificate revocation.
+
+For a different fixture port, set `SST_OBSERVERSHIP_FIXTURE_PORT` and update the loopback URLs in `.env.local`. Use the same port for the HTTP smoke tests.
+
+## Prepare a staging environment
+
+Apply both observership migrations to an isolated Supabase project. Configure the preview Worker with that project's database and Auth credentials, a canonical staging origin, and the feature flags. Guest email confirmation needs Resend, Turnstile and the existing IP hashing secret. Use the expected sign-in callback URLs for the staging origin. Keep HTTP access restricted to reviewers during staging.
+
+Assign designated supervisors in `public.observership_supervisors` using their existing Auth account IDs. Set the agreed simultaneous placement capacity in `public.observership_settings.max_concurrent`. Permissions apply to assigned applications, approved placements and certificate issuance. The admissions supervisor also supervises the offered placement in this version.
+
+Configure a private scanner through `SST_OBSERVERSHIP_SCANNER_URL` and `SST_OBSERVERSHIP_SCANNER_TOKEN`. The endpoint receives the file body and a bearer token. It must return HTTP 200 with `{"clean":true}` only when the scan passes. Check the scanner, storage access, and 10 MB limit before collecting real CVs. Enable Resend messages with `SST_OBSERVERSHIP_SEND_EMAIL=1` only when the intended recipients and delivery environment are configured.
+
+After approving the retention policy, use `node scripts/purge-observership-drafts.mjs` with the target project's service credentials to preview counts. Add `--apply` to clean unreferenced uploads older than 25 hours and orphaned uploads from deleted accounts. The command also clears expired access links and guest sessions. It leaves CVs attached to applications for the approved admissions retention policy.
+
+Before public launch, the hospital must confirm visitor clearance and observer rules, and the team must approve the privacy notice, admissions retention schedule, approved supervisors, capacity, and public verification details. Add the published overview to public navigation and search discovery at rollout.
+
+## Pause and rollback
+
+Set `SST_OBSERVERSHIP_GUEST_APPLY=0` to return new submissions to the account flow. Existing guest applicants retain email-link access to their application status. Sign out of guest access before submitting through a website account during rollback. A supervisor can pause incoming applications in the admissions workspace. The status page, current placements and certificate lookup keep working. If a release must be reverted after issuing awards, retain the private tables and a functioning certificate lookup.
