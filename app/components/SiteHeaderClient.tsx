@@ -8,10 +8,11 @@ import { BrandMark, IconChevronDown, IconClose, IconMenu, IconMoon, IconSun, Ico
 import LanguageSwitcher from "./LanguageSwitcher";
 import { localePath, type Locale } from "../lib/i18n";
 import type { HeaderDict } from "../lib/dictionaries";
-import { UNIT_IDS, UNITS, type UnitId } from "../lib/units";
+import { UNIT_IDS, UNITS, UNIT_VIEW_EVENT, isUnitId, type UnitId } from "../lib/units";
 
 type HeaderMember = { name: string; email: string };
-type MenuKey = "units" | "events" | "contact";
+type MenuKey = "units" | "events" | "contact" | "more";
+type UnitHeaderId = Exclude<UnitId, "head-neck">;
 /** A dropdown row: label, hint (may be empty), path, and the unit whose ink it carries. */
 type MenuLink = [string, string, string, UnitId?];
 type HeaderUser = { id?: string; email?: string; user_metadata?: Record<string, unknown> } | null;
@@ -32,6 +33,22 @@ function subscribeToTheme(onChange: () => void) {
   return () => observer.disconnect();
 }
 
+// The research and team pages are shared by every unit; their explorers keep
+// the chosen unit in the #fragment and announce each change, because
+// history.replaceState does not fire hashchange.
+function subscribeToUnitView(onChange: () => void) {
+  window.addEventListener("hashchange", onChange);
+  window.addEventListener(UNIT_VIEW_EVENT, onChange);
+  return () => {
+    window.removeEventListener("hashchange", onChange);
+    window.removeEventListener(UNIT_VIEW_EVENT, onChange);
+  };
+}
+
+function getUnitFragment() {
+  return window.location.hash.replace(/^#/, "");
+}
+
 function memberFromUser(user: HeaderUser): HeaderMember | null {
   if (!user?.email) return null;
   return { name: String(user.user_metadata?.full_name ?? user.email), email: user.email };
@@ -40,9 +57,11 @@ function memberFromUser(user: HeaderUser): HeaderMember | null {
 export default function SiteHeaderClient({
   locale,
   dict,
+  unit: unitProp,
 }: {
   locale: Locale;
   dict: HeaderDict;
+  unit?: UnitHeaderId;
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<MenuKey | null>(null);
@@ -50,6 +69,7 @@ export default function SiteHeaderClient({
   const unitsButton = useRef<HTMLButtonElement>(null);
   const eventsButton = useRef<HTMLButtonElement>(null);
   const contactButton = useRef<HTMLButtonElement>(null);
+  const moreButton = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
   const [member, setMember] = useState<HeaderMember | null>(null);
   const [isStaff, setIsStaff] = useState(false);
@@ -60,6 +80,15 @@ export default function SiteHeaderClient({
   const isDark = useSyncExternalStore(subscribeToTheme, getThemeIsDark, () => false);
 
   const home = localePath(locale);
+  const researchPath = localePath(locale, "research");
+  const aboutPath = localePath(locale, "about");
+
+  // A unit's pages carry their unit in the page; the shared research and team
+  // pages carry it in the fragment, read after hydration so the server markup
+  // (the hub header) and the first client render agree.
+  const fragment = useSyncExternalStore(subscribeToUnitView, getUnitFragment, () => "");
+  const fragmentUnit = [researchPath, aboutPath].includes(pathname ?? "") && isUnitId(fragment) && fragment !== "head-neck" ? fragment : undefined;
+  const unit: UnitHeaderId | undefined = unitProp ?? fragmentUnit;
 
   const navLinksBefore = [
     [dict.nav.library, "topics"],
@@ -69,11 +98,11 @@ export default function SiteHeaderClient({
 
   // The units, first in the main menu. Head & Neck is the hub, so its row opens
   // the hub's topic library, the same place its homepage door goes.
-  const unitMenuLinks: MenuLink[] = UNIT_IDS.map((unit) => [
-    dict.units[unit],
-    unit === "head-neck" ? dict.units.hub : "",
-    unit === "head-neck" ? "topics" : UNITS[unit].path,
-    unit,
+  const unitMenuLinks: MenuLink[] = UNIT_IDS.map((id) => [
+    dict.units[id],
+    id === "head-neck" ? dict.units.hub : "",
+    id === "head-neck" ? "topics" : UNITS[id].path,
+    id,
   ]);
 
   const eventsLinks: [string, string, string][] = [
@@ -93,12 +122,39 @@ export default function SiteHeaderClient({
     [dict.nav.mdt, dict.mdt.kicker, "mdt"],
   ];
 
+  // A unit's own header: its sections replace the hub's main menu, and the
+  // rest of the site (events, news, about, contact) sits under "More".
+  const unitHome = unit ? localePath(locale, UNITS[unit].path) : home;
+  const unitTitle = unit ? dict.units.unitOf.replace("{unit}", dict.units[unit]) : "";
+  const unitSections: [string, string, string][] = unit ? [
+    ["cases", dict.nav.library, localePath(locale, `${UNITS[unit].path}/cases`)],
+    ["research", dict.units.research, `${researchPath}#${unit}`],
+    ["team", dict.units.team, `${aboutPath}#${unit}`],
+    ...(unit === "breast" ? [["summit", dict.nav.breastSummit, localePath(locale, "breast-summit")] as [string, string, string]] : []),
+  ] : [];
+  const moreLinks: MenuLink[] = [
+    [dict.nav.allEvents, dict.nav.allEventsHint, "events"],
+    [dict.nav.news, "", "news"],
+    [dict.nav.posters, "", "posters"],
+    [dict.nav.about, "", "about"],
+    ...contactLinks,
+  ];
+  function sectionCurrent(key: string): "page" | "location" | undefined {
+    const at = (href: string) => (pathname === href ? "page" : pathname?.startsWith(`${href}/`) ? "location" : undefined);
+    if (!unit) return undefined;
+    if (key === "cases") return at(localePath(locale, `${UNITS[unit].path}/cases`)) ?? at(localePath(locale, "library"));
+    if (key === "research") return at(researchPath);
+    if (key === "team") return at(aboutPath);
+    return key === "summit" ? at(localePath(locale, "breast-summit")) : undefined;
+  }
+
   // Head & Neck is the hub, so its tab goes to the homepage and is current on
   // the hub's own pages; on shared pages (research, staff, news) no unit is.
-  const unitLinks = UNIT_IDS.map((unit) => [unit, dict.units[unit], localePath(locale, UNITS[unit].path)] as const);
-  function currentUnit(unit: UnitId): "page" | "location" | undefined {
-    if (unit !== "head-neck") {
-      const href = localePath(locale, UNITS[unit].path);
+  const unitLinks = UNIT_IDS.map((id) => [id, dict.units[id], localePath(locale, UNITS[id].path)] as const);
+  function currentUnit(id: UnitId): "page" | "location" | undefined {
+    if (unit) return id === unit ? "location" : undefined;
+    if (id !== "head-neck") {
+      const href = localePath(locale, UNITS[id].path);
       return pathname === href ? "page" : pathname?.startsWith(`${href}/`) ? "location" : undefined;
     }
     if (pathname === home) return "page";
@@ -106,7 +162,7 @@ export default function SiteHeaderClient({
   }
 
   function menuButtonFor(key: MenuKey | null) {
-    return key === "units" ? unitsButton.current : key === "events" ? eventsButton.current : contactButton.current;
+    return key === "units" ? unitsButton.current : key === "events" ? eventsButton.current : key === "more" ? moreButton.current : contactButton.current;
   }
 
   function currentPage(path: string) {
@@ -210,6 +266,33 @@ export default function SiteHeaderClient({
     </>
   );
 
+  const actions = (
+    <div className="header-actions">
+      <LanguageSwitcher locale={locale} label={dict.nav.languageLabel} />
+
+      <button
+        type="button"
+        role="switch"
+        aria-checked={isDark}
+        className="theme-toggle"
+        onClick={toggleTheme}
+        aria-label={dict.header.switchColourMode}
+        title={dict.header.switchColourMode}
+      >
+        <span className="theme-toggle-track" aria-hidden="true">
+          <IconSun className="theme-toggle-glyph theme-toggle-glyph-sun" size={13} />
+          <IconMoon className="theme-toggle-glyph theme-toggle-glyph-moon" size={13} />
+          <span className="theme-toggle-knob">
+            <IconSun className="theme-toggle-knob-icon theme-toggle-knob-sun" size={12} />
+            <IconMoon className="theme-toggle-knob-icon theme-toggle-knob-moon" size={12} />
+          </span>
+        </span>
+      </button>
+
+      {accountAction}
+    </div>
+  );
+
   function renderDropdown({
     key,
     id,
@@ -266,7 +349,8 @@ export default function SiteHeaderClient({
 
   return (
     <header
-      className="site-header"
+      className={`site-header${unit ? " is-unit" : ""}`}
+      data-unit={unit}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) setMenuOpen(false);
       }}
@@ -284,36 +368,13 @@ export default function SiteHeaderClient({
         }
       }}
     >
-      <div className="header-utility">
+      {!unit && <div className="header-utility">
         <div className="header-utility-inner">
           <Link className="header-location" href={localePath(locale, "contact")}>{dict.brand.location}</Link>
-          <div className="header-actions">
-            <LanguageSwitcher locale={locale} label={dict.nav.languageLabel} />
-
-            <button
-              type="button"
-              role="switch"
-              aria-checked={isDark}
-              className="theme-toggle"
-              onClick={toggleTheme}
-              aria-label={dict.header.switchColourMode}
-              title={dict.header.switchColourMode}
-            >
-              <span className="theme-toggle-track" aria-hidden="true">
-                <IconSun className="theme-toggle-glyph theme-toggle-glyph-sun" size={13} />
-                <IconMoon className="theme-toggle-glyph theme-toggle-glyph-moon" size={13} />
-                <span className="theme-toggle-knob">
-                  <IconSun className="theme-toggle-knob-icon theme-toggle-knob-sun" size={12} />
-                  <IconMoon className="theme-toggle-knob-icon theme-toggle-knob-moon" size={12} />
-                </span>
-              </span>
-            </button>
-
-            {accountAction}
-          </div>
+          {actions}
         </div>
-      </div>
-      <div className="header-inner">
+      </div>}
+      <div className={`header-inner${unit ? " unit-header-inner" : ""}`}>
         <Link
           className="brand"
           href={home}
@@ -323,37 +384,49 @@ export default function SiteHeaderClient({
           <span className="brand-name">{dict.brand.name}</span>
         </Link>
 
+        {unit && <>
+          <Link className="unit-header-name" href={unitHome} aria-current={pathname === unitHome ? "page" : undefined}>{unitTitle}</Link>
+          <nav className="unit-nav" aria-label={unitTitle}>
+            {unitSections.map(([key, label, href]) => <Link key={key} href={href} aria-current={sectionCurrent(key)}>{label}</Link>)}
+          </nav>
+        </>}
         <nav className="primary-nav" aria-label={dict.header.mainNavigation}>
-          {renderDropdown({
-            key: "units",
-            id: "units-menu",
-            label: dict.units.menu,
-            links: unitMenuLinks,
-            buttonRef: unitsButton,
-            dropdownClassName: "primary-nav-units",
-          })}
-          {navLinksBefore.map(([label, path]) => (
-            <Link key={path} href={localePath(locale, path)} aria-current={currentPage(path)}>{label}</Link>
-          ))}
-          {renderDropdown({
-            key: "events",
-            id: "events-menu",
-            label: dict.nav.events,
-            links: eventsLinks,
-            buttonRef: eventsButton,
-            dropdownClassName: "primary-nav-events",
-          })}
-          {navLinksAfter.map(([label, path]) => (
-            <Link key={path} href={localePath(locale, path)} aria-current={currentPage(path)}>{label}</Link>
-          ))}
-          {renderDropdown({
-            key: "contact",
-            id: "contact-menu",
-            label: dict.nav.contactMenu,
-            links: contactLinks,
-            buttonRef: contactButton,
-          })}
+          {unit ? <>
+            {renderDropdown({ key: "units", id: "units-menu", label: dict.units.menu, links: unitMenuLinks, buttonRef: unitsButton, dropdownClassName: "primary-nav-units" })}
+            {renderDropdown({ key: "more", id: "more-menu", label: dict.nav.more, links: moreLinks, buttonRef: moreButton, dropdownClassName: "primary-nav-more-menu" })}
+          </> : <>
+            {renderDropdown({
+              key: "units",
+              id: "units-menu",
+              label: dict.units.menu,
+              links: unitMenuLinks,
+              buttonRef: unitsButton,
+              dropdownClassName: "primary-nav-units",
+            })}
+            {navLinksBefore.map(([label, path]) => (
+              <Link key={path} href={localePath(locale, path)} aria-current={currentPage(path)}>{label}</Link>
+            ))}
+            {renderDropdown({
+              key: "events",
+              id: "events-menu",
+              label: dict.nav.events,
+              links: eventsLinks,
+              buttonRef: eventsButton,
+              dropdownClassName: "primary-nav-events",
+            })}
+            {navLinksAfter.map(([label, path]) => (
+              <Link key={path} href={localePath(locale, path)} aria-current={currentPage(path)}>{label}</Link>
+            ))}
+            {renderDropdown({
+              key: "contact",
+              id: "contact-menu",
+              label: dict.nav.contactMenu,
+              links: contactLinks,
+              buttonRef: contactButton,
+            })}
+          </>}
         </nav>
+        {unit && actions}
         <button
           type="button"
           className="icon-button menu-button"
@@ -367,15 +440,19 @@ export default function SiteHeaderClient({
         </button>
       </div>
       <nav className="mobile-nav" id="mobile-nav" aria-label={dict.header.mainNavigation} hidden={!menuOpen}>
+        {unit && <div className="mobile-nav-units mobile-nav-sections" role="group" aria-label={unitTitle}>
+          <Link href={unitHome} aria-current={pathname === unitHome ? "page" : undefined} onClick={() => setMenuOpen(false)}>{dict.units.overview}</Link>
+          {unitSections.map(([key, label, href]) => <Link key={key} href={href} aria-current={sectionCurrent(key)} onClick={() => setMenuOpen(false)}>{label}</Link>)}
+        </div>}
         <div className="mobile-nav-units" role="group" aria-label={dict.units.label}>
-          {unitLinks.map(([unit, label, href]) => <Link key={unit} href={href} data-unit={unit} aria-current={currentUnit(unit)} onClick={() => setMenuOpen(false)}>{label}</Link>)}
+          {unitLinks.map(([id, label, href]) => <Link key={id} href={href} data-unit={id} aria-current={currentUnit(id)} onClick={() => setMenuOpen(false)}>{label}</Link>)}
         </div>
         {[
           ...navLinksBefore,
           ...eventsLinks.map(([label, , path]) => [label, path]),
           ...navLinksAfter,
           ...contactLinks.map(([label, , path]) => [label, path]),
-        ].map(([label, path]) => (
+        ].filter(([, path]) => !unit || (path !== "topics" && path !== "research" && !(unit === "breast" && path === "breast-summit"))).map(([label, path]) => (
           <Link key={path} href={localePath(locale, path)} aria-current={currentPage(path)} onClick={() => setMenuOpen(false)}>{label}</Link>
         ))}
         {(!member || isStaff) && (

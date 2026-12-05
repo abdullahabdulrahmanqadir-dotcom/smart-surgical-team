@@ -37,6 +37,13 @@ export const UNITS: Record<UnitId, UnitConfig> = {
 /** Hub first, then the units in the order they appear everywhere on the site. */
 export const UNIT_IDS: UnitId[] = ["head-neck", "breast", "pilonidal"];
 
+/**
+ * Fired on `window` after the research or team explorer rewrites the #unit
+ * fragment (history.replaceState does not fire hashchange), so the header can
+ * follow the unit being viewed.
+ */
+export const UNIT_VIEW_EVENT = "sst-unit-view";
+
 export function isUnitId(value: unknown): value is UnitId {
   return typeof value === "string" && Object.hasOwn(UNITS, value);
 }

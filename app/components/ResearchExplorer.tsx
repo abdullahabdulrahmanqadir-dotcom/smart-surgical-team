@@ -9,7 +9,7 @@ import FilterSelect from "./FilterSelect";
 import TitleMotion from "./TitleMotion";
 import type { Publication, ResearchTopicTree } from "../lib/research";
 import { fill, type Dictionary } from "../lib/dictionaries";
-import { UNIT_IDS, isUnitId, unitForResearchTopicSlug, type UnitId } from "../lib/units";
+import { UNIT_IDS, UNIT_VIEW_EVENT, isUnitId, unitForResearchTopicSlug, type UnitId } from "../lib/units";
 
 const PAGE_SIZE = 9;
 const RESEARCH_VIEW_KEY = "sst-research-view";
@@ -94,6 +94,7 @@ export default function ResearchExplorer({ publications, topics, locale, t, unit
     // still the cached public document.
     const view = `${search ? `?${search}` : ""}${unit !== "all" ? `#${unit}` : ""}`;
     window.history.replaceState(null, "", view || window.location.pathname);
+    window.dispatchEvent(new Event(UNIT_VIEW_EVENT));
     try { sessionStorage.setItem(RESEARCH_VIEW_KEY, view); } catch { /* storage unavailable */ }
   }, [restored, unit, query, year, topic, subtopic, page]);
   const unitCounts = useMemo(() => {

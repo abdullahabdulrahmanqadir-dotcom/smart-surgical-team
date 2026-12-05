@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import SiteFooter from "./SiteFooter";
 import SiteHeader from "./SiteHeader";
 import TitleMotion from "./TitleMotion";
-import UnitMasthead from "./UnitMasthead";
 import CaseCard, { type LibraryItem } from "./CaseCard";
 import CaseLibraryExplorer from "./CaseLibraryExplorer";
 import type { UnitPageId } from "./UnitPage";
@@ -72,8 +71,7 @@ export default async function UnitCasesPage({ locale, unit }: { locale: Locale; 
 
   return <>
     <a className="skip-link" href="#main-content">{dict.nav.skipToContent}</a>
-    <SiteHeader locale={locale} dict={dict} />
-    <UnitMasthead locale={locale} unit={unit} dict={dict} current="cases" />
+    <SiteHeader locale={locale} dict={dict} unit={unit} />
     <main id="main-content" className="library-index" data-unit={unit}>
       <header className="library-index-head">
         <div>

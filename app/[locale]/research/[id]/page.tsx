@@ -84,7 +84,7 @@ export default async function ResearchDetailPage({ params }: { params: Promise<{
   return <>
     <a className="skip-link" href="#main-content">{dict.nav.skipToContent}</a>
     <JsonLd data={scholarlyArticleJsonLd(active, paper)} />
-    <SiteHeader locale={active} dict={dict}/>
+    <SiteHeader locale={active} dict={dict} unit={paperUnit !== "head-neck" ? paperUnit : undefined}/>
     <ScrollMotion />
     <main id="main-content" className="research-detail-page" data-unit={paperUnit !== "head-neck" ? paperUnit : undefined}>
       <nav className="research-breadcrumb" aria-label={dict.research.breadcrumb}><Link href={localePath(active, "research")}>{dict.research.research}</Link><span>/</span><b {...authoredTitleProps(paper.title)}>{paper.title}</b></nav>

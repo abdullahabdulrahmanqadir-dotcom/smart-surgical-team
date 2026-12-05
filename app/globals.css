@@ -663,6 +663,63 @@ input {
   gap: 1.5rem;
 }
 
+/* One header per unit (2026-12-05). On a unit's pages the teal utility strip,
+   the main bar and the old masthead band are a single bar in the unit's ink:
+   the unit's name, its sections (library, research, team), a menu to the other
+   units and "More" for the rest of the site. data-unit on the header makes
+   --primary the unit's own colour, so every state inside it follows. */
+.site-header.is-unit {
+  background: color-mix(in srgb, var(--primary) 12%, var(--bg));
+  border-block-start: 4px solid var(--primary);
+  border-block-end: 1px solid color-mix(in srgb, var(--primary) 32%, var(--line));
+}
+.unit-header-inner { min-height: 4.5rem; gap: 1.1rem; }
+.unit-header-inner .brand-name { font-size: var(--step--1); max-width: 7.5rem; }
+.unit-header-name {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline-start: 1.1rem;
+  border-inline-start: 1px solid color-mix(in srgb, var(--primary) 40%, transparent);
+  color: var(--primary);
+  font-family: var(--editorial-display, var(--font-display));
+  font-size: var(--step-1);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.unit-header-name:hover { color: var(--primary-strong); }
+.unit-header-name[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .35em; }
+.unit-nav { display: flex; align-items: center; gap: clamp(.9rem, 1.8vw, 1.6rem); margin-inline-start: .5rem; }
+.unit-nav a { position: relative; display: inline-flex; align-items: center; min-height: 44px; color: var(--text-muted); font-size: var(--step--1); font-weight: 600; white-space: nowrap; transition: color .18s; }
+.unit-nav a:hover { color: var(--primary-strong); }
+.unit-nav a[aria-current]::after { content: ""; position: absolute; inset: auto 0 3px; border-block-end: 2px solid currentColor; }
+.site-header.is-unit .primary-nav { gap: clamp(.8rem, 1.6vw, 1.4rem); }
+.site-header.is-unit .primary-nav-dropdown { inset-inline-start: auto; inset-inline-end: 0; }
+.site-header.is-unit .header-actions { gap: .35rem; }
+.site-header.is-unit :is(.unit-nav a, .unit-header-name, .primary-nav-trigger):focus-visible { outline: 3px solid var(--primary-ring); outline-offset: 2px; }
+@media (max-width: 1100px) {
+  .site-header.is-unit .header-actions :is(.header-signin, .header-signup, .header-admin) { display: none; }
+}
+@media (max-width: 900px) {
+  .unit-nav { display: none; }
+  .unit-header-inner .menu-button { margin-inline-start: 0; }
+  .unit-header-inner .header-actions { margin-inline-start: auto; }
+  .site-header.is-unit .brand-name { display: none; }
+}
+@media (max-width: 620px) {
+  .site-header.is-unit .unit-header-inner { min-height: 4rem; gap: .5rem; }
+  .site-header.is-unit .brand-mark { width: 34px; height: 34px; }
+  .unit-header-name { padding-inline-start: .55rem; font-size: var(--step-0); line-height: 1.15; white-space: normal; }
+  .site-header.is-unit .header-actions { flex-wrap: nowrap; gap: .1rem; }
+  .site-header.is-unit .language-trigger { padding-inline: .4rem; }
+}
+/* On the narrowest phones the logo gives its room to the unit's name (Home is
+   still the first chip in the menu), so the name keeps two lines, not three. */
+@media (max-width: 400px) {
+  .site-header.is-unit .brand { display: none; }
+  .unit-header-name { padding-inline-start: 0; border-inline-start: 0; font-size: var(--step--1); }
+}
+
 .brand {
   display: inline-flex;
   align-items: center;
@@ -4843,17 +4900,6 @@ html:has(.image-lightbox)::before { display: none; }
   .member-profile-highlights dl > div:nth-child(n + 3) { border-top: 1px solid var(--line); }
 }
 
-/* Unit masthead (2026-12-02): the band under the header on a unit's own pages.
-   It carries data-unit, so --primary and --primary-soft are the unit's own. */
-.unit-masthead { border-block: 1px solid var(--line); border-block-start: 3px solid var(--primary); background: var(--primary-soft); }
-.unit-masthead-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1.5rem; max-width: var(--content); min-height: 3.5rem; margin-inline: auto; padding-inline: var(--gutter); }
-.unit-masthead-name { color: var(--primary); font-family: var(--editorial-display, var(--font-display)); font-size: var(--step-2); font-weight: 500; text-decoration: none; }
-.unit-masthead nav { display: flex; gap: clamp(.9rem, 2.4vw, 1.75rem); overflow-x: auto; scrollbar-width: none; }
-.unit-masthead nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text-muted); font-size: var(--step--1); font-weight: 600; white-space: nowrap; text-decoration: none; text-underline-offset: .4em; text-decoration-thickness: 2px; }
-.unit-masthead nav a:hover { color: var(--primary-strong); }
-.unit-masthead nav a[aria-current] { color: var(--primary); text-decoration: underline; }
-.unit-masthead a:focus-visible { outline: 3px solid var(--primary-ring); outline-offset: 2px; }
-@media (max-width: 620px) { .unit-masthead-inner { padding-block: .4rem; } }
 
 /* Unit marker on a case or paper that belongs to Breast or Pilonidal Sinus. */
 .unit-marker { display: inline-flex; align-items: center; gap: .4rem; padding: .2rem .65rem; border: 1px solid color-mix(in srgb, var(--primary) 35%, var(--line)); border-radius: var(--radius-pill); background: var(--primary-soft); color: var(--primary); font-size: var(--step--1); font-weight: 650; text-decoration: none; }
@@ -4877,5 +4923,4 @@ html:has(.image-lightbox)::before { display: none; }
   .footer-legal a { display: inline-flex; align-items: center; min-height: 44px; padding-block: 0; margin-block: 0; }
   .research-pagination button { min-width: 44px; min-height: 44px; }
   .news-share-actions button { width: 44px; height: 44px; }
-  .unit-masthead-name { display: inline-flex; align-items: center; min-height: 44px; }
 }

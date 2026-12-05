@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { UNIT_IDS, isUnitId, type UnitId } from "../lib/units";
+import { UNIT_IDS, UNIT_VIEW_EVENT, isUnitId, type UnitId } from "../lib/units";
 import type { Dictionary } from "../lib/dictionaries";
 
 type Choice = "all" | UnitId;
@@ -45,6 +45,7 @@ export default function TeamUnitFilter({ targetId, label, names }: { targetId: s
   const choose = (next: Choice) => {
     setChoice(next);
     window.history.replaceState(null, "", next === "all" ? window.location.pathname : `#${next}`);
+    window.dispatchEvent(new Event(UNIT_VIEW_EVENT));
   };
 
   return <div className="unit-chips team-unit-chips" role="group" aria-label={label}>

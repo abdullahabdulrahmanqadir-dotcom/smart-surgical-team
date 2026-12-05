@@ -24,7 +24,6 @@ import JsonLd from "../../../components/JsonLd";
 import { medicalPageJsonLd } from "../../../lib/structured-data";
 import { getUnitTopicSlugs } from "../../../lib/topic-tree";
 import { unitOfTopicSlugs } from "../../../lib/units";
-import UnitMasthead from "../../../components/UnitMasthead";
 
 const staffPortraits = new Map(STAFF_MEMBERS.map((member) => [member.name, member.portrait]));
 
@@ -150,15 +149,14 @@ export default async function ContentPage({ params }: { params: Promise<{ locale
     ? { text: content.posterCtaText, url: content.posterCtaUrl }
     : null;
 
-  // A Breast or Pilonidal case sits under its unit's masthead, in its ink.
+  // A Breast or Pilonidal case gets its unit's header and ink.
   const caseUnit = unitOfTopicSlugs(content.topics.map(({ slug }) => slug), await getUnitTopicSlugs());
 
   return <>
     <a className="skip-link" href="#main-content">{dict.nav.skipToContent}</a>
     <JsonLd data={medicalPageJsonLd(active, content)} />
-    <SiteHeader locale={active} dict={dict} />
+    <SiteHeader locale={active} dict={dict} unit={caseUnit !== "head-neck" ? caseUnit : undefined} />
     <ScrollMotion />
-    {caseUnit !== "head-neck" && <UnitMasthead locale={active} unit={caseUnit} dict={dict} />}
     <main id="main-content" className="content-page" data-unit={caseUnit !== "head-neck" ? caseUnit : undefined}>
       <nav className="content-breadcrumb" aria-label={dict.library.breadcrumb}><Link href={localePath(active, "topics")}>{dict.library.content}</Link><span>/</span><BackToPrevious fallback={localePath(active, "topics")}>{content.topic}</BackToPrevious><span>/</span><b {...authoredTitleProps(content.title)}>{content.title}</b></nav>
       <div className="content-heading"><div><span className="content-kicker">{typeLabel} · {content.level}</span><h1 {...authoredTitleProps(content.title)}>{content.title}</h1><p>{content.summary}</p></div><SaveCaseButton locale={active} item={{ slug: content.slug, title: content.title, summary: content.summary, topic: content.topic, format: typeLabel, duration: content.duration }} t={dict.saveCase} /></div>
